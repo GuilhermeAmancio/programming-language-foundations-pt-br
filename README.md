@@ -17,7 +17,7 @@ Tradução não oficial para o português brasileiro do livro **Programming Lang
 
 ## Progresso da Tradução
 
-- [ ] **Preface** — Prefácio
+- [x] **Preface** — Prefácio
 - [ ] **Equiv** — Equivalência de Programas
 - [ ] **Hoare** — Lógica de Hoare (Parte 1)
 - [ ] **Hoare2** — Lógica de Hoare (Parte 2)
@@ -33,11 +33,12 @@ Tradução não oficial para o português brasileiro do livro **Programming Lang
 - [ ] **References** — Tipando Referências Mutáveis
 - [ ] **RecordSub** — Subtipagem com Registros
 - [ ] **Norm** — Propriedades de Normalização do STLC
+- [ ] **PE** — Avaliação Parcial
+- [ ] **Postscript** — Posfácio
+- [x] **Bib** — Bibliografia
 - [ ] **LibTactics** — Uma Breve Introdução à Biblioteca `LibTactics`
 - [ ] **UseTactics** — Uso Prático de Táticas
 - [ ] **UseAuto** — Teoria e Prática de Automação com `auto`
-- [ ] **PE** — Avaliação Parcial
-- [ ] **Postscript** — Posfácio
 
 ## Pré-requisitos e Configuração
 
@@ -45,5 +46,5 @@ Para compilar e verificar as provas deste repositório localmente, você precisa
 
 1. **Clone o repositório:**
    ```bash
-   git clone [https://github.com/SEU-USUARIO/programming-language-foundations-pt-br.git](https://github.com/SEU-USUARIO/programming-language-foundations-pt-br.git)
+   git clone https://github.com/SEU-USUARIO/programming-language-foundations-pt-br.git
    cd programming-language-foundations-pt-br
