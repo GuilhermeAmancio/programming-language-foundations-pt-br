@@ -1,0 +1,10 @@
+-Q plf PLF
+-Q Capitulos/a_Prefacio PLF
+-Q Capitulos/b_Equivalencia_de_Programas PLF
+-Q Capitulos/s_Bibliografia PLF
+
+plf/Maps.v
+plf/Imp.v
+Capitulos/a_Prefacio/a_Prefacio.v
+Capitulos/b_Equivalencia_de_Programas/a_Equivalencia_de_Programas.v
+Capitulos/s_Bibliografia/a_Bibliografia.v

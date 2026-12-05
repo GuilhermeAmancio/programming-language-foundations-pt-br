@@ -1,0 +1,2193 @@
+DIGEST 8c6a52847b92d993991f5d7d4bfb8293
+FPLF.Imp
+R928:931 Stdlib.Bool.Bool <> <> lib
+R961:968 Stdlib.Init.Nat <> <> lib
+R998:1002 Stdlib.Arith.Arith <> <> lib
+R1032:1036 Stdlib.Arith.EqNat <> <> lib
+R1046:1048 Stdlib.Arith.PeanoNat Nat <> mod
+R1078:1080 Stdlib.micromega.Lia <> <> lib
+R1110:1113 Stdlib.Lists.List <> <> lib
+R1123:1135 Stdlib.Lists.List ListNotations <> mod
+R1165:1178 Stdlib.Strings.String <> <> lib
+R1205:1208 PLF.Maps <> <> lib
+mod 1709:1712 <> AExp
+ind 1837:1840 AExp aexp
+constr 1856:1859 AExp ANum
+constr 1875:1879 AExp APlus
+constr 1900:1905 AExp AMinus
+constr 1926:1930 AExp AMult
+R1866:1868 Corelib.Init.Datatypes <> nat ind
+binder 1862:1862 <> n:3
+R1890:1893 PLF.Imp <> aexp:1 ind
+binder 1882:1883 <> a1:4
+binder 1885:1886 <> a2:5
+R1916:1919 PLF.Imp <> aexp:1 ind
+binder 1908:1909 <> a1:6
+binder 1911:1912 <> a2:7
+R1941:1944 PLF.Imp <> aexp:1 ind
+binder 1933:1934 <> a1:8
+binder 1936:1937 <> a2:9
+scheme 1837:1840 AExp aexp_rect
+scheme 1837:1840 AExp aexp_ind
+scheme 1837:1840 AExp aexp_rec
+scheme 1837:1840 AExp aexp_sind
+ind 1959:1962 AExp bexp
+constr 1978:1982 AExp BTrue
+constr 1988:1993 AExp BFalse
+constr 1999:2001 AExp BEq
+constr 2022:2025 AExp BNeq
+constr 2046:2048 AExp BLe
+constr 2069:2071 AExp BGt
+constr 2092:2095 AExp BNot
+constr 2112:2115 AExp BAnd
+R2012:2015 PLF.Imp AExp aexp ind
+binder 2004:2005 <> a1:12
+binder 2007:2008 <> a2:13
+R2036:2039 PLF.Imp AExp aexp ind
+binder 2028:2029 <> a1:14
+binder 2031:2032 <> a2:15
+R2059:2062 PLF.Imp AExp aexp ind
+binder 2051:2052 <> a1:16
+binder 2054:2055 <> a2:17
+R2082:2085 PLF.Imp AExp aexp ind
+binder 2074:2075 <> a1:18
+binder 2077:2078 <> a2:19
+R2102:2105 PLF.Imp <> bexp:10 ind
+binder 2098:2098 <> b:20
+R2126:2129 PLF.Imp <> bexp:10 ind
+binder 2118:2119 <> b1:21
+binder 2121:2122 <> b2:22
+scheme 1959:1962 AExp bexp_rect
+scheme 1959:1962 AExp bexp_ind
+scheme 1959:1962 AExp bexp_rec
+scheme 1959:1962 AExp bexp_sind
+def 4842:4846 AExp aeval
+R4853:4856 PLF.Imp AExp aexp ind
+binder 4849:4849 <> a:23
+R4861:4863 Corelib.Init.Datatypes <> nat ind
+R4876:4876 PLF.Imp <> a:23 var
+R4887:4890 PLF.Imp AExp ANum constr
+R4903:4907 PLF.Imp AExp APlus constr
+R4919:4919 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R4928:4932 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R4941:4941 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R4920:4924 PLF.Imp <> aeval:24 def
+R4933:4937 PLF.Imp <> aeval:24 def
+R4947:4952 PLF.Imp AExp AMinus constr
+R4963:4963 Corelib.Init.Nat <> ::nat_scope:x_'-'_x not
+R4972:4976 Corelib.Init.Nat <> ::nat_scope:x_'-'_x not
+R4985:4985 Corelib.Init.Nat <> ::nat_scope:x_'-'_x not
+R4964:4968 PLF.Imp <> aeval:24 def
+R4977:4981 PLF.Imp <> aeval:24 def
+R4991:4995 PLF.Imp AExp AMult constr
+R5007:5007 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R5016:5020 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R5029:5029 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R5008:5012 PLF.Imp <> aeval:24 def
+R5021:5025 PLF.Imp <> aeval:24 def
+def 5047:5057 AExp test_aeval1
+R5093:5095 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5062:5066 PLF.Imp AExp aeval def
+R5069:5073 PLF.Imp AExp APlus constr
+R5076:5079 PLF.Imp AExp ANum constr
+R5085:5088 PLF.Imp AExp ANum constr
+def 5210:5214 AExp beval
+R5221:5224 PLF.Imp AExp bexp ind
+binder 5217:5217 <> b:26
+R5229:5232 Corelib.Init.Datatypes <> bool ind
+R5245:5245 PLF.Imp <> b:26 var
+R5256:5260 PLF.Imp AExp BTrue constr
+R5271:5274 Corelib.Init.Datatypes <> true constr
+R5280:5285 PLF.Imp AExp BFalse constr
+R5295:5299 Corelib.Init.Datatypes <> false constr
+R5305:5307 PLF.Imp AExp BEq constr
+R5320:5320 Corelib.Init.Nat <> ::nat_scope:x_'=?'_x not
+R5329:5334 Corelib.Init.Nat <> ::nat_scope:x_'=?'_x not
+R5343:5343 Corelib.Init.Nat <> ::nat_scope:x_'=?'_x not
+R5321:5325 PLF.Imp AExp aeval def
+R5335:5339 PLF.Imp AExp aeval def
+R5349:5352 PLF.Imp AExp BNeq constr
+R5364:5367 Corelib.Init.Datatypes <> negb def
+R5370:5370 Corelib.Init.Nat <> ::nat_scope:x_'=?'_x not
+R5379:5384 Corelib.Init.Nat <> ::nat_scope:x_'=?'_x not
+R5393:5393 Corelib.Init.Nat <> ::nat_scope:x_'=?'_x not
+R5371:5375 PLF.Imp AExp aeval def
+R5385:5389 PLF.Imp AExp aeval def
+R5400:5402 PLF.Imp AExp BLe constr
+R5415:5415 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R5424:5430 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R5439:5439 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R5416:5420 PLF.Imp AExp aeval def
+R5431:5435 PLF.Imp AExp aeval def
+R5445:5447 PLF.Imp AExp BGt constr
+R5460:5463 Corelib.Init.Datatypes <> negb def
+R5466:5466 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R5475:5481 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R5490:5490 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R5467:5471 PLF.Imp AExp aeval def
+R5482:5486 PLF.Imp AExp aeval def
+R5497:5500 PLF.Imp AExp BNot constr
+R5512:5515 Corelib.Init.Datatypes <> negb def
+R5518:5522 PLF.Imp <> beval:27 def
+R5532:5535 PLF.Imp AExp BAnd constr
+R5547:5550 Corelib.Init.Datatypes <> andb def
+R5564:5568 PLF.Imp <> beval:27 def
+R5553:5557 PLF.Imp <> beval:27 def
+def 5983:5996 AExp optimize_0plus
+R6001:6004 PLF.Imp AExp aexp ind
+binder 5999:5999 <> a:29
+R6009:6012 PLF.Imp AExp aexp ind
+R6025:6025 PLF.Imp <> a:29 var
+R6036:6039 PLF.Imp AExp ANum constr
+R6046:6049 PLF.Imp AExp ANum constr
+R6057:6061 PLF.Imp AExp APlus constr
+R6064:6067 PLF.Imp AExp ANum constr
+R6078:6091 PLF.Imp <> optimize_0plus:30 def
+R6100:6104 PLF.Imp AExp APlus constr
+R6116:6120 PLF.Imp AExp APlus constr
+R6124:6137 PLF.Imp <> optimize_0plus:30 def
+R6144:6157 PLF.Imp <> optimize_0plus:30 def
+R6167:6172 PLF.Imp AExp AMinus constr
+R6183:6188 PLF.Imp AExp AMinus constr
+R6191:6204 PLF.Imp <> optimize_0plus:30 def
+R6211:6224 PLF.Imp <> optimize_0plus:30 def
+R6234:6238 PLF.Imp AExp AMult constr
+R6250:6254 PLF.Imp AExp AMult constr
+R6258:6271 PLF.Imp <> optimize_0plus:30 def
+R6278:6291 PLF.Imp <> optimize_0plus:30 def
+def 6478:6496 AExp test_optimize_0plus
+R6630:6634 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6501:6514 PLF.Imp AExp optimize_0plus def
+R6517:6521 PLF.Imp AExp APlus constr
+R6524:6527 PLF.Imp AExp ANum constr
+R6557:6561 PLF.Imp AExp APlus constr
+R6564:6567 PLF.Imp AExp ANum constr
+R6604:6608 PLF.Imp AExp APlus constr
+R6611:6614 PLF.Imp AExp ANum constr
+R6620:6623 PLF.Imp AExp ANum constr
+R6635:6639 PLF.Imp AExp APlus constr
+R6642:6645 PLF.Imp AExp ANum constr
+R6651:6654 PLF.Imp AExp ANum constr
+prf 6890:6909 AExp optimize_0plus_sound
+binder 6919:6919 <> a:32
+R6948:6950 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6924:6928 PLF.Imp AExp aeval def
+R6931:6944 PLF.Imp AExp optimize_0plus def
+R6946:6946 PLF.Imp <> a:32 var
+R6951:6955 PLF.Imp AExp aeval def
+R6957:6957 PLF.Imp <> a:32 var
+prf 9187:9192 AExp silly1
+binder 9204:9204 <> P:33
+R9216:9219 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9215:9215 PLF.Imp <> P:33 var
+R9220:9220 PLF.Imp <> P:33 var
+prf 9389:9394 AExp silly2
+binder 9405:9406 <> ae:34
+R9417:9419 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9409:9413 PLF.Imp AExp aeval def
+R9415:9416 PLF.Imp <> ae:34 var
+R9420:9424 PLF.Imp AExp aeval def
+R9426:9427 PLF.Imp <> ae:34 var
+prf 10078:10080 AExp foo
+binder 10091:10091 <> n:35
+R10101:10103 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10095:10099 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R10100:10100 PLF.Imp <> n:35 var
+R10104:10107 Corelib.Init.Datatypes <> true constr
+prf 10357:10360 AExp foo'
+binder 10371:10371 <> n:36
+R10381:10383 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10375:10379 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R10380:10380 PLF.Imp <> n:36 var
+R10384:10387 Corelib.Init.Datatypes <> true constr
+prf 10733:10753 AExp optimize_0plus_sound'
+binder 10763:10763 <> a:37
+R10792:10794 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10768:10772 PLF.Imp AExp aeval def
+R10775:10788 PLF.Imp AExp optimize_0plus def
+R10790:10790 PLF.Imp <> a:37 var
+R10795:10799 PLF.Imp AExp aeval def
+R10801:10801 PLF.Imp <> a:37 var
+prf 13696:13717 AExp optimize_0plus_sound''
+binder 13727:13727 <> a:38
+R13756:13758 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13732:13736 PLF.Imp AExp aeval def
+R13739:13752 PLF.Imp AExp optimize_0plus def
+R13754:13754 PLF.Imp <> a:38 var
+R13759:13763 PLF.Imp AExp aeval def
+R13765:13765 PLF.Imp <> a:38 var
+prf 15242:15245 AExp In10
+R15249:15250 Stdlib.Lists.List <> In def
+R15255:15255 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15257:15257 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15259:15259 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15261:15261 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15263:15263 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15265:15265 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15267:15267 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15269:15269 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15271:15271 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15273:15273 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15276:15276 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+prf 15528:15532 AExp In10'
+R15536:15537 Stdlib.Lists.List <> In def
+R15542:15542 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15544:15544 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15546:15546 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15548:15548 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15550:15550 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15552:15552 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15554:15554 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15556:15556 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15558:15558 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15560:15560 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R15563:15563 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+prf 15898:15908 AExp repeat_loop
+R15926:15928 Corelib.Init.Datatypes <> nat ind
+binder 15920:15920 <> m:39
+binder 15922:15922 <> n:40
+R15939:15941 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15935:15937 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R15934:15934 PLF.Imp <> m:39 var
+R15938:15938 PLF.Imp <> n:40 var
+R15943:15945 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R15942:15942 PLF.Imp <> n:40 var
+R15946:15946 PLF.Imp <> m:39 var
+def 17239:17254 AExp optimize_0plus_b
+R17261:17264 PLF.Imp AExp bexp ind
+binder 17257:17257 <> b:41
+R17269:17272 PLF.Imp AExp bexp ind
+def 17350:17371 AExp optimize_0plus_b_test1
+R17440:17462 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17491:17491 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17376:17391 PLF.Imp AExp optimize_0plus_b prfax
+R17394:17397 PLF.Imp AExp BNot constr
+R17400:17402 PLF.Imp AExp BGt constr
+R17405:17409 PLF.Imp AExp APlus constr
+R17412:17415 PLF.Imp AExp ANum constr
+R17421:17424 PLF.Imp AExp ANum constr
+R17431:17434 PLF.Imp AExp ANum constr
+R17463:17466 PLF.Imp AExp BNot constr
+R17469:17471 PLF.Imp AExp BGt constr
+R17474:17477 PLF.Imp AExp ANum constr
+R17483:17486 PLF.Imp AExp ANum constr
+def 17539:17560 AExp optimize_0plus_b_test2
+R17635:17657 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17692:17692 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17565:17580 PLF.Imp AExp optimize_0plus_b prfax
+R17583:17586 PLF.Imp AExp BAnd constr
+R17589:17591 PLF.Imp AExp BLe constr
+R17594:17598 PLF.Imp AExp APlus constr
+R17601:17604 PLF.Imp AExp ANum constr
+R17610:17613 PLF.Imp AExp ANum constr
+R17620:17623 PLF.Imp AExp ANum constr
+R17629:17633 PLF.Imp AExp BTrue constr
+R17658:17661 PLF.Imp AExp BAnd constr
+R17664:17666 PLF.Imp AExp BLe constr
+R17669:17672 PLF.Imp AExp ANum constr
+R17678:17681 PLF.Imp AExp ANum constr
+R17687:17691 PLF.Imp AExp BTrue constr
+prf 17740:17761 AExp optimize_0plus_b_sound
+binder 17772:17772 <> b:43
+R17803:17805 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17777:17781 PLF.Imp AExp beval def
+R17784:17799 PLF.Imp AExp optimize_0plus_b prfax
+R17801:17801 PLF.Imp <> b:43 var
+R17806:17810 PLF.Imp AExp beval def
+R17812:17812 PLF.Imp <> b:43 var
+prf 20204:20218 AExp invert_example1
+R20236:20238 Corelib.Init.Datatypes <> nat ind
+binder 20229:20229 <> a:44
+binder 20231:20231 <> b:45
+binder 20233:20233 <> c:46
+R20256:20259 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R20248:20250 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20242:20242 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R20244:20245 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R20247:20247 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R20243:20243 PLF.Imp <> a:44 var
+R20246:20246 PLF.Imp <> b:45 var
+R20251:20251 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R20253:20253 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R20255:20255 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R20252:20252 PLF.Imp <> a:44 var
+R20254:20254 PLF.Imp <> c:46 var
+R20261:20263 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20260:20260 PLF.Imp <> b:45 var
+R20264:20264 PLF.Imp <> c:46 var
+def 21129:21152 AExp silly_presburger_example
+binder 21163:21163 <> m:47
+binder 21165:21165 <> n:48
+binder 21167:21167 <> o:49
+binder 21169:21169 <> p:50
+R21205:21210 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R21188:21191 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R21179:21182 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R21175:21177 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R21174:21174 PLF.Imp <> m:47 var
+R21178:21178 PLF.Imp <> n:48 var
+R21184:21186 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R21183:21183 PLF.Imp <> n:48 var
+R21187:21187 PLF.Imp <> o:49 var
+R21197:21199 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21193:21195 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R21192:21192 PLF.Imp <> o:49 var
+R21201:21203 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R21200:21200 PLF.Imp <> p:50 var
+R21212:21215 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R21211:21211 PLF.Imp <> m:47 var
+R21216:21216 PLF.Imp <> p:50 var
+def 21255:21267 AExp add_comm__lia
+binder 21278:21278 <> m:51
+binder 21280:21280 <> n:52
+R21292:21294 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21288:21290 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R21287:21287 PLF.Imp <> m:51 var
+R21291:21291 PLF.Imp <> n:52 var
+R21296:21298 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R21295:21295 PLF.Imp <> n:52 var
+R21299:21299 PLF.Imp <> m:51 var
+def 21338:21351 AExp add_assoc__lia
+binder 21362:21362 <> m:53
+binder 21364:21364 <> n:54
+binder 21366:21366 <> p:55
+R21384:21386 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21374:21377 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R21383:21383 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R21373:21373 PLF.Imp <> m:53 var
+R21379:21381 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R21378:21378 PLF.Imp <> n:54 var
+R21382:21382 PLF.Imp <> p:55 var
+R21392:21394 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R21388:21390 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R21387:21387 PLF.Imp <> m:53 var
+R21391:21391 PLF.Imp <> n:54 var
+R21395:21395 PLF.Imp <> p:55 var
+mod 23386:23401 <> AExp.aevalR_first_try
+ind 23415:23420 AExp.aevalR_first_try aevalR
+constr 23451:23456 AExp.aevalR_first_try E_ANum
+constr 23498:23504 AExp.aevalR_first_try E_APlus
+constr 23622:23629 AExp.aevalR_first_try E_AMinus
+constr 23748:23754 AExp.aevalR_first_try E_AMult
+R23428:23431 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23424:23427 PLF.Imp AExp aexp ind
+R23435:23438 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23432:23434 Corelib.Init.Datatypes <> nat ind
+R23463:23465 Corelib.Init.Datatypes <> nat ind
+binder 23459:23459 <> n:58
+R23476:23481 PLF.Imp <> aevalR:56 ind
+R23492:23492 PLF.Imp <> n:58 var
+R23484:23487 PLF.Imp AExp ANum constr
+R23489:23489 PLF.Imp <> n:58 var
+R23515:23518 PLF.Imp AExp aexp ind
+binder 23507:23508 <> e1:59
+binder 23510:23511 <> e2:60
+R23530:23532 Corelib.Init.Datatypes <> nat ind
+binder 23522:23523 <> n1:61
+binder 23525:23526 <> n2:62
+R23555:23564 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23543:23548 PLF.Imp <> aevalR:56 ind
+R23553:23554 PLF.Imp <> n1:61 var
+R23550:23551 PLF.Imp <> e1:59 var
+R23577:23586 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23565:23570 PLF.Imp <> aevalR:56 ind
+R23575:23576 PLF.Imp <> n2:62 var
+R23572:23573 PLF.Imp <> e2:60 var
+R23587:23592 PLF.Imp <> aevalR:56 ind
+R23611:23613 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R23609:23610 PLF.Imp <> n1:61 var
+R23614:23615 PLF.Imp <> n2:62 var
+R23595:23599 PLF.Imp AExp APlus constr
+R23601:23602 PLF.Imp <> e1:59 var
+R23604:23605 PLF.Imp <> e2:60 var
+R23640:23643 PLF.Imp AExp aexp ind
+binder 23632:23633 <> e1:63
+binder 23635:23636 <> e2:64
+R23655:23657 Corelib.Init.Datatypes <> nat ind
+binder 23647:23648 <> n1:65
+binder 23650:23651 <> n2:66
+R23680:23689 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23668:23673 PLF.Imp <> aevalR:56 ind
+R23678:23679 PLF.Imp <> n1:65 var
+R23675:23676 PLF.Imp <> e1:63 var
+R23702:23711 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23690:23695 PLF.Imp <> aevalR:56 ind
+R23700:23701 PLF.Imp <> n2:66 var
+R23697:23698 PLF.Imp <> e2:64 var
+R23712:23717 PLF.Imp <> aevalR:56 ind
+R23737:23739 Corelib.Init.Nat <> ::nat_scope:x_'-'_x not
+R23735:23736 PLF.Imp <> n1:65 var
+R23740:23741 PLF.Imp <> n2:66 var
+R23720:23725 PLF.Imp AExp AMinus constr
+R23727:23728 PLF.Imp <> e1:63 var
+R23730:23731 PLF.Imp <> e2:64 var
+R23765:23768 PLF.Imp AExp aexp ind
+binder 23757:23758 <> e1:67
+binder 23760:23761 <> e2:68
+R23780:23782 Corelib.Init.Datatypes <> nat ind
+binder 23772:23773 <> n1:69
+binder 23775:23776 <> n2:70
+R23805:23814 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23793:23798 PLF.Imp <> aevalR:56 ind
+R23803:23804 PLF.Imp <> n1:69 var
+R23800:23801 PLF.Imp <> e1:67 var
+R23827:23836 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23815:23820 PLF.Imp <> aevalR:56 ind
+R23825:23826 PLF.Imp <> n2:70 var
+R23822:23823 PLF.Imp <> e2:68 var
+R23837:23842 PLF.Imp <> aevalR:56 ind
+R23861:23863 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R23859:23860 PLF.Imp <> n1:69 var
+R23864:23865 PLF.Imp <> n2:70 var
+R23845:23849 PLF.Imp AExp AMult constr
+R23851:23852 PLF.Imp <> e1:67 var
+R23854:23855 PLF.Imp <> e2:68 var
+scheme 23415:23420 AExp.aevalR_first_try aevalR_ind
+scheme 23415:23420 AExp.aevalR_first_try aevalR_sind
+mod 23877:23891 <> AExp.aevalR_first_try.HypothesisNames
+ind 24085:24090 AExp.aevalR_first_try.HypothesisNames aevalR
+constr 24121:24126 AExp.aevalR_first_try.HypothesisNames E_ANum
+constr 24168:24174 AExp.aevalR_first_try.HypothesisNames E_APlus
+constr 24300:24307 AExp.aevalR_first_try.HypothesisNames E_AMinus
+constr 24434:24440 AExp.aevalR_first_try.HypothesisNames E_AMult
+R24098:24101 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R24094:24097 PLF.Imp AExp aexp ind
+R24105:24108 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R24102:24104 Corelib.Init.Datatypes <> nat ind
+R24133:24135 Corelib.Init.Datatypes <> nat ind
+binder 24129:24129 <> n:73
+R24146:24151 PLF.Imp <> aevalR:71 ind
+R24162:24162 PLF.Imp <> n:73 var
+R24154:24157 PLF.Imp AExp ANum constr
+R24159:24159 PLF.Imp <> n:73 var
+R24185:24188 PLF.Imp AExp aexp ind
+binder 24177:24178 <> e1:74
+binder 24180:24181 <> e2:75
+R24200:24202 Corelib.Init.Datatypes <> nat ind
+binder 24192:24193 <> n1:76
+binder 24195:24196 <> n2:77
+R24217:24222 PLF.Imp <> aevalR:71 ind
+R24227:24228 PLF.Imp <> n1:76 var
+R24224:24225 PLF.Imp <> e1:74 var
+binder 24212:24213 <> H1:78
+R24243:24248 PLF.Imp <> aevalR:71 ind
+R24253:24254 PLF.Imp <> n2:77 var
+R24250:24251 PLF.Imp <> e2:75 var
+binder 24238:24239 <> H2:79
+R24265:24270 PLF.Imp <> aevalR:71 ind
+R24289:24291 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R24287:24288 PLF.Imp <> n1:76 var
+R24292:24293 PLF.Imp <> n2:77 var
+R24273:24277 PLF.Imp AExp APlus constr
+R24279:24280 PLF.Imp <> e1:74 var
+R24282:24283 PLF.Imp <> e2:75 var
+R24318:24321 PLF.Imp AExp aexp ind
+binder 24310:24311 <> e1:80
+binder 24313:24314 <> e2:81
+R24333:24335 Corelib.Init.Datatypes <> nat ind
+binder 24325:24326 <> n1:82
+binder 24328:24329 <> n2:83
+R24350:24355 PLF.Imp <> aevalR:71 ind
+R24360:24361 PLF.Imp <> n1:82 var
+R24357:24358 PLF.Imp <> e1:80 var
+binder 24345:24346 <> H1:84
+R24376:24381 PLF.Imp <> aevalR:71 ind
+R24386:24387 PLF.Imp <> n2:83 var
+R24383:24384 PLF.Imp <> e2:81 var
+binder 24371:24372 <> H2:85
+R24398:24403 PLF.Imp <> aevalR:71 ind
+R24423:24425 Corelib.Init.Nat <> ::nat_scope:x_'-'_x not
+R24421:24422 PLF.Imp <> n1:82 var
+R24426:24427 PLF.Imp <> n2:83 var
+R24406:24411 PLF.Imp AExp AMinus constr
+R24413:24414 PLF.Imp <> e1:80 var
+R24416:24417 PLF.Imp <> e2:81 var
+R24451:24454 PLF.Imp AExp aexp ind
+binder 24443:24444 <> e1:86
+binder 24446:24447 <> e2:87
+R24466:24468 Corelib.Init.Datatypes <> nat ind
+binder 24458:24459 <> n1:88
+binder 24461:24462 <> n2:89
+R24483:24488 PLF.Imp <> aevalR:71 ind
+R24493:24494 PLF.Imp <> n1:88 var
+R24490:24491 PLF.Imp <> e1:86 var
+binder 24478:24479 <> H1:90
+R24509:24514 PLF.Imp <> aevalR:71 ind
+R24519:24520 PLF.Imp <> n2:89 var
+R24516:24517 PLF.Imp <> e2:87 var
+binder 24504:24505 <> H2:91
+R24531:24536 PLF.Imp <> aevalR:71 ind
+R24555:24557 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R24553:24554 PLF.Imp <> n1:88 var
+R24558:24559 PLF.Imp <> n2:89 var
+R24539:24543 PLF.Imp AExp AMult constr
+R24545:24546 PLF.Imp <> e1:86 var
+R24548:24549 PLF.Imp <> e2:87 var
+scheme 24085:24090 AExp.aevalR_first_try.HypothesisNames aevalR_ind
+scheme 24085:24090 AExp.aevalR_first_try.HypothesisNames aevalR_sind
+R24744:24758 PLF.Imp AExp.aevalR_first_try.HypothesisNames <> mod
+R24973:24978 PLF.Imp AExp.aevalR_first_try aevalR ind
+not 24948:24948 AExp.aevalR_first_try ::type_scope:x_'==>'_x
+R25059:25074 PLF.Imp AExp.aevalR_first_try <> mod
+ind 25339:25344 AExp aevalR
+constr 25375:25380 AExp E_ANum
+constr 25419:25425 AExp E_APlus
+constr 25539:25546 AExp E_AMinus
+constr 25660:25666 AExp E_AMult
+R25352:25355 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25348:25351 PLF.Imp AExp aexp ind
+R25359:25362 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25356:25358 Corelib.Init.Datatypes <> nat ind
+R25801:25806 PLF.Imp <> aevalR:93 ind
+R25387:25389 Corelib.Init.Datatypes <> nat ind
+binder 25383:25383 <> n:94
+R25400:25400 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25407:25412 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25401:25404 PLF.Imp AExp ANum constr
+R25406:25406 PLF.Imp <> n:94 var
+R25413:25413 PLF.Imp <> n:94 var
+R25436:25439 PLF.Imp AExp aexp ind
+binder 25428:25429 <> e1:95
+binder 25431:25432 <> e2:96
+R25451:25453 Corelib.Init.Datatypes <> nat ind
+binder 25443:25444 <> n1:97
+binder 25446:25447 <> n2:98
+R25464:25464 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25474:25484 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25467:25471 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25465:25466 PLF.Imp <> e1:95 var
+R25472:25473 PLF.Imp <> n1:97 var
+R25485:25485 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25495:25505 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25488:25492 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25486:25487 PLF.Imp <> e2:96 var
+R25493:25494 PLF.Imp <> n2:98 var
+R25506:25506 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25518:25525 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25533:25533 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25507:25511 PLF.Imp AExp APlus constr
+R25513:25514 PLF.Imp <> e1:95 var
+R25516:25517 PLF.Imp <> e2:96 var
+R25528:25530 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R25526:25527 PLF.Imp <> n1:97 var
+R25531:25532 PLF.Imp <> n2:98 var
+R25557:25560 PLF.Imp AExp aexp ind
+binder 25549:25550 <> e1:99
+binder 25552:25553 <> e2:100
+R25572:25574 Corelib.Init.Datatypes <> nat ind
+binder 25564:25565 <> n1:101
+binder 25567:25568 <> n2:102
+R25585:25585 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25595:25605 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25588:25592 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25586:25587 PLF.Imp <> e1:99 var
+R25593:25594 PLF.Imp <> n1:101 var
+R25606:25606 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25616:25626 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25609:25613 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25607:25608 PLF.Imp <> e2:100 var
+R25614:25615 PLF.Imp <> n2:102 var
+R25627:25627 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25640:25646 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25654:25654 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25628:25633 PLF.Imp AExp AMinus constr
+R25635:25636 PLF.Imp <> e1:99 var
+R25638:25639 PLF.Imp <> e2:100 var
+R25649:25651 Corelib.Init.Nat <> ::nat_scope:x_'-'_x not
+R25647:25648 PLF.Imp <> n1:101 var
+R25652:25653 PLF.Imp <> n2:102 var
+R25677:25680 PLF.Imp AExp aexp ind
+binder 25669:25670 <> e1:103
+binder 25672:25673 <> e2:104
+R25692:25694 Corelib.Init.Datatypes <> nat ind
+binder 25684:25685 <> n1:105
+binder 25687:25688 <> n2:106
+R25705:25705 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25715:25725 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25708:25712 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25706:25707 PLF.Imp <> e1:103 var
+R25713:25714 PLF.Imp <> n1:105 var
+R25726:25726 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25736:25746 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R25729:25733 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25727:25728 PLF.Imp <> e2:104 var
+R25734:25735 PLF.Imp <> n2:106 var
+R25747:25747 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25759:25766 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25774:25774 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R25748:25752 PLF.Imp AExp AMult constr
+R25754:25755 PLF.Imp <> e1:103 var
+R25757:25758 PLF.Imp <> e2:104 var
+R25769:25771 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R25767:25768 PLF.Imp <> n1:105 var
+R25772:25773 PLF.Imp <> n2:106 var
+scheme 25339:25344 AExp aevalR_ind
+scheme 25339:25344 AExp aevalR_sind
+R25801:25806 PLF.Imp AExp aevalR ind
+not 25785:25785 AExp ::type_scope:x_'==>'_x
+def 29172:29199 AExp manual_grade_for_beval_rules
+R29203:29208 Corelib.Init.Datatypes <> option ind
+R29214:29214 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R29211:29213 Corelib.Init.Datatypes <> nat ind
+R29215:29220 Stdlib.Strings.String <> string ind
+R29226:29229 Corelib.Init.Datatypes <> None constr
+prf 29464:29479 AExp aevalR_iff_aeval
+binder 29490:29490 <> a:107
+binder 29492:29492 <> n:108
+R29497:29497 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R29505:29510 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R29499:29503 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R29498:29498 PLF.Imp <> a:107 var
+R29504:29504 PLF.Imp <> n:108 var
+R29518:29520 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R29511:29515 PLF.Imp AExp aeval def
+R29517:29517 PLF.Imp <> a:107 var
+R29521:29521 PLF.Imp <> n:108 var
+R29983:29988 PLF.Imp AExp E_ANum constr
+R30021:30027 PLF.Imp AExp E_APlus constr
+R30127:30134 PLF.Imp AExp E_AMinus constr
+R30233:30239 PLF.Imp AExp E_AMult constr
+prf 30403:30419 AExp aevalR_iff_aeval'
+binder 30430:30430 <> a:109
+binder 30432:30432 <> n:110
+R30437:30437 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R30445:30450 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R30439:30443 PLF.Imp AExp ::type_scope:x_'==>'_x not
+R30438:30438 PLF.Imp <> a:109 var
+R30444:30444 PLF.Imp <> n:110 var
+R30458:30460 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R30451:30455 PLF.Imp AExp aeval def
+R30457:30457 PLF.Imp <> a:109 var
+R30461:30461 PLF.Imp <> n:110 var
+ind 30955:30960 AExp bevalR
+R30967:30970 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R30963:30966 PLF.Imp AExp bexp ind
+R30975:30978 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R30971:30974 Corelib.Init.Datatypes <> bool ind
+R31029:31034 PLF.Imp <> bevalR:112 ind
+scheme 30955:30960 AExp bevalR_rect
+scheme 30955:30960 AExp bevalR_ind
+scheme 30955:30960 AExp bevalR_rec
+scheme 30955:30960 AExp bevalR_sind
+R31029:31034 PLF.Imp AExp bevalR ind
+not 31012:31012 AExp ::type_scope:x_'==>b'_x
+prf 31063:31078 AExp bevalR_iff_beval
+binder 31089:31089 <> b:113
+binder 31091:31092 <> bv:114
+R31106:31110 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R31098:31103 PLF.Imp AExp ::type_scope:x_'==>b'_x not
+R31097:31097 PLF.Imp <> b:113 var
+R31104:31105 PLF.Imp <> bv:114 var
+R31118:31120 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R31111:31115 PLF.Imp AExp beval def
+R31117:31117 PLF.Imp <> b:113 var
+R31121:31122 PLF.Imp <> bv:114 var
+R31178:31181 PLF.Imp AExp <> mod
+mod 31676:31690 <> aevalR_division
+ind 31805:31808 aevalR_division aexp
+constr 31824:31827 aevalR_division ANum
+constr 31843:31847 aevalR_division APlus
+constr 31868:31873 aevalR_division AMinus
+constr 31894:31898 aevalR_division AMult
+constr 31919:31922 aevalR_division ADiv
+R31834:31836 Corelib.Init.Datatypes <> nat ind
+binder 31830:31830 <> n:117
+R31858:31861 PLF.Imp <> aexp:115 ind
+binder 31850:31851 <> a1:118
+binder 31853:31854 <> a2:119
+R31884:31887 PLF.Imp <> aexp:115 ind
+binder 31876:31877 <> a1:120
+binder 31879:31880 <> a2:121
+R31909:31912 PLF.Imp <> aexp:115 ind
+binder 31901:31902 <> a1:122
+binder 31904:31905 <> a2:123
+R31933:31936 PLF.Imp <> aexp:115 ind
+binder 31925:31926 <> a1:124
+binder 31928:31929 <> a2:125
+scheme 31805:31808 aevalR_division aexp_rect
+scheme 31805:31808 aevalR_division aexp_ind
+scheme 31805:31808 aevalR_division aexp_rec
+scheme 31805:31808 aevalR_division aexp_sind
+ind 32275:32280 aevalR_division aevalR
+constr 32311:32316 aevalR_division E_ANum
+constr 32355:32361 aevalR_division E_APlus
+constr 32462:32469 aevalR_division E_AMinus
+constr 32571:32577 aevalR_division E_AMult
+constr 32678:32683 aevalR_division E_ADiv
+R32288:32291 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32284:32287 PLF.Imp aevalR_division aexp ind
+R32295:32298 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32292:32294 Corelib.Init.Datatypes <> nat ind
+R32864:32869 PLF.Imp <> aevalR:127 ind
+R32323:32325 Corelib.Init.Datatypes <> nat ind
+binder 32319:32319 <> n:128
+R32336:32336 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32343:32348 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32337:32340 PLF.Imp aevalR_division ANum constr
+R32342:32342 PLF.Imp <> n:128 var
+R32349:32349 PLF.Imp <> n:128 var
+R32372:32375 PLF.Imp aevalR_division aexp ind
+binder 32364:32365 <> a1:129
+binder 32367:32368 <> a2:130
+R32387:32389 Corelib.Init.Datatypes <> nat ind
+binder 32379:32380 <> n1:131
+binder 32382:32383 <> n2:132
+R32400:32400 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32410:32414 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32403:32407 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32401:32402 PLF.Imp <> a1:129 var
+R32408:32409 PLF.Imp <> n1:131 var
+R32415:32415 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32425:32429 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32418:32422 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32416:32417 PLF.Imp <> a2:130 var
+R32423:32424 PLF.Imp <> n2:132 var
+R32430:32430 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32442:32448 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32456:32456 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32431:32435 PLF.Imp aevalR_division APlus constr
+R32437:32438 PLF.Imp <> a1:129 var
+R32440:32441 PLF.Imp <> a2:130 var
+R32451:32453 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R32449:32450 PLF.Imp <> n1:131 var
+R32454:32455 PLF.Imp <> n2:132 var
+R32480:32483 PLF.Imp aevalR_division aexp ind
+binder 32472:32473 <> a1:133
+binder 32475:32476 <> a2:134
+R32495:32497 Corelib.Init.Datatypes <> nat ind
+binder 32487:32488 <> n1:135
+binder 32490:32491 <> n2:136
+R32508:32508 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32518:32522 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32511:32515 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32509:32510 PLF.Imp <> a1:133 var
+R32516:32517 PLF.Imp <> n1:135 var
+R32523:32523 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32533:32537 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32526:32530 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32524:32525 PLF.Imp <> a2:134 var
+R32531:32532 PLF.Imp <> n2:136 var
+R32538:32538 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32551:32557 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32565:32565 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32539:32544 PLF.Imp aevalR_division AMinus constr
+R32546:32547 PLF.Imp <> a1:133 var
+R32549:32550 PLF.Imp <> a2:134 var
+R32560:32562 Corelib.Init.Nat <> ::nat_scope:x_'-'_x not
+R32558:32559 PLF.Imp <> n1:135 var
+R32563:32564 PLF.Imp <> n2:136 var
+R32588:32591 PLF.Imp aevalR_division aexp ind
+binder 32580:32581 <> a1:137
+binder 32583:32584 <> a2:138
+R32603:32605 Corelib.Init.Datatypes <> nat ind
+binder 32595:32596 <> n1:139
+binder 32598:32599 <> n2:140
+R32616:32616 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32626:32630 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32619:32623 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32617:32618 PLF.Imp <> a1:137 var
+R32624:32625 PLF.Imp <> n1:139 var
+R32631:32631 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32641:32645 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32634:32638 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32632:32633 PLF.Imp <> a2:138 var
+R32639:32640 PLF.Imp <> n2:140 var
+R32646:32646 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32658:32664 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32672:32672 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32647:32651 PLF.Imp aevalR_division AMult constr
+R32653:32654 PLF.Imp <> a1:137 var
+R32656:32657 PLF.Imp <> a2:138 var
+R32667:32669 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R32665:32666 PLF.Imp <> n1:139 var
+R32670:32671 PLF.Imp <> n2:140 var
+R32694:32697 PLF.Imp aevalR_division aexp ind
+binder 32686:32687 <> a1:141
+binder 32689:32690 <> a2:142
+R32712:32714 Corelib.Init.Datatypes <> nat ind
+binder 32701:32702 <> n1:143
+binder 32704:32705 <> n2:144
+binder 32707:32708 <> n3:145
+R32752:32752 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32762:32766 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32755:32759 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32753:32754 PLF.Imp <> a1:141 var
+R32760:32761 PLF.Imp <> n1:143 var
+R32767:32767 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32777:32781 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32770:32774 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32768:32769 PLF.Imp <> a2:142 var
+R32775:32776 PLF.Imp <> n2:144 var
+R32782:32782 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32789:32799 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32785:32787 Corelib.Init.Peano <> ::nat_scope:x_'>'_x not
+R32783:32784 PLF.Imp <> n2:144 var
+R32800:32800 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32816:32820 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32811:32813 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R32801:32804 Corelib.Init.Peano <> mult abbrev
+R32806:32807 PLF.Imp <> n2:144 var
+R32809:32810 PLF.Imp <> n3:145 var
+R32814:32815 PLF.Imp <> n1:143 var
+R32821:32821 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32832:32837 PLF.Imp aevalR_division ::type_scope:x_'==>'_x not
+R32822:32825 PLF.Imp aevalR_division ADiv constr
+R32827:32828 PLF.Imp <> a1:141 var
+R32830:32831 PLF.Imp <> a2:142 var
+R32838:32839 PLF.Imp <> n3:145 var
+scheme 32275:32280 aevalR_division aevalR_ind
+scheme 32275:32280 aevalR_division aevalR_sind
+R32864:32869 PLF.Imp aevalR_division aevalR ind
+not 32848:32848 aevalR_division ::type_scope:x_'==>'_x
+R33055:33069 PLF.Imp aevalR_division <> mod
+mod 33080:33094 <> aevalR_extended
+ind 33635:33638 aevalR_extended aexp
+constr 33654:33657 aevalR_extended AAny
+constr 33705:33708 aevalR_extended ANum
+constr 33724:33728 aevalR_extended APlus
+constr 33749:33754 aevalR_extended AMinus
+constr 33775:33779 aevalR_extended AMult
+R33715:33717 Corelib.Init.Datatypes <> nat ind
+binder 33711:33711 <> n:148
+R33739:33742 PLF.Imp <> aexp:146 ind
+binder 33731:33732 <> a1:149
+binder 33734:33735 <> a2:150
+R33765:33768 PLF.Imp <> aexp:146 ind
+binder 33757:33758 <> a1:151
+binder 33760:33761 <> a2:152
+R33790:33793 PLF.Imp <> aexp:146 ind
+binder 33782:33783 <> a1:153
+binder 33785:33786 <> a2:154
+scheme 33635:33638 aevalR_extended aexp_rect
+scheme 33635:33638 aevalR_extended aexp_ind
+scheme 33635:33638 aevalR_extended aexp_rec
+scheme 33635:33638 aevalR_extended aexp_sind
+ind 34009:34014 aevalR_extended aevalR
+constr 34045:34049 aevalR_extended E_Any
+constr 34123:34128 aevalR_extended E_ANum
+constr 34167:34173 aevalR_extended E_APlus
+constr 34274:34281 aevalR_extended E_AMinus
+constr 34383:34389 aevalR_extended E_AMult
+R34022:34025 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34018:34021 PLF.Imp aevalR_extended aexp ind
+R34029:34032 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34026:34028 Corelib.Init.Datatypes <> nat ind
+R34509:34514 PLF.Imp <> aevalR:156 ind
+R34056:34058 Corelib.Init.Datatypes <> nat ind
+binder 34052:34052 <> n:157
+R34073:34077 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34069:34072 PLF.Imp aevalR_extended AAny constr
+R34078:34078 PLF.Imp <> n:157 var
+R34135:34137 Corelib.Init.Datatypes <> nat ind
+binder 34131:34131 <> n:158
+R34148:34148 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34155:34160 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34149:34152 PLF.Imp aevalR_extended ANum constr
+R34154:34154 PLF.Imp <> n:158 var
+R34161:34161 PLF.Imp <> n:158 var
+R34184:34187 PLF.Imp aevalR_extended aexp ind
+binder 34176:34177 <> a1:159
+binder 34179:34180 <> a2:160
+R34199:34201 Corelib.Init.Datatypes <> nat ind
+binder 34191:34192 <> n1:161
+binder 34194:34195 <> n2:162
+R34212:34212 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34222:34226 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34215:34219 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34213:34214 PLF.Imp <> a1:159 var
+R34220:34221 PLF.Imp <> n1:161 var
+R34227:34227 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34237:34241 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34230:34234 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34228:34229 PLF.Imp <> a2:160 var
+R34235:34236 PLF.Imp <> n2:162 var
+R34242:34242 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34254:34260 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34268:34268 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34243:34247 PLF.Imp aevalR_extended APlus constr
+R34249:34250 PLF.Imp <> a1:159 var
+R34252:34253 PLF.Imp <> a2:160 var
+R34263:34265 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R34261:34262 PLF.Imp <> n1:161 var
+R34266:34267 PLF.Imp <> n2:162 var
+R34292:34295 PLF.Imp aevalR_extended aexp ind
+binder 34284:34285 <> a1:163
+binder 34287:34288 <> a2:164
+R34307:34309 Corelib.Init.Datatypes <> nat ind
+binder 34299:34300 <> n1:165
+binder 34302:34303 <> n2:166
+R34320:34320 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34330:34334 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34323:34327 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34321:34322 PLF.Imp <> a1:163 var
+R34328:34329 PLF.Imp <> n1:165 var
+R34335:34335 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34345:34349 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34338:34342 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34336:34337 PLF.Imp <> a2:164 var
+R34343:34344 PLF.Imp <> n2:166 var
+R34350:34350 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34363:34369 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34377:34377 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34351:34356 PLF.Imp aevalR_extended AMinus constr
+R34358:34359 PLF.Imp <> a1:163 var
+R34361:34362 PLF.Imp <> a2:164 var
+R34372:34374 Corelib.Init.Nat <> ::nat_scope:x_'-'_x not
+R34370:34371 PLF.Imp <> n1:165 var
+R34375:34376 PLF.Imp <> n2:166 var
+R34400:34403 PLF.Imp aevalR_extended aexp ind
+binder 34392:34393 <> a1:167
+binder 34395:34396 <> a2:168
+R34415:34417 Corelib.Init.Datatypes <> nat ind
+binder 34407:34408 <> n1:169
+binder 34410:34411 <> n2:170
+R34428:34428 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34438:34442 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34431:34435 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34429:34430 PLF.Imp <> a1:167 var
+R34436:34437 PLF.Imp <> n1:169 var
+R34443:34443 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34453:34457 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34446:34450 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34444:34445 PLF.Imp <> a2:168 var
+R34451:34452 PLF.Imp <> n2:170 var
+R34458:34458 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34470:34476 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34484:34484 PLF.Imp aevalR_extended ::type_scope:x_'==>'_x not
+R34459:34463 PLF.Imp aevalR_extended AMult constr
+R34465:34466 PLF.Imp <> a1:167 var
+R34468:34469 PLF.Imp <> a2:168 var
+R34479:34481 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R34477:34478 PLF.Imp <> n1:169 var
+R34482:34483 PLF.Imp <> n2:170 var
+scheme 34009:34014 aevalR_extended aevalR_ind
+scheme 34009:34014 aevalR_extended aevalR_sind
+R34509:34514 PLF.Imp aevalR_extended aevalR ind
+not 34493:34493 aevalR_extended ::type_scope:x_'==>'_x
+R34540:34554 PLF.Imp aevalR_extended <> mod
+def 37379:37383 <> state
+R37388:37396 PLF.Maps <> total_map def
+R37398:37400 Corelib.Init.Datatypes <> nat ind
+ind 37639:37642 <> aexp
+constr 37658:37661 <> ANum
+constr 37677:37679 <> AId
+constr 37727:37731 <> APlus
+constr 37752:37757 <> AMinus
+constr 37778:37782 <> AMult
+R37668:37670 Corelib.Init.Datatypes <> nat ind
+binder 37664:37664 <> n:173
+R37686:37691 Stdlib.Strings.String <> string ind
+binder 37682:37682 <> x:174
+R37742:37745 PLF.Imp <> aexp:171 ind
+binder 37734:37735 <> a1:175
+binder 37737:37738 <> a2:176
+R37768:37771 PLF.Imp <> aexp:171 ind
+binder 37760:37761 <> a1:177
+binder 37763:37764 <> a2:178
+R37793:37796 PLF.Imp <> aexp:171 ind
+binder 37785:37786 <> a1:179
+binder 37788:37789 <> a2:180
+scheme 37639:37642 <> aexp_rect
+scheme 37639:37642 <> aexp_ind
+scheme 37639:37642 <> aexp_rec
+scheme 37639:37642 <> aexp_sind
+def 37934:37934 <> W
+R37938:37943 Stdlib.Strings.String <> string ind
+def 37964:37964 <> X
+R37968:37973 Stdlib.Strings.String <> string ind
+def 37994:37994 <> Y
+R37998:38003 Stdlib.Strings.String <> string ind
+def 38024:38024 <> Z
+R38028:38033 Stdlib.Strings.String <> string ind
+ind 38434:38437 <> bexp
+constr 38453:38457 <> BTrue
+constr 38463:38468 <> BFalse
+constr 38474:38476 <> BEq
+constr 38497:38500 <> BNeq
+constr 38521:38523 <> BLe
+constr 38544:38546 <> BGt
+constr 38567:38570 <> BNot
+constr 38587:38590 <> BAnd
+R38487:38490 PLF.Imp <> aexp ind
+binder 38479:38480 <> a1:183
+binder 38482:38483 <> a2:184
+R38511:38514 PLF.Imp <> aexp ind
+binder 38503:38504 <> a1:185
+binder 38506:38507 <> a2:186
+R38534:38537 PLF.Imp <> aexp ind
+binder 38526:38527 <> a1:187
+binder 38529:38530 <> a2:188
+R38557:38560 PLF.Imp <> aexp ind
+binder 38549:38550 <> a1:189
+binder 38552:38553 <> a2:190
+R38577:38580 PLF.Imp <> bexp:181 ind
+binder 38573:38573 <> b:191
+R38601:38604 PLF.Imp <> bexp:181 ind
+binder 38593:38594 <> b1:192
+binder 38596:38597 <> b2:193
+scheme 38434:38437 <> bexp_rect
+scheme 38434:38437 <> bexp_ind
+scheme 38434:38437 <> bexp_rec
+scheme 38434:38437 <> bexp_sind
+R39934:39963 PLF.Imp <> AId constr
+R39966:39993 PLF.Imp <> ANum constr
+not 40058:40058 <> ::com_scope:'<{'_x_'}>'
+not 40160:40160 <> :PLF.Imp.com::'('_x_')'
+not 40214:40214 <> :PLF.Imp.com::x
+not 40282:40282 <> :PLF.Imp.com::x_x_'..'_x
+R40498:40502 PLF.Imp <> APlus constr
+not 40484:40484 <> :PLF.Imp.com::x_'+'_x
+R40581:40586 PLF.Imp <> AMinus constr
+not 40567:40567 <> :PLF.Imp.com::x_'-'_x
+R40665:40669 PLF.Imp <> AMult constr
+not 40651:40651 <> :PLF.Imp.com::x_'*'_x
+R40747:40750 Corelib.Init.Datatypes <> true constr
+not 40734:40734 <> :::'true'
+R40788:40792 PLF.Imp <> BTrue constr
+not 40775:40775 <> :PLF.Imp.com::'true'
+R40844:40848 Corelib.Init.Datatypes <> false constr
+not 40831:40831 <> :::'false'
+R40886:40891 PLF.Imp <> BFalse constr
+not 40873:40873 <> :PLF.Imp.com::'false'
+R40944:40946 PLF.Imp <> BLe constr
+not 40930:40930 <> :PLF.Imp.com::x_'<='_x
+R41023:41025 PLF.Imp <> BGt constr
+not 41009:41009 <> :PLF.Imp.com::x_'>'_x
+R41102:41104 PLF.Imp <> BEq constr
+not 41088:41088 <> :PLF.Imp.com::x_'='_x
+R41181:41184 PLF.Imp <> BNeq constr
+not 41167:41167 <> :PLF.Imp.com::x_'<>'_x
+R41261:41264 PLF.Imp <> BAnd constr
+not 41247:41247 <> :PLF.Imp.com::x_'&&'_x
+R41343:41346 PLF.Imp <> BNot constr
+not 41329:41329 <> :PLF.Imp.com::'~'_x
+def 41584:41595 <> example_aexp
+R41599:41602 PLF.Imp <> aexp ind
+R41607:41609 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R41621:41623 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R41611:41613 PLF.Imp <> :PLF.Imp.com::x_'+'_x not
+R41614:41614 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R41620:41620 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R41616:41618 PLF.Imp <> :PLF.Imp.com::x_'*'_x not
+R41615:41615 PLF.Imp <> X def
+def 41637:41648 <> example_bexp
+R41652:41655 PLF.Imp <> bexp ind
+R41660:41662 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R41680:41682 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R41667:41670 PLF.Imp <> :PLF.Imp.com::x_'&&'_x not
+R41663:41666 PLF.Imp <> :PLF.Imp.com::'true' not
+R41671:41671 PLF.Imp <> :PLF.Imp.com::'~'_x not
+R41672:41672 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R41679:41679 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R41674:41677 PLF.Imp <> :PLF.Imp.com::x_'<='_x not
+R41673:41673 PLF.Imp <> X def
+def 41963:41967 <> aeval
+R41975:41979 PLF.Imp <> state def
+binder 41970:41971 <> st:194
+R42018:42021 PLF.Imp <> aexp ind
+binder 42014:42014 <> a:195
+R42026:42028 Corelib.Init.Datatypes <> nat ind
+R42041:42041 PLF.Imp <> a:195 var
+R42052:42055 PLF.Imp <> ANum constr
+R42068:42070 PLF.Imp <> AId constr
+R42077:42078 PLF.Imp <> st:194 var
+R42133:42134 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42142:42143 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42137:42139 PLF.Imp <> :PLF.Imp.com::x_'+'_x not
+R42148:42148 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R42160:42164 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R42176:42176 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R42149:42153 PLF.Imp <> aeval:196 def
+R42155:42156 PLF.Imp <> st:194 var
+R42165:42169 PLF.Imp <> aeval:196 def
+R42171:42172 PLF.Imp <> st:194 var
+R42182:42183 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42191:42192 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42186:42188 PLF.Imp <> :PLF.Imp.com::x_'-'_x not
+R42197:42197 Corelib.Init.Nat <> ::nat_scope:x_'-'_x not
+R42209:42213 Corelib.Init.Nat <> ::nat_scope:x_'-'_x not
+R42225:42225 Corelib.Init.Nat <> ::nat_scope:x_'-'_x not
+R42198:42202 PLF.Imp <> aeval:196 def
+R42204:42205 PLF.Imp <> st:194 var
+R42214:42218 PLF.Imp <> aeval:196 def
+R42220:42221 PLF.Imp <> st:194 var
+R42231:42232 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42240:42241 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42235:42237 PLF.Imp <> :PLF.Imp.com::x_'*'_x not
+R42246:42246 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R42258:42262 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R42274:42274 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R42247:42251 PLF.Imp <> aeval:196 def
+R42253:42254 PLF.Imp <> st:194 var
+R42263:42267 PLF.Imp <> aeval:196 def
+R42269:42270 PLF.Imp <> st:194 var
+def 42293:42297 <> beval
+R42305:42309 PLF.Imp <> state def
+binder 42300:42301 <> st:198
+R42348:42351 PLF.Imp <> bexp ind
+binder 42344:42344 <> b:199
+R42356:42359 Corelib.Init.Datatypes <> bool ind
+R42372:42372 PLF.Imp <> b:199 var
+R42383:42384 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42389:42390 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42385:42388 PLF.Imp <> :PLF.Imp.com::'true' not
+R42400:42403 PLF.Imp <> :::'true' not
+R42409:42410 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42416:42417 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42411:42415 PLF.Imp <> :PLF.Imp.com::'false' not
+R42426:42430 PLF.Imp <> :::'false' not
+R42436:42437 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42445:42446 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42440:42442 PLF.Imp <> :PLF.Imp.com::x_'='_x not
+R42453:42453 Corelib.Init.Nat <> ::nat_scope:x_'=?'_x not
+R42465:42470 Corelib.Init.Nat <> ::nat_scope:x_'=?'_x not
+R42482:42482 Corelib.Init.Nat <> ::nat_scope:x_'=?'_x not
+R42454:42458 PLF.Imp <> aeval def
+R42460:42461 PLF.Imp <> st:198 var
+R42471:42475 PLF.Imp <> aeval def
+R42477:42478 PLF.Imp <> st:198 var
+R42488:42489 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42498:42499 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42492:42495 PLF.Imp <> :PLF.Imp.com::x_'<>'_x not
+R42505:42508 Corelib.Init.Datatypes <> negb def
+R42511:42511 Corelib.Init.Nat <> ::nat_scope:x_'=?'_x not
+R42523:42528 Corelib.Init.Nat <> ::nat_scope:x_'=?'_x not
+R42540:42540 Corelib.Init.Nat <> ::nat_scope:x_'=?'_x not
+R42512:42516 PLF.Imp <> aeval def
+R42518:42519 PLF.Imp <> st:198 var
+R42529:42533 PLF.Imp <> aeval def
+R42535:42536 PLF.Imp <> st:198 var
+R42547:42548 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42557:42558 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42551:42554 PLF.Imp <> :PLF.Imp.com::x_'<='_x not
+R42564:42564 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R42576:42582 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R42594:42594 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R42565:42569 PLF.Imp <> aeval def
+R42571:42572 PLF.Imp <> st:198 var
+R42583:42587 PLF.Imp <> aeval def
+R42589:42590 PLF.Imp <> st:198 var
+R42600:42601 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42609:42610 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42604:42606 PLF.Imp <> :PLF.Imp.com::x_'>'_x not
+R42617:42620 Corelib.Init.Datatypes <> negb def
+R42623:42623 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R42635:42641 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R42653:42653 Corelib.Init.Nat <> ::nat_scope:x_'<=?'_x not
+R42624:42628 PLF.Imp <> aeval def
+R42630:42631 PLF.Imp <> st:198 var
+R42642:42646 PLF.Imp <> aeval def
+R42648:42649 PLF.Imp <> st:198 var
+R42660:42661 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42666:42667 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42662:42663 PLF.Imp <> :PLF.Imp.com::'~'_x not
+R42677:42680 Corelib.Init.Datatypes <> negb def
+R42683:42687 PLF.Imp <> beval:200 def
+R42689:42690 PLF.Imp <> st:198 var
+R42700:42701 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42710:42711 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R42704:42707 PLF.Imp <> :PLF.Imp.com::x_'&&'_x not
+R42717:42720 Corelib.Init.Datatypes <> andb def
+R42737:42741 PLF.Imp <> beval:200 def
+R42743:42744 PLF.Imp <> st:198 var
+R42723:42727 PLF.Imp <> beval:200 def
+R42729:42730 PLF.Imp <> st:198 var
+def 42915:42922 <> empty_st
+R42928:42934 PLF.Maps <> :::'__'_'!->'_x not
+R43089:43093 PLF.Maps <> :::x_'!->'_x_';'_x not
+R43095:43097 PLF.Maps <> :::x_'!->'_x_';'_x not
+R43098:43105 PLF.Imp <> empty_st def
+not 43072:43072 <> :::x_'!->'_x
+def 43154:43158 <> aexp1
+R43199:43203 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R43166:43170 PLF.Imp <> aeval def
+R43174:43178 PLF.Imp <> :::x_'!->'_x not
+R43173:43173 PLF.Imp <> X def
+R43182:43184 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R43196:43198 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R43186:43188 PLF.Imp <> :PLF.Imp.com::x_'+'_x not
+R43189:43189 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R43195:43195 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R43191:43193 PLF.Imp <> :PLF.Imp.com::x_'*'_x not
+R43190:43190 PLF.Imp <> X def
+def 43241:43245 <> aexp2
+R43296:43300 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R43253:43257 PLF.Imp <> aeval def
+R43261:43265 PLF.Maps <> :::x_'!->'_x_';'_x not
+R43267:43269 PLF.Maps <> :::x_'!->'_x_';'_x not
+R43271:43275 PLF.Imp <> :::x_'!->'_x not
+R43270:43270 PLF.Imp <> Y def
+R43260:43260 PLF.Imp <> X def
+R43279:43281 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R43293:43295 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R43283:43285 PLF.Imp <> :PLF.Imp.com::x_'+'_x not
+R43282:43282 PLF.Imp <> Z def
+R43286:43286 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R43292:43292 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R43288:43290 PLF.Imp <> :PLF.Imp.com::x_'*'_x not
+R43287:43287 PLF.Imp <> X def
+R43291:43291 PLF.Imp <> Y def
+def 43339:43343 <> bexp1
+R43390:43394 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R43351:43355 PLF.Imp <> beval def
+R43359:43363 PLF.Imp <> :::x_'!->'_x not
+R43358:43358 PLF.Imp <> X def
+R43367:43369 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R43387:43389 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R43374:43377 PLF.Imp <> :PLF.Imp.com::x_'&&'_x not
+R43370:43373 PLF.Imp <> :PLF.Imp.com::'true' not
+R43378:43378 PLF.Imp <> :PLF.Imp.com::'~'_x not
+R43379:43379 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R43386:43386 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R43381:43384 PLF.Imp <> :PLF.Imp.com::x_'<='_x not
+R43380:43380 PLF.Imp <> X def
+R43395:43398 PLF.Imp <> :::'true' not
+ind 44008:44010 <> com
+constr 44026:44030 <> CSkip
+constr 44036:44040 <> CAsgn
+constr 44070:44073 <> CSeq
+constr 44093:44095 <> CIf
+constr 44126:44131 <> CWhile
+R44047:44052 Stdlib.Strings.String <> string ind
+binder 44043:44043 <> x:204
+R44060:44063 PLF.Imp <> aexp ind
+binder 44056:44056 <> a:205
+R44084:44086 PLF.Imp <> com:202 ind
+binder 44076:44077 <> c1:206
+binder 44079:44080 <> c2:207
+R44102:44105 PLF.Imp <> bexp ind
+binder 44098:44098 <> b:208
+R44117:44119 PLF.Imp <> com:202 ind
+binder 44109:44110 <> c1:209
+binder 44112:44113 <> c2:210
+R44138:44141 PLF.Imp <> bexp ind
+binder 44134:44134 <> b:211
+R44149:44151 PLF.Imp <> com:202 ind
+binder 44145:44145 <> c:212
+scheme 44008:44010 <> com_rect
+scheme 44008:44010 <> com_ind
+scheme 44008:44010 <> com_rec
+scheme 44008:44010 <> com_sind
+R44343:44347 PLF.Imp <> CSkip constr
+not 44330:44330 <> :PLF.Imp.com:com_scope:'skip'
+R44414:44418 PLF.Imp <> CAsgn constr
+not 44400:44400 <> :PLF.Imp.com:com_scope:x_':='_x
+R44565:44568 PLF.Imp <> CSeq constr
+not 44553:44553 <> :PLF.Imp.com:com_scope:x_';'_x
+R44722:44724 PLF.Imp <> CIf constr
+not 44685:44685 <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end'
+R44935:44940 PLF.Imp <> CWhile constr
+not 44906:44906 <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end'
+def 45297:45307 <> fact_in_coq
+R45311:45313 PLF.Imp <> com ind
+R45320:45322 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R45410:45412 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R45329:45335 PLF.Imp <> :PLF.Imp.com:com_scope:x_';'_x not
+R45324:45327 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R45323:45323 PLF.Imp <> Z def
+R45328:45328 PLF.Imp <> X def
+R45342:45348 PLF.Imp <> :PLF.Imp.com:com_scope:x_';'_x not
+R45337:45340 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R45336:45336 PLF.Imp <> Y def
+R45349:45354 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R45361:45371 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R45401:45409 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R45356:45359 PLF.Imp <> :PLF.Imp.com::x_'<>'_x not
+R45355:45355 PLF.Imp <> Z def
+R45382:45390 PLF.Imp <> :PLF.Imp.com:com_scope:x_';'_x not
+R45373:45376 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R45372:45372 PLF.Imp <> Y def
+R45378:45380 PLF.Imp <> :PLF.Imp.com::x_'*'_x not
+R45377:45377 PLF.Imp <> Y def
+R45381:45381 PLF.Imp <> Z def
+R45392:45395 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R45391:45391 PLF.Imp <> Z def
+R45397:45399 PLF.Imp <> :PLF.Imp.com::x_'-'_x not
+R45396:45396 PLF.Imp <> Z def
+def 48959:48963 <> plus2
+R48967:48969 PLF.Imp <> com ind
+R48976:48978 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R48989:48991 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R48980:48983 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R48979:48979 PLF.Imp <> X def
+R48985:48987 PLF.Imp <> :PLF.Imp.com::x_'+'_x not
+R48984:48984 PLF.Imp <> X def
+def 49006:49015 <> XtimesYinZ
+R49019:49021 PLF.Imp <> com ind
+R49028:49030 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R49041:49043 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R49032:49035 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R49031:49031 PLF.Imp <> Z def
+R49037:49039 PLF.Imp <> :PLF.Imp.com::x_'*'_x not
+R49036:49036 PLF.Imp <> X def
+R49040:49040 PLF.Imp <> Y def
+def 49149:49168 <> subtract_slowly_body
+R49172:49174 PLF.Imp <> com ind
+R49181:49183 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R49212:49214 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R49194:49201 PLF.Imp <> :PLF.Imp.com:com_scope:x_';'_x not
+R49185:49188 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R49184:49184 PLF.Imp <> Z def
+R49190:49192 PLF.Imp <> :PLF.Imp.com::x_'-'_x not
+R49189:49189 PLF.Imp <> Z def
+R49203:49206 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R49202:49202 PLF.Imp <> X def
+R49208:49210 PLF.Imp <> :PLF.Imp.com::x_'-'_x not
+R49207:49207 PLF.Imp <> X def
+def 49229:49243 <> subtract_slowly
+R49247:49249 PLF.Imp <> com ind
+R49256:49258 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R49311:49313 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R49259:49264 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R49271:49281 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R49302:49310 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R49266:49269 PLF.Imp <> :PLF.Imp.com::x_'<>'_x not
+R49265:49265 PLF.Imp <> X def
+R49282:49301 PLF.Imp <> subtract_slowly_body def
+def 49328:49351 <> subtract_3_from_5_slowly
+R49355:49357 PLF.Imp <> com ind
+R49364:49366 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R49410:49412 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R49373:49380 PLF.Imp <> :PLF.Imp.com:com_scope:x_';'_x not
+R49368:49371 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R49367:49367 PLF.Imp <> X def
+R49387:49394 PLF.Imp <> :PLF.Imp.com:com_scope:x_';'_x not
+R49382:49385 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R49381:49381 PLF.Imp <> Z def
+R49395:49409 PLF.Imp <> subtract_slowly def
+def 49530:49533 <> loop
+R49537:49539 PLF.Imp <> com ind
+R49546:49548 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R49583:49585 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R49549:49554 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R49559:49569 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R49574:49582 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R49555:49558 PLF.Imp <> :PLF.Imp.com::'true' not
+R49570:49573 PLF.Imp <> :PLF.Imp.com:com_scope:'skip' not
+def 50161:50178 <> ceval_fun_no_while
+R50186:50190 PLF.Imp <> state def
+binder 50181:50182 <> st:213
+R50198:50200 PLF.Imp <> com ind
+binder 50194:50194 <> c:214
+R50205:50209 PLF.Imp <> state def
+R50222:50222 PLF.Imp <> c:214 var
+R50235:50237 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R50242:50244 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R50238:50241 PLF.Imp <> :PLF.Imp.com:com_scope:'skip' not
+R50257:50258 PLF.Imp <> st:213 var
+R50266:50268 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R50275:50277 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R50270:50273 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R50292:50296 PLF.Maps <> :::x_'!->'_x_';'_x not
+R50307:50309 PLF.Maps <> :::x_'!->'_x_';'_x not
+R50310:50311 PLF.Imp <> st:213 var
+R50297:50301 PLF.Imp <> aeval def
+R50303:50304 PLF.Imp <> st:213 var
+R50320:50322 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R50330:50332 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R50325:50327 PLF.Imp <> :PLF.Imp.com:com_scope:x_';'_x not
+R50356:50373 PLF.Imp <> ceval_fun_no_while:215 def
+R50375:50376 PLF.Imp <> st:213 var
+binder 50349:50351 <> st':217
+R50392:50409 PLF.Imp <> ceval_fun_no_while:215 def
+R50411:50413 PLF.Imp <> st':217 var
+R50424:50426 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R50451:50452 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R50427:50429 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R50431:50436 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R50439:50444 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R50447:50450 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R50469:50473 PLF.Imp <> beval def
+R50475:50476 PLF.Imp <> st:213 var
+R50536:50553 PLF.Imp <> ceval_fun_no_while:215 def
+R50555:50556 PLF.Imp <> st:213 var
+R50496:50513 PLF.Imp <> ceval_fun_no_while:215 def
+R50515:50516 PLF.Imp <> st:213 var
+R50567:50569 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R50586:50588 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R50570:50575 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R50577:50580 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R50582:50585 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R50601:50602 PLF.Imp <> st:213 var
+ind 55144:55148 <> ceval
+constr 55189:55194 <> E_Skip
+constr 55237:55242 <> E_Asgn
+constr 55330:55334 <> E_Seq
+constr 55454:55461 <> E_IfTrue
+constr 55589:55597 <> E_IfFalse
+constr 55726:55737 <> E_WhileFalse
+constr 55824:55834 <> E_WhileTrue
+R55155:55158 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55152:55154 PLF.Imp <> com ind
+R55164:55167 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55159:55163 PLF.Imp <> state def
+R55173:55176 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55168:55172 PLF.Imp <> state def
+R56028:56032 PLF.Imp <> ceval:219 ind
+binder 55205:55206 <> st:220
+R55217:55220 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55225:55229 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55221:55224 PLF.Imp <> :PLF.Imp.com:com_scope:'skip' not
+R55215:55216 PLF.Imp <> st:220 var
+R55230:55231 PLF.Imp <> st:220 var
+binder 55254:55255 <> st:221
+binder 55257:55257 <> a:222
+binder 55259:55259 <> n:223
+binder 55261:55261 <> x:224
+R55284:55293 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55280:55282 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R55270:55274 PLF.Imp <> aeval def
+R55276:55277 PLF.Imp <> st:221 var
+R55279:55279 PLF.Imp <> a:222 var
+R55283:55283 PLF.Imp <> n:223 var
+R55296:55299 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55306:55311 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55324:55324 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55301:55304 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R55300:55300 PLF.Imp <> x:224 var
+R55305:55305 PLF.Imp <> a:222 var
+R55294:55295 PLF.Imp <> st:221 var
+R55313:55317 PLF.Maps <> :::x_'!->'_x_';'_x not
+R55319:55321 PLF.Maps <> :::x_'!->'_x_';'_x not
+R55322:55323 PLF.Imp <> st:221 var
+R55312:55312 PLF.Imp <> x:224 var
+R55318:55318 PLF.Imp <> n:223 var
+binder 55345:55346 <> c1:225
+binder 55348:55349 <> c2:226
+binder 55351:55352 <> st:227
+binder 55354:55356 <> st':228
+binder 55358:55361 <> st'':229
+R55387:55397 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55372:55376 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55379:55383 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55377:55378 PLF.Imp <> c1:225 var
+R55370:55371 PLF.Imp <> st:227 var
+R55384:55386 PLF.Imp <> st':228 var
+R55416:55425 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55401:55404 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55407:55411 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55405:55406 PLF.Imp <> c2:226 var
+R55398:55400 PLF.Imp <> st':228 var
+R55412:55415 PLF.Imp <> st'':229 var
+R55428:55432 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55440:55444 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55435:55437 PLF.Imp <> :PLF.Imp.com:com_scope:x_';'_x not
+R55433:55434 PLF.Imp <> c1:225 var
+R55438:55439 PLF.Imp <> c2:226 var
+R55426:55427 PLF.Imp <> st:227 var
+R55445:55448 PLF.Imp <> st'':229 var
+binder 55472:55473 <> st:230
+binder 55475:55477 <> st':231
+binder 55479:55479 <> b:232
+binder 55481:55482 <> c1:233
+binder 55484:55485 <> c2:234
+R55511:55520 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55504:55506 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R55494:55498 PLF.Imp <> beval def
+R55500:55501 PLF.Imp <> st:230 var
+R55503:55503 PLF.Imp <> b:232 var
+R55507:55510 PLF.Imp <> :::'true' not
+R55537:55546 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55523:55526 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55529:55533 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55527:55528 PLF.Imp <> c1:233 var
+R55521:55522 PLF.Imp <> st:230 var
+R55534:55536 PLF.Imp <> st':231 var
+R55549:55552 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55577:55580 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55553:55555 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R55557:55562 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R55565:55570 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R55573:55576 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R55556:55556 PLF.Imp <> b:232 var
+R55563:55564 PLF.Imp <> c1:233 var
+R55571:55572 PLF.Imp <> c2:234 var
+R55547:55548 PLF.Imp <> st:230 var
+R55581:55583 PLF.Imp <> st':231 var
+binder 55608:55609 <> st:235
+binder 55611:55613 <> st':236
+binder 55615:55615 <> b:237
+binder 55617:55618 <> c1:238
+binder 55620:55621 <> c2:239
+R55648:55657 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55640:55642 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R55630:55634 PLF.Imp <> beval def
+R55636:55637 PLF.Imp <> st:235 var
+R55639:55639 PLF.Imp <> b:237 var
+R55643:55647 PLF.Imp <> :::'false' not
+R55674:55683 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55660:55663 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55666:55670 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55664:55665 PLF.Imp <> c2:239 var
+R55658:55659 PLF.Imp <> st:235 var
+R55671:55673 PLF.Imp <> st':236 var
+R55686:55689 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55714:55717 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55690:55692 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R55694:55699 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R55702:55707 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R55710:55713 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R55693:55693 PLF.Imp <> b:237 var
+R55700:55701 PLF.Imp <> c1:238 var
+R55708:55709 PLF.Imp <> c2:239 var
+R55684:55685 PLF.Imp <> st:235 var
+R55718:55720 PLF.Imp <> st':236 var
+binder 55748:55748 <> b:240
+binder 55750:55751 <> st:241
+binder 55753:55753 <> c:242
+R55780:55789 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55772:55774 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R55762:55766 PLF.Imp <> beval def
+R55768:55769 PLF.Imp <> st:241 var
+R55771:55771 PLF.Imp <> b:240 var
+R55775:55779 PLF.Imp <> :::'false' not
+R55792:55795 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55812:55816 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55796:55801 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R55803:55806 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R55808:55811 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R55802:55802 PLF.Imp <> b:240 var
+R55807:55807 PLF.Imp <> c:242 var
+R55790:55791 PLF.Imp <> st:241 var
+R55817:55818 PLF.Imp <> st:241 var
+binder 55845:55846 <> st:243
+binder 55848:55850 <> st':244
+binder 55852:55855 <> st'':245
+binder 55857:55857 <> b:246
+binder 55859:55859 <> c:247
+R55885:55894 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55878:55880 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R55868:55872 PLF.Imp <> beval def
+R55874:55875 PLF.Imp <> st:243 var
+R55877:55877 PLF.Imp <> b:246 var
+R55881:55884 PLF.Imp <> :::'true' not
+R55911:55920 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55897:55901 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55903:55907 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55902:55902 PLF.Imp <> c:247 var
+R55895:55896 PLF.Imp <> st:243 var
+R55908:55910 PLF.Imp <> st':244 var
+R55953:55962 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R55924:55927 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55944:55948 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55928:55933 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R55935:55938 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R55940:55943 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R55934:55934 PLF.Imp <> b:246 var
+R55939:55939 PLF.Imp <> c:247 var
+R55921:55923 PLF.Imp <> st':244 var
+R55949:55952 PLF.Imp <> st'':245 var
+R55965:55969 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55986:55990 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R55970:55975 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R55977:55980 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R55982:55985 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R55976:55976 PLF.Imp <> b:246 var
+R55981:55981 PLF.Imp <> c:247 var
+R55963:55964 PLF.Imp <> st:243 var
+R55991:55994 PLF.Imp <> st'':245 var
+scheme 55144:55148 <> ceval_ind
+scheme 55144:55148 <> ceval_sind
+R56028:56032 PLF.Imp <> ceval ind
+not 56005:56005 <> :::x_'=['_x_']=>'_x
+def 56347:56360 <> ceval_example1
+R56373:56381 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R56453:56460 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R56478:56478 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R56388:56394 PLF.Imp <> :PLF.Imp.com:com_scope:x_';'_x not
+R56383:56386 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R56382:56382 PLF.Imp <> X def
+R56395:56397 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R56406:56418 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R56425:56437 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R56444:56452 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R56398:56398 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R56405:56405 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R56400:56403 PLF.Imp <> :PLF.Imp.com::x_'<='_x not
+R56399:56399 PLF.Imp <> X def
+R56420:56423 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R56419:56419 PLF.Imp <> Y def
+R56439:56442 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R56438:56438 PLF.Imp <> Z def
+R56365:56372 PLF.Imp <> empty_st def
+R56462:56466 PLF.Maps <> :::x_'!->'_x_';'_x not
+R56468:56470 PLF.Maps <> :::x_'!->'_x_';'_x not
+R56472:56476 PLF.Imp <> :::x_'!->'_x not
+R56471:56471 PLF.Imp <> X def
+R56461:56461 PLF.Imp <> Z def
+R56561:56565 PLF.Imp <> :::x_'!->'_x not
+R56560:56560 PLF.Imp <> X def
+R56548:56552 PLF.Imp <> E_Seq constr
+R56614:56619 PLF.Imp <> E_Asgn constr
+R56666:56674 PLF.Imp <> E_IfFalse constr
+R56708:56713 PLF.Imp <> E_Asgn constr
+def 56804:56817 <> ceval_example2
+R56830:56837 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R56868:56875 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R56903:56903 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R56844:56849 PLF.Imp <> :PLF.Imp.com:com_scope:x_';'_x not
+R56839:56842 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R56838:56838 PLF.Imp <> X def
+R56856:56861 PLF.Imp <> :PLF.Imp.com:com_scope:x_';'_x not
+R56851:56854 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R56850:56850 PLF.Imp <> Y def
+R56863:56866 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R56862:56862 PLF.Imp <> Z def
+R56822:56829 PLF.Imp <> empty_st def
+R56877:56881 PLF.Maps <> :::x_'!->'_x_';'_x not
+R56883:56885 PLF.Maps <> :::x_'!->'_x_';'_x not
+R56887:56891 PLF.Maps <> :::x_'!->'_x_';'_x not
+R56893:56895 PLF.Maps <> :::x_'!->'_x_';'_x not
+R56897:56901 PLF.Imp <> :::x_'!->'_x not
+R56896:56896 PLF.Imp <> X def
+R56886:56886 PLF.Imp <> Y def
+R56876:56876 PLF.Imp <> Z def
+R56985:56998 PLF.Imp <> ceval_example2 prfax
+def 57425:57432 <> pup_to_n
+R57436:57438 PLF.Imp <> com ind
+prf 57516:57529 <> pup_to_2_ceval
+R57535:57535 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R57543:57551 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R57560:57567 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R57625:57625 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R57552:57559 PLF.Imp <> pup_to_n prfax
+R57537:57541 PLF.Imp <> :::x_'!->'_x not
+R57536:57536 PLF.Imp <> X def
+R57569:57573 PLF.Maps <> :::x_'!->'_x_';'_x not
+R57575:57577 PLF.Maps <> :::x_'!->'_x_';'_x not
+R57579:57583 PLF.Maps <> :::x_'!->'_x_';'_x not
+R57585:57587 PLF.Maps <> :::x_'!->'_x_';'_x not
+R57589:57593 PLF.Maps <> :::x_'!->'_x_';'_x not
+R57595:57597 PLF.Maps <> :::x_'!->'_x_';'_x not
+R57599:57603 PLF.Maps <> :::x_'!->'_x_';'_x not
+R57605:57607 PLF.Maps <> :::x_'!->'_x_';'_x not
+R57609:57613 PLF.Maps <> :::x_'!->'_x_';'_x not
+R57615:57617 PLF.Maps <> :::x_'!->'_x_';'_x not
+R57619:57623 PLF.Imp <> :::x_'!->'_x not
+R57618:57618 PLF.Imp <> X def
+R57608:57608 PLF.Imp <> Y def
+R57598:57598 PLF.Imp <> Y def
+R57588:57588 PLF.Imp <> X def
+R57578:57578 PLF.Imp <> Y def
+R57568:57568 PLF.Imp <> X def
+prf 58389:58407 <> ceval_deterministic
+binder 58417:58417 <> c:248
+binder 58419:58420 <> st:249
+binder 58422:58424 <> st1:250
+binder 58426:58428 <> st2:251
+R58451:58460 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R58438:58441 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R58443:58447 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R58442:58442 PLF.Imp <> c:248 var
+R58436:58437 PLF.Imp <> st:249 var
+R58448:58450 PLF.Imp <> st1:250 var
+R58476:58484 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R58463:58466 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R58468:58472 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R58467:58467 PLF.Imp <> c:248 var
+R58461:58462 PLF.Imp <> st:249 var
+R58473:58475 PLF.Imp <> st2:251 var
+R58488:58490 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R58485:58487 PLF.Imp <> st1:250 var
+R58491:58493 PLF.Imp <> st2:251 var
+prf 59919:59928 <> plus2_spec
+binder 59939:59940 <> st:252
+binder 59942:59942 <> n:253
+binder 59944:59946 <> st':254
+R59959:59964 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R59955:59957 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R59951:59952 PLF.Imp <> st:252 var
+R59954:59954 PLF.Imp <> X def
+R59958:59958 PLF.Imp <> n:253 var
+R59984:59989 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R59967:59970 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R59976:59980 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R59971:59975 PLF.Imp <> plus2 def
+R59965:59966 PLF.Imp <> st:252 var
+R59981:59983 PLF.Imp <> st':254 var
+R59995:59997 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R59990:59992 PLF.Imp <> st':254 var
+R59994:59994 PLF.Imp <> X def
+R59999:60001 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R59998:59998 PLF.Imp <> n:253 var
+R60337:60347 PLF.Maps <> t_update_eq prfax
+def 60559:60590 <> manual_grade_for_XtimesYinZ_spec
+R60594:60599 Corelib.Init.Datatypes <> option ind
+R60605:60605 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R60602:60604 Corelib.Init.Datatypes <> nat ind
+R60606:60611 Stdlib.Strings.String <> string ind
+R60617:60620 Corelib.Init.Datatypes <> None constr
+prf 60726:60741 <> loop_never_stops
+binder 60752:60753 <> st:255
+binder 60755:60757 <> st':256
+R60762:60763 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R60782:60782 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R60766:60769 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R60774:60778 PLF.Imp <> :::x_'=['_x_']=>'_x not
+R60770:60773 PLF.Imp <> loop def
+R60764:60765 PLF.Imp <> st:255 var
+R60779:60781 PLF.Imp <> st':256 var
+R60823:60826 PLF.Imp <> loop def
+R60850:60852 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R60875:60877 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R60853:60858 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R60863:60866 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R60871:60874 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R60859:60862 PLF.Imp <> :PLF.Imp.com::'true' not
+R60867:60870 PLF.Imp <> :PLF.Imp.com:com_scope:'skip' not
+def 61285:61293 <> no_whiles
+R61300:61302 PLF.Imp <> com ind
+binder 61296:61296 <> c:257
+R61307:61310 Corelib.Init.Datatypes <> bool ind
+R61323:61323 PLF.Imp <> c:257 var
+R61334:61336 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R61341:61343 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R61337:61340 PLF.Imp <> :PLF.Imp.com:com_scope:'skip' not
+R61354:61357 PLF.Imp <> :::'true' not
+R61363:61365 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R61372:61374 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R61367:61370 PLF.Imp <> :PLF.Imp.com:com_scope:x_':='_x not
+R61385:61388 PLF.Imp <> :::'true' not
+R61394:61396 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R61404:61406 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R61399:61401 PLF.Imp <> :PLF.Imp.com:com_scope:x_';'_x not
+R61417:61420 Corelib.Init.Datatypes <> andb def
+R61438:61446 PLF.Imp <> no_whiles:258 def
+R61423:61431 PLF.Imp <> no_whiles:258 def
+R61456:61458 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R61483:61485 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R61459:61461 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R61463:61468 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R61471:61476 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R61479:61482 PLF.Imp <> :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end' not
+R61496:61499 Corelib.Init.Datatypes <> andb def
+R61517:61525 PLF.Imp <> no_whiles:258 def
+R61502:61510 PLF.Imp <> no_whiles:258 def
+R61535:61537 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R61554:61556 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R61538:61543 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R61545:61548 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R61550:61553 PLF.Imp <> :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R61568:61572 PLF.Imp <> :::'false' not
+ind 61898:61907 <> no_whilesR
+R61913:61916 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R61910:61912 PLF.Imp <> com ind
+scheme 61898:61907 <> no_whilesR_rect
+scheme 61898:61907 <> no_whilesR_ind
+scheme 61898:61907 <> no_whilesR_rec
+scheme 61898:61907 <> no_whilesR_sind
+prf 61956:61968 <> no_whiles_eqv
+binder 61980:61980 <> c:262
+R62001:62005 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R61994:61996 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R61983:61991 PLF.Imp <> no_whiles def
+R61993:61993 PLF.Imp <> c:262 var
+R61997:62000 PLF.Imp <> :::'true' not
+R62006:62015 PLF.Imp <> no_whilesR ind
+R62017:62017 PLF.Imp <> c:262 var
+def 62400:62437 <> manual_grade_for_no_whiles_terminating
+R62441:62446 Corelib.Init.Datatypes <> option ind
+R62452:62452 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R62449:62451 Corelib.Init.Datatypes <> nat ind
+R62453:62458 Stdlib.Strings.String <> string ind
+R62464:62467 Corelib.Init.Datatypes <> None constr
+ind 63964:63969 <> sinstr
+constr 63983:63987 <> SPush
+constr 64001:64005 <> SLoad
+constr 64022:64026 <> SPlus
+constr 64030:64035 <> SMinus
+constr 64039:64043 <> SMult
+R63994:63996 Corelib.Init.Datatypes <> nat ind
+binder 63990:63990 <> n:265
+R64012:64017 Stdlib.Strings.String <> string ind
+binder 64008:64008 <> x:266
+scheme 63964:63969 <> sinstr_rect
+scheme 63964:63969 <> sinstr_ind
+scheme 63964:63969 <> sinstr_rec
+scheme 63964:63969 <> sinstr_sind
+def 64844:64852 <> s_execute
+R64860:64864 PLF.Imp <> state def
+binder 64855:64856 <> st:267
+R64876:64879 Corelib.Init.Datatypes <> list ind
+R64881:64883 Corelib.Init.Datatypes <> nat ind
+binder 64868:64872 <> stack:268
+R64913:64916 Corelib.Init.Datatypes <> list ind
+R64918:64923 PLF.Imp <> sinstr ind
+binder 64906:64909 <> prog:269
+R64945:64948 Corelib.Init.Datatypes <> list ind
+R64950:64952 Corelib.Init.Datatypes <> nat ind
+R65028:65036 PLF.Imp <> s_execute prfax
+def 65048:65057 <> s_execute1
+R65130:65135 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R65066:65074 PLF.Imp <> s_execute prfax
+R65076:65083 PLF.Imp <> empty_st def
+R65085:65086 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R65095:65095 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65103:65104 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65112:65113 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65121:65122 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65129:65129 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65096:65100 PLF.Imp <> SPush constr
+R65105:65109 PLF.Imp <> SPush constr
+R65114:65118 PLF.Imp <> SPush constr
+R65123:65128 PLF.Imp <> SMinus constr
+R65136:65136 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65138:65139 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65141:65141 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+def 65182:65191 <> s_execute2
+R65265:65270 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R65200:65208 PLF.Imp <> s_execute prfax
+R65212:65216 PLF.Imp <> :::x_'!->'_x not
+R65211:65211 PLF.Imp <> X def
+R65220:65220 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65222:65222 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65224:65224 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65233:65233 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65241:65242 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65250:65251 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65257:65258 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65264:65264 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65234:65238 PLF.Imp <> SPush constr
+R65243:65247 PLF.Imp <> SLoad constr
+R65249:65249 PLF.Imp <> X def
+R65252:65256 PLF.Imp <> SMult constr
+R65259:65263 PLF.Imp <> SPlus constr
+R65271:65271 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65274:65275 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65277:65277 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+def 65513:65521 <> s_compile
+R65528:65531 PLF.Imp <> aexp ind
+binder 65524:65524 <> e:271
+R65536:65539 Corelib.Init.Datatypes <> list ind
+R65541:65546 PLF.Imp <> sinstr ind
+def 65713:65722 <> s_compile1
+R65755:65759 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R65728:65736 PLF.Imp <> s_compile prfax
+R65738:65740 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R65752:65754 PLF.Imp <> ::com_scope:'<{'_x_'}>' not
+R65742:65744 PLF.Imp <> :PLF.Imp.com::x_'-'_x not
+R65741:65741 PLF.Imp <> X def
+R65745:65745 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R65751:65751 PLF.Imp <> :PLF.Imp.com::'('_x_')' not
+R65747:65749 PLF.Imp <> :PLF.Imp.com::x_'*'_x not
+R65750:65750 PLF.Imp <> Y def
+R65760:65760 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65768:65769 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65777:65778 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65786:65787 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65793:65794 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65801:65801 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R65761:65765 PLF.Imp <> SLoad constr
+R65767:65767 PLF.Imp <> X def
+R65770:65774 PLF.Imp <> SPush constr
+R65779:65783 PLF.Imp <> SLoad constr
+R65785:65785 PLF.Imp <> Y def
+R65788:65792 PLF.Imp <> SMult constr
+R65795:65800 PLF.Imp <> SMinus constr
+prf 66124:66134 <> execute_app
+binder 66145:66146 <> st:273
+binder 66148:66149 <> p1:274
+binder 66151:66152 <> p2:275
+binder 66154:66158 <> stack:276
+R66192:66194 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R66163:66171 PLF.Imp <> s_execute prfax
+R66173:66174 PLF.Imp <> st:273 var
+R66176:66180 PLF.Imp <> stack:276 var
+R66185:66188 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R66183:66184 PLF.Imp <> p1:274 var
+R66189:66190 PLF.Imp <> p2:275 var
+R66195:66203 PLF.Imp <> s_execute prfax
+R66205:66206 PLF.Imp <> st:273 var
+R66209:66217 PLF.Imp <> s_execute prfax
+R66219:66220 PLF.Imp <> st:273 var
+R66222:66226 PLF.Imp <> stack:276 var
+R66228:66229 PLF.Imp <> p1:274 var
+R66232:66233 PLF.Imp <> p2:275 var
+prf 66607:66627 <> s_compile_correct_aux
+binder 66638:66639 <> st:277
+binder 66641:66641 <> e:278
+binder 66643:66647 <> stack:279
+R66684:66686 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R66652:66660 PLF.Imp <> s_execute prfax
+R66662:66663 PLF.Imp <> st:277 var
+R66665:66669 PLF.Imp <> stack:279 var
+R66672:66680 PLF.Imp <> s_compile prfax
+R66682:66682 PLF.Imp <> e:278 var
+R66697:66700 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R66687:66691 PLF.Imp <> aeval def
+R66693:66694 PLF.Imp <> st:277 var
+R66696:66696 PLF.Imp <> e:278 var
+R66701:66705 PLF.Imp <> stack:279 var
+prf 66831:66847 <> s_compile_correct
+R66864:66868 PLF.Imp <> state def
+binder 66859:66860 <> st:280
+R66876:66879 PLF.Imp <> aexp ind
+binder 66872:66872 <> e:281
+R66914:66916 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R66885:66893 PLF.Imp <> s_execute prfax
+R66895:66896 PLF.Imp <> st:280 var
+R66898:66899 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R66902:66910 PLF.Imp <> s_compile prfax
+R66912:66912 PLF.Imp <> e:281 var
+R66917:66918 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R66929:66930 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R66919:66923 PLF.Imp <> aeval def
+R66925:66926 PLF.Imp <> st:280 var
+R66928:66928 PLF.Imp <> e:281 var
+mod 67930:67937 <> BreakImp
+ind 68314:68316 BreakImp com
+constr 68332:68336 BreakImp CSkip
+constr 68342:68347 BreakImp CBreak
+constr 68392:68396 BreakImp CAsgn
+constr 68426:68429 BreakImp CSeq
+constr 68449:68451 BreakImp CIf
+constr 68482:68487 BreakImp CWhile
+R68403:68408 Stdlib.Strings.String <> string ind
+binder 68399:68399 <> x:284
+R68416:68419 PLF.Imp <> aexp ind
+binder 68412:68412 <> a:285
+R68440:68442 PLF.Imp <> com:282 ind
+binder 68432:68433 <> c1:286
+binder 68435:68436 <> c2:287
+R68458:68461 PLF.Imp <> bexp ind
+binder 68454:68454 <> b:288
+R68473:68475 PLF.Imp <> com:282 ind
+binder 68465:68466 <> c1:289
+binder 68468:68469 <> c2:290
+R68494:68497 PLF.Imp <> bexp ind
+binder 68490:68490 <> b:291
+R68505:68507 PLF.Imp <> com:282 ind
+binder 68501:68501 <> c:292
+scheme 68314:68316 BreakImp com_rect
+scheme 68314:68316 BreakImp com_ind
+scheme 68314:68316 BreakImp com_rec
+scheme 68314:68316 BreakImp com_sind
+R68534:68539 PLF.Imp BreakImp CBreak constr
+not 68521:68521 BreakImp :PLF.Imp.com:com_scope:'break'
+R68603:68607 PLF.Imp BreakImp CSkip constr
+not 68590:68590 BreakImp :PLF.Imp.com:com_scope:'skip'
+R68674:68678 PLF.Imp BreakImp CAsgn constr
+not 68660:68660 BreakImp :PLF.Imp.com:com_scope:x_':='_x
+R68825:68828 PLF.Imp BreakImp CSeq constr
+not 68813:68813 BreakImp :PLF.Imp.com:com_scope:x_';'_x
+R68982:68984 PLF.Imp BreakImp CIf constr
+not 68945:68945 BreakImp :PLF.Imp.com:com_scope:'if'_x_'then'_x_'else'_x_'end'
+R69195:69200 PLF.Imp BreakImp CWhile constr
+not 69166:69166 BreakImp :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end'
+ind 70390:70395 BreakImp result
+constr 70411:70419 BreakImp SContinue
+constr 70425:70430 BreakImp SBreak
+scheme 70390:70395 BreakImp result_rect
+scheme 70390:70395 BreakImp result_ind
+scheme 70390:70395 BreakImp result_rec
+scheme 70390:70395 BreakImp result_sind
+ind 72887:72891 BreakImp ceval
+constr 72942:72947 BreakImp E_Skip
+R72898:72901 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R72895:72897 PLF.Imp BreakImp com ind
+R72907:72910 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R72902:72906 PLF.Imp <> state def
+R72917:72920 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R72911:72916 PLF.Imp BreakImp result ind
+R72926:72929 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R72921:72925 PLF.Imp <> state def
+R73061:73065 PLF.Imp <> ceval:296 ind
+binder 72958:72959 <> st:297
+R72970:72973 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R72979:72983 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R72986:72988 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R72974:72978 PLF.Imp BreakImp CSkip constr
+R72968:72969 PLF.Imp <> st:297 var
+R72989:72997 PLF.Imp BreakImp SContinue constr
+R72984:72985 PLF.Imp <> st:297 var
+scheme 72887:72891 BreakImp ceval_ind
+scheme 72887:72891 BreakImp ceval_sind
+R73061:73065 PLF.Imp BreakImp ceval ind
+not 73029:73029 BreakImp :::x_'=['_x_']=>'_x_'/'_x
+prf 73170:73181 BreakImp break_ignore
+binder 73192:73192 <> c:298
+binder 73194:73195 <> st:299
+binder 73197:73199 <> st':300
+binder 73201:73201 <> s:301
+R73235:73243 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R73211:73214 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73223:73227 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73231:73233 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73220:73221 PLF.Imp BreakImp :PLF.Imp.com:com_scope:x_';'_x not
+R73215:73219 PLF.Imp BreakImp :PLF.Imp.com:com_scope:'break' not
+R73222:73222 PLF.Imp <> c:298 var
+R73209:73210 PLF.Imp <> st:299 var
+R73234:73234 PLF.Imp <> s:301 var
+R73228:73230 PLF.Imp <> st':300 var
+R73246:73248 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R73244:73245 PLF.Imp <> st:299 var
+R73249:73251 PLF.Imp <> st':300 var
+prf 73301:73314 BreakImp while_continue
+binder 73325:73325 <> b:302
+binder 73327:73327 <> c:303
+binder 73329:73330 <> st:304
+binder 73332:73334 <> st':305
+binder 73336:73336 <> s:306
+R73375:73380 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R73343:73346 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73363:73367 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73371:73373 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73347:73352 PLF.Imp BreakImp :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R73354:73357 PLF.Imp BreakImp :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R73359:73362 PLF.Imp BreakImp :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R73353:73353 PLF.Imp <> b:302 var
+R73358:73358 PLF.Imp <> c:303 var
+R73341:73342 PLF.Imp <> st:304 var
+R73374:73374 PLF.Imp <> s:306 var
+R73368:73370 PLF.Imp <> st':305 var
+R73382:73384 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R73381:73381 PLF.Imp <> s:306 var
+R73385:73393 PLF.Imp BreakImp SContinue constr
+prf 73443:73462 BreakImp while_stops_on_break
+binder 73473:73473 <> b:307
+binder 73475:73475 <> c:308
+binder 73477:73478 <> st:309
+binder 73480:73482 <> st':310
+R73504:73509 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R73497:73499 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R73487:73491 PLF.Imp <> beval def
+R73493:73494 PLF.Imp <> st:309 var
+R73496:73496 PLF.Imp <> b:307 var
+R73500:73503 PLF.Imp <> :::'true' not
+R73534:73539 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R73512:73515 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73517:73521 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73525:73527 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73516:73516 PLF.Imp <> c:308 var
+R73510:73511 PLF.Imp <> st:309 var
+R73528:73533 PLF.Imp BreakImp SBreak constr
+R73522:73524 PLF.Imp <> st':310 var
+R73542:73545 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73562:73566 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73570:73572 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73546:73551 PLF.Imp BreakImp :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R73553:73556 PLF.Imp BreakImp :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R73558:73561 PLF.Imp BreakImp :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R73552:73552 PLF.Imp <> b:307 var
+R73557:73557 PLF.Imp <> c:308 var
+R73540:73541 PLF.Imp <> st:309 var
+R73573:73581 PLF.Imp BreakImp SContinue constr
+R73567:73569 PLF.Imp <> st':310 var
+prf 73631:73642 BreakImp seq_continue
+binder 73653:73654 <> c1:311
+binder 73656:73657 <> c2:312
+binder 73659:73660 <> st:313
+binder 73662:73664 <> st':314
+binder 73666:73669 <> st'':315
+R73702:73707 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R73676:73679 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73682:73686 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73690:73692 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73680:73681 PLF.Imp <> c1:311 var
+R73674:73675 PLF.Imp <> st:313 var
+R73693:73701 PLF.Imp BreakImp SContinue constr
+R73687:73689 PLF.Imp <> st':314 var
+R73738:73743 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R73711:73714 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73717:73721 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73726:73728 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73715:73716 PLF.Imp <> c2:312 var
+R73708:73710 PLF.Imp <> st':314 var
+R73729:73737 PLF.Imp BreakImp SContinue constr
+R73722:73725 PLF.Imp <> st'':315 var
+R73746:73749 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73757:73761 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73766:73768 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73752:73754 PLF.Imp BreakImp :PLF.Imp.com:com_scope:x_';'_x not
+R73750:73751 PLF.Imp <> c1:311 var
+R73755:73756 PLF.Imp <> c2:312 var
+R73744:73745 PLF.Imp <> st:313 var
+R73769:73777 PLF.Imp BreakImp SContinue constr
+R73762:73765 PLF.Imp <> st'':315 var
+prf 73827:73844 BreakImp seq_stops_on_break
+binder 73855:73856 <> c1:316
+binder 73858:73859 <> c2:317
+binder 73861:73862 <> st:318
+binder 73864:73866 <> st':319
+R73896:73901 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R73873:73876 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73879:73883 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73887:73889 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73877:73878 PLF.Imp <> c1:316 var
+R73871:73872 PLF.Imp <> st:318 var
+R73890:73895 PLF.Imp BreakImp SBreak constr
+R73884:73886 PLF.Imp <> st':319 var
+R73904:73907 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73915:73919 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73923:73925 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R73910:73912 PLF.Imp BreakImp :PLF.Imp.com:com_scope:x_';'_x not
+R73908:73909 PLF.Imp <> c1:316 var
+R73913:73914 PLF.Imp <> c2:317 var
+R73902:73903 PLF.Imp <> st:318 var
+R73926:73931 PLF.Imp BreakImp SBreak constr
+R73920:73922 PLF.Imp <> st':319 var
+prf 74066:74081 BreakImp while_break_true
+binder 74092:74092 <> b:320
+binder 74094:74094 <> c:321
+binder 74096:74097 <> st:322
+binder 74099:74101 <> st':323
+R74148:74153 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R74108:74111 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R74128:74132 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R74136:74138 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R74112:74117 PLF.Imp BreakImp :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R74119:74122 PLF.Imp BreakImp :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R74124:74127 PLF.Imp BreakImp :PLF.Imp.com:com_scope:'while'_x_'do'_x_'end' not
+R74118:74118 PLF.Imp <> b:320 var
+R74123:74123 PLF.Imp <> c:321 var
+R74106:74107 PLF.Imp <> st:322 var
+R74139:74147 PLF.Imp BreakImp SContinue constr
+R74133:74135 PLF.Imp <> st':323 var
+R74172:74177 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R74165:74167 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R74154:74158 PLF.Imp <> beval def
+R74160:74162 PLF.Imp <> st':323 var
+R74164:74164 PLF.Imp <> b:320 var
+R74168:74171 PLF.Imp <> :::'true' not
+R74178:74184 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R74189:74190 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 74185:74188 <> st'':324
+R74195:74198 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R74200:74204 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R74208:74210 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R74199:74199 PLF.Imp <> c:321 var
+R74191:74194 PLF.Imp <> st'':324 var
+R74211:74216 PLF.Imp BreakImp SBreak constr
+R74205:74207 PLF.Imp <> st':323 var
+prf 74352:74370 BreakImp ceval_deterministic
+R74383:74385 PLF.Imp BreakImp com ind
+binder 74381:74381 <> c:325
+binder 74388:74389 <> st:326
+binder 74391:74393 <> st1:327
+binder 74395:74397 <> st2:328
+binder 74399:74400 <> s1:329
+binder 74402:74403 <> s2:330
+R74431:74439 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R74413:74416 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R74418:74422 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R74426:74428 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R74417:74417 PLF.Imp <> c:325 var
+R74411:74412 PLF.Imp <> st:326 var
+R74429:74430 PLF.Imp <> s1:329 var
+R74423:74425 PLF.Imp <> st1:327 var
+R74460:74468 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R74442:74445 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R74447:74451 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R74455:74457 PLF.Imp BreakImp :::x_'=['_x_']=>'_x_'/'_x not
+R74446:74446 PLF.Imp <> c:325 var
+R74440:74441 PLF.Imp <> st:326 var
+R74458:74459 PLF.Imp <> s2:330 var
+R74452:74454 PLF.Imp <> st2:328 var
+R74478:74481 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R74472:74474 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R74469:74471 PLF.Imp <> st1:327 var
+R74475:74477 PLF.Imp <> st2:328 var
+R74484:74486 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R74482:74483 PLF.Imp <> s1:329 var
+R74487:74488 PLF.Imp <> s2:330 var
+R74544:74551 PLF.Imp BreakImp <> mod
