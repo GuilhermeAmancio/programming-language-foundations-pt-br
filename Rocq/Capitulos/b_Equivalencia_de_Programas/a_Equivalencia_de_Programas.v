@@ -483,4 +483,1233 @@ Proof.
     + (* o laço não executa *)
       inversion H5; subst. apply E_WhileFalse. assumption. Qed.
 
-     
+(* Exercício *)
+
+Theorem seq_assoc :forall c1 c2 c3,
+  cequiv <{(c1;c2);c3}> <{c1;(c2;c3)}>.
+Proof.
+  intros c1 c2 c3 st st'.
+  split; intros H.
+  - (* -> *)
+    inversion H; subst.
+    inversion H2; subst.
+    apply E_Seq with st'1.
+    + assumption.
+    + apply E_Seq with st'0.
+      * assumption.
+      * assumption.
+  - (* <- *)
+    inversion H; subst.
+    inversion H5; subst.
+    apply E_Seq with st'1.
+    + apply E_Seq with st'0.
+      * assumption.
+      * assumption.
+    + assumption.
+Qed.
+
+(* Provar propriedades de programas que envolvem atribuições é um dos lugares em que o 
+fato de tratarmos a igualdade sobre estados do programa de forma extensional (por 
+exemplo, x !-> m x ; m e m serem mapas iguais) se mostra útil. *)
+
+Theorem identity_assignment : forall x,
+  cequiv
+    <{ x := x }>
+    <{ skip }>.
+Proof.
+  intros.
+  split; intro H; inversion H; subst; clear H.
+  - (* -> *)
+    rewrite t_update_same.
+    apply E_Skip.
+  - (* <- *)
+    assert (Hx : st' =[ x := x ]=> (x !-> st' x ; st')).
+    { apply E_Asgn. reflexivity. }
+    rewrite t_update_same in Hx.
+    apply Hx.
+Qed.
+
+(* Exercício *)
+
+Theorem assign_aequiv : forall (X : string) (a : aexp),
+  aequiv <{ X }> a ->
+  cequiv <{ skip }> <{ X := a }>.
+Proof.
+  intros X a H st st'.
+  split; intros Ha.
+  - (* -> *)
+    inversion Ha; subst.
+    assert (Hst' : st' =[ X := a ]=> (X !-> st' X; st')). {
+        apply E_Asgn. unfold aequiv in H.
+        symmetry. apply H. }
+    rewrite t_update_same in Hst'.
+    apply Hst'.
+  - (* <- *)
+    inversion Ha; subst.
+    unfold aequiv in H.
+    rewrite <- H.
+    rewrite t_update_same.
+    apply E_Skip.
+Qed.
+
+(* Dados os seguintes programas, agrupe aqueles que são equivalentes em Imp. Sua 
+resposta deve ser fornecida na forma de uma lista de listas, onde cada sublista 
+representa um grupo de programas equivalentes. Por exemplo, se você acha que os 
+programas (a) até (h) são todos equivalentes entre si, mas não a (i), sua resposta 
+deve ser parecida com isto: 
+
+       [ [prog_a;prog_b;prog_c;prog_d;prog_e;prog_f;prog_g;prog_h] ;
+         [prog_i] ]
+         
+Escreva sua resposta abaixo na definição de equiv_classes. *)
+
+Definition prog_a : com :=
+  <{ while X > 0 do
+       X := X + 1
+     end }>.
+
+Definition prog_b : com :=
+  <{ if (X = 0) then
+       X := X + 1;
+       Y := 1
+     else
+       Y := 0
+     end;
+     X := X - Y;
+     Y := 0 }>.
+
+Definition prog_c : com :=
+  <{ skip }> .
+
+Definition prog_d : com :=
+  <{ while X <> 0 do
+       X := (X * Y) + 1
+     end }>.
+
+Definition prog_e : com :=
+  <{ Y := 0 }>.
+
+Definition prog_f : com :=
+  <{ Y := X + 1;
+     while X <> Y do
+       Y := X + 1
+     end }>.
+
+Definition prog_g : com :=
+  <{ while true do
+       skip
+     end }>.
+
+Definition prog_h : com :=
+  <{ while X <> X do
+       X := X + 1
+     end }>.
+
+Definition prog_i : com :=
+  <{ while X <> Y do
+       X := Y + 1
+     end }>.
+
+Definition equiv_classes : list (list com) :=
+  [ [prog_a; prog_d] ;
+    [prog_b; prog_e] ;
+    [prog_c; prog_h] ;
+    [prog_f; prog_g] ;
+    [prog_i] ].
+
+(********************* Propriedades da Equivalência Comportamental ******************)
+
+(* A seguir, consideramos algumas propriedades fundamentais da equivalência de programas. *)
+
+(*** A Equivalência Comportamental é uma Equivalência ***)
+
+(* Primeiro, vamos verificar se as equivalências sobre aexps, bexps e coms são 
+realmente equivalências — isto é, se elas são reflexivas, simétricas e transitivas. As 
+demonstrações são todas fáceis. *)
+
+Lemma refl_aequiv : forall (a : aexp),
+  aequiv a a.
+Proof.
+  intros a st. reflexivity. Qed.
+
+Lemma sym_aequiv : forall (a1 a2 : aexp),
+  aequiv a1 a2 -> aequiv a2 a1.
+Proof.
+  intros a1 a2 H. intros st. symmetry. apply H. Qed.
+
+Lemma trans_aequiv : forall (a1 a2 a3 : aexp),
+  aequiv a1 a2 -> aequiv a2 a3 -> aequiv a1 a3.
+Proof.
+  unfold aequiv. intros a1 a2 a3 H12 H23 st.
+  rewrite (H12 st). rewrite (H23 st). reflexivity. Qed.
+
+Lemma refl_bequiv : forall (b : bexp),
+  bequiv b b.
+Proof.
+  unfold bequiv. intros b st. reflexivity. Qed.
+
+Lemma sym_bequiv : forall (b1 b2 : bexp),
+  bequiv b1 b2 -> bequiv b2 b1.
+Proof.
+  unfold bequiv. intros b1 b2 H. intros st. symmetry. apply H. Qed.
+
+Lemma trans_bequiv : forall (b1 b2 b3 : bexp),
+  bequiv b1 b2 -> bequiv b2 b3 -> bequiv b1 b3.
+Proof.
+  unfold bequiv. intros b1 b2 b3 H12 H23 st.
+  rewrite (H12 st). rewrite (H23 st). reflexivity. Qed.
+
+Lemma refl_cequiv : forall (c : com),
+  cequiv c c.
+Proof.
+  unfold cequiv. intros c st st'. reflexivity. Qed.
+
+Lemma sym_cequiv : forall (c1 c2 : com),
+  cequiv c1 c2 -> cequiv c2 c1.
+Proof.
+  unfold cequiv. intros c1 c2 H st st'.
+  rewrite H. reflexivity.
+Qed.
+
+Lemma trans_cequiv : forall (c1 c2 c3 : com),
+  cequiv c1 c2 -> cequiv c2 c3 -> cequiv c1 c3.
+Proof.
+  unfold cequiv. intros c1 c2 c3 H12 H23 st st'.
+  rewrite H12. apply H23.
+Qed.
+
+(*** A Equivalência Comportamental é uma Congruência ***)
+
+(* De forma menos óbvia, a equivalência comportamental também é uma congruência. Ou 
+seja, a equivalência de dois subprogramas implica a equivalência dos programas maiores 
+nos quais eles estão embutidos: 
+        
+                aequiv a a'	 
+          -------------------------
+          cequiv (x := a) (x := a')	
+
+                   cequiv c1 c1'	    
+                   cequiv c2 c2'	 
+        -------------------------------------
+             cequiv (c1;c2) (c1';c2')
+             
+... e assim por diante para as outras formas de comandos.
+
+(Note que estamos usando a notação de regras de inferência aqui não como parte de uma 
+definição indutiva, mas simplesmente para escrever algumas implicações válidas em um 
+formato legível. Nós provamos essas implicações abaixo.)
+
+Veremos um exemplo concreto de por que essas propriedades de congruência são 
+importantes na seção seguinte (na prova de fold_constants_com_sound), mas a ideia 
+principal é que elas nos permitem substituir uma pequena parte de um programa grande 
+por uma parte equivalente e saber que os programas grandes inteiros são equivalentes 
+sem fazer uma prova explícita sobre as partes que não mudaram — ou seja, o ''ônus da 
+prova'' de uma pequena alteração em um programa grande é proporcional ao tamanho da 
+alteração, e não ao programa! *)
+
+Theorem CAsgn_congruence : forall x a a',
+  aequiv a a' ->
+  cequiv <{x := a}> <{x := a'}>.
+Proof.
+  intros x a a' Heqv st st'.
+  split; intros Hceval.
+  - (* -> *)
+    inversion Hceval. subst. apply E_Asgn.
+    rewrite Heqv. reflexivity.
+  - (* <- *)
+    inversion Hceval. subst. apply E_Asgn.
+    rewrite Heqv. reflexivity. Qed.
+
+(* A propriedade de congruência para laços é um pouco mais interessante, pois exige 
+indução.
+
+Teorema: A equivalência é uma congruência para while — isto é, se b é equivalente a b' 
+e c é equivalente a c', então while b do c end é equivalente a while b' do c' end. 
+
+Prova: Suponha que b seja equivalente a b' e que c seja equivalente a c'. Devemos 
+mostrar, para todos os estados st e st', que st =[ while b do c end ]=> st' se, e 
+somente se, st =[ while b' do c' end ]=> st'. Consideramos as duas direções 
+separadamente. 
+
+  - (→) Mostramos que st =[ while b do c end ]=> st' implica 
+    st =[ while b' do c' end ]=> st', por indução sobre uma derivação de 
+    st =[ while b do c end ]=> st'. Os únicos casos não triviais ocorrem quando a 
+    regra final na derivação é E_WhileFalse ou E_WhileTrue. 
+    
+      - E_WhileFalse: Nesse caso, a forma da regra nos dá beval st b = false e st = 
+        st'. Mas então, como b e b' são equivalentes, temos beval st b' = false, e 
+        E_WhileFalse se aplica, dando-nos st =[ while b' do c' end ]=> st', como 
+        desejado.
+
+      - E_WhileTrue: A forma da regra agora nos dá beval st b = true, com 
+        st =[ c ]=> st'0 e st'0 =[ while b do c end ]=> st' para algum estado st'0, 
+        com a hipótese de indução st'0 =[ while b' do c' end ]=> st'. 
+        
+        Como c e c' são equivalentes, sabemos que st =[ c' ]=> st'0. E como b e b' são 
+        equivalentes, temos beval st b' = true. Agora E_WhileTrue se aplica, dando-nos 
+        st =[ while b' do c' end ]=> st', como desejado. 
+        
+  - (<-) Similar. ☐ *)
+
+Theorem CWhile_congruence : forall b b' c c',
+  bequiv b b' -> cequiv c c' ->
+  cequiv <{ while b do c end }> <{ while b' do c' end }>.
+Proof.
+  (* TRABALHADO EM AULA *)
+  (* Provaremos uma direção em um ''assert''
+     para reutilizá-la na recíproca. *)
+  assert (A: forall (b b' : bexp) (c c' : com) (st st' : state),
+             bequiv b b' -> cequiv c c' ->
+             st =[ while b do c end ]=> st' ->
+             st =[ while b' do c' end ]=> st').
+  { unfold bequiv,cequiv.
+    intros b b' c c' st st' Hbe Hc1e Hce.
+    remember <{ while b do c end }> as cwhile
+      eqn:Heqcwhile.
+    induction Hce; inversion Heqcwhile; subst.
+    + (* E_WhileFalse *)
+      apply E_WhileFalse. rewrite <- Hbe. apply H.
+    +  (* E_WhileTrue *)
+      apply E_WhileTrue with (st' := st').
+      * (* mostra que o laço executa *) rewrite <- Hbe. apply H.
+      * (* execução do corpo *)
+        apply (Hc1e st st'). apply Hce1.
+      * (* execução subsequente do laço *)
+        apply IHHce2. reflexivity. }
+
+  intros. split.
+- apply A; assumption.
+- apply A.
+    + apply sym_bequiv. assumption.
+    + apply sym_cequiv. assumption.
+Qed.
+
+(* Exercício *)
+
+Theorem CSeq_congruence : forall c1 c1' c2 c2',
+  cequiv c1 c1' -> cequiv c2 c2' ->
+  cequiv <{ c1;c2 }> <{ c1';c2' }>.
+Proof.
+  assert (A: forall c1 c1' c2 c2' st st',
+             cequiv c1 c1' -> cequiv c2 c2' ->
+              st =[ c1;c2 ]=> st' ->
+              st =[ c1';c2' ]=> st').
+
+  { 
+    intros c1 c1' c2 c2' st st' H1 H2 H.
+    inversion H; subst.
+    apply E_Seq with st'0.
+    - unfold cequiv in H1. rewrite <- H1. 
+      assumption.
+    - unfold cequiv in H2. rewrite <- H2.
+      assumption.
+  }
+  intros. split.
+  - apply A; assumption.
+  - apply A; apply sym_cequiv; assumption.
+Qed.
+
+Theorem CIf_congruence : forall b b' c1 c1' c2 c2',
+  bequiv b b' -> cequiv c1 c1' -> cequiv c2 c2' ->
+  cequiv <{ if b then c1 else c2 end }>
+         <{ if b' then c1' else c2' end }>.
+Proof.
+  assert (A: forall b b' c1 c1' c2 c2' st st',
+             bequiv b b' -> cequiv c1 c1' -> cequiv c2 c2' ->
+             st =[ if b then c1 else c2 end ]=> st' ->
+             st =[ if b' then c1' else c2' end ]=> st').
+  {
+    intros b b' c1 c1' c2 c2' st st' Hb Hc1 Hc2 H.
+    inversion H; subst.
+    (* b avallia para true *)
+    - apply E_IfTrue.
+      + rewrite <- Hb. assumption.
+      + unfold cequiv in Hc1. rewrite <- Hc1.
+        assumption.
+    - (* b avalia para false *)
+      apply E_IfFalse.
+      + rewrite <- Hb. assumption.
+      + unfold cequiv in Hc2. rewrite <- Hc2. 
+        assumption. }
+  intros. split.
+  - apply A; assumption.
+  - apply A.
+    + apply sym_bequiv. assumption.
+    + apply sym_cequiv. assumption.
+    + apply sym_cequiv. assumption.
+Qed.
+
+(* Por exemplo, aqui estão dois programas e uma prova de sua equivalência usando esses 
+teoremas de congruência... *)
+
+Example congruence_example:
+  cequiv
+    (* Programa 1: *)
+    <{ X := 0;
+       if X = 0 then Y := 0
+       else Y := 42 end }>
+    (* Programa 2: *)
+    <{ X := 0;
+       if X = 0 then Y := X - X (* <--- Mudou aqui *)
+       else Y := 42 end }>.
+Proof.
+  apply CSeq_congruence.
+  - apply refl_cequiv.
+  - apply CIf_congruence.
+    + apply refl_bequiv.
+    + apply CAsgn_congruence. unfold aequiv. simpl.
+      symmetry. apply sub_diag.
+    + apply refl_cequiv.
+Qed.
+
+(* Exercício *)
+(* Mostramos que a relação cequiv é tanto uma equivalência quanto uma congruência 
+sobre comandos. Você consegue pensar em uma relação sobre comandos que seja uma 
+equivalência, mas não uma congruência? Escreva a relação (formalmente), junto com um 
+esboço informal de uma prova de que ela é uma equivalência e um contraexemplo 
+mostrando que ela não é uma congruência. *)
+
+(* Uma relação que é equivalência, mas não é congruência:
+   c1 e c2 ''concordam sobre terminar em algum estado''. *)
+
+Definition termina_alguma_vez (c : com) : Prop :=
+  exists st st', st =[ c ]=> st'.
+
+Definition mesma_terminacao (c1 c2 : com) : Prop :=
+  termina_alguma_vez c1 <-> termina_alguma_vez c2.
+
+(* É equivalência: herda reflexividade, simetria e transitividade do <->. *)
+
+Lemma mesma_terminacao_refl : forall c, mesma_terminacao c c.
+Proof.
+  intros c. unfold mesma_terminacao. exact (iff_refl _).
+Qed.
+
+Lemma mesma_terminacao_sym : forall c1 c2,
+  mesma_terminacao c1 c2 -> mesma_terminacao c2 c1.
+Proof.
+  intros c1 c2 H. unfold mesma_terminacao in *. exact (iff_sym H).
+Qed.
+
+Lemma mesma_terminacao_trans : forall c1 c2 c3,
+  mesma_terminacao c1 c2 -> mesma_terminacao c2 c3 -> mesma_terminacao c1 c3.
+Proof.
+  intros c1 c2 c3 H12 H23. unfold mesma_terminacao in *.
+  exact (iff_trans H12 H23).
+Qed.
+
+(* --- Lemas auxiliares --- *)
+
+Lemma while_true_nao_termina : forall st st',
+  ~ (st =[ while true do skip end ]=> st').
+Proof.
+  intros st st' Hterm.
+  remember <{ while true do skip end }> as w eqn:Hw.
+  induction Hterm; try discriminate Hw.
+  - (* E_WhileFalse: true avaliaria para false *)
+    inversion Hw; subst. simpl in *. discriminate.
+  - (* E_WhileTrue *)
+    apply IHHterm2. assumption.
+Qed.
+
+Lemma seq_inv : forall c1 c2 st st'',
+  (st =[ c1; c2 ]=> st'') ->
+  exists st', (st =[ c1 ]=> st') /\ (st' =[ c2 ]=> st'').
+Proof.
+  intros c1 c2 st st'' H.
+  inversion H; subst.
+  eexists. split; eassumption.
+Qed.
+
+Definition cmd_apos_X1 : com :=
+  <{ X := 1; if X = 0 then skip else while true do skip end end}>.
+
+Lemma if_apos_atribuicao_nao_termina : forall st st',
+  ~ (st =[ cmd_apos_X1 ]=> st').
+Proof.
+  intros st st' H.
+  apply seq_inv in H. destruct H as [st1 [Hatrib Hif]].
+  inversion Hatrib; subst.
+  inversion Hif; subst.
+  - (* ramo then: depois de X := 1, o teste X = 0 é falso *)
+    simpl in *. discriminate.
+  - (* ramo else: cai no while true do skip *)
+    match goal with
+    | [ Hw : ceval _ _ _ |- _ ] => exact (while_true_nao_termina _ _ Hw)
+    end.
+Qed.
+
+(* --- O contraexemplo --- *)
+
+Theorem mesma_terminacao_nao_e_congruencia :
+  exists c1 c2,
+    mesma_terminacao c1 c2 /\
+    ~ mesma_terminacao <{ X := 1; c1 }> <{ X := 1; c2 }>.
+Proof.
+  exists <{ skip }>, <{ if X = 0 then skip else while true do skip end end}>.
+  split.
+  - (* ambos terminam em algum estado (o if, a partir de empty_st, onde X = 0) *)
+    unfold mesma_terminacao, termina_alguma_vez. split; intros _.
+    + exists empty_st, empty_st.
+      apply E_IfTrue; [ reflexivity | apply E_Skip ].
+    + exists empty_st, empty_st. apply E_Skip.
+  - (* mas, depois de X := 1, o lado direito nunca termina *)
+    unfold mesma_terminacao. intros [Hesq_dir _].
+    assert (Hesq : termina_alguma_vez <{ X := 1; skip }>).
+    { unfold termina_alguma_vez.
+      exists empty_st, (X !-> 1; empty_st).
+      apply E_Seq with (X !-> 1; empty_st).
+      - apply E_Asgn. reflexivity.
+      - apply E_Skip. }
+    destruct (Hesq_dir Hesq) as [st [st' Hd]].
+    exact (if_apos_atribuicao_nao_termina st st' Hd).
+Qed.
+
+(* Esboço informal:
+   - É equivalência: termina_alguma_vez c1 <-> termina_alguma_vez c2 é uma
+     bi-implicação entre duas proposições, e <-> é reflexiva, simétrica e
+     transitiva.
+   - Não é congruência: skip e (if X = 0 then skip else while true do skip end)
+     terminam em algum estado (o segundo a partir de X = 0). Mas, no contexto
+     (X := 1; [ ]), o primeiro ainda termina, enquanto o segundo sempre cai
+     no while true e nunca termina. *)
+
+(**************************** Transformações de Programas ***************************)
+
+(* Uma transformação de programa é uma função que recebe um programa como entrada e 
+produz um programa modificado como saída. Otimizações de compilador, como constant 
+folding (propagação/dobramento de constantes), são exemplos canônicos, mas existem 
+muitos outros.
+
+Uma transformação de programa é correta (sound) se ela preserva o comportamento do 
+programa original. *)
+
+Definition atrans_sound (atrans : aexp -> aexp) : Prop :=
+  forall (a : aexp),
+    aequiv a (atrans a).
+
+Definition btrans_sound (btrans : bexp -> bexp) : Prop :=
+  forall (b : bexp),
+    bequiv b (btrans b).
+
+Definition ctrans_sound (ctrans : com -> com) : Prop :=
+  forall (c : com),
+    cequiv c (ctrans c).
+
+(*** A Transformação de Constant Folding ***)
+
+(* Uma expressão é constante se não contiver referências a variáveis.
+
+Constant folding é uma otimização que encontra expressões constantes e as substitui 
+pelos seus valores. *)
+
+Fixpoint fold_constants_aexp (a : aexp) : aexp :=
+  match a with
+  | ANum n => ANum n
+  | AId x => AId x
+  | <{ a1 + a2 }> =>
+    match (fold_constants_aexp a1,
+           fold_constants_aexp a2)
+    with
+    | (ANum n1, ANum n2) => ANum (n1 + n2)
+    | (a1', a2') => <{ a1' + a2' }>
+    end
+  | <{ a1 - a2 }> =>
+    match (fold_constants_aexp a1,
+           fold_constants_aexp a2)
+    with
+    | (ANum n1, ANum n2) => ANum (n1 - n2)
+    | (a1', a2') => <{ a1' - a2' }>
+    end
+  | <{ a1 * a2 }> =>
+    match (fold_constants_aexp a1,
+           fold_constants_aexp a2)
+    with
+    | (ANum n1, ANum n2) => ANum (n1 * n2)
+    | (a1', a2') => <{ a1' * a2' }>
+    end
+  end.
+
+Example fold_aexp_ex1 :
+    fold_constants_aexp <{ (1 + 2) * X }>
+  = <{ 3 * X }>.
+Proof. reflexivity. Qed.
+
+(* Note que esta versão de constant folding não faz outras coisas ''óbvias'', como 
+eliminar adições triviais (por exemplo, reescrever 0 + X apenas para X): estamos 
+focando em uma única otimização por questão de simplicidade.
+
+Não é difícil incorporar outras formas de simplificar expressões — as definições e as 
+provas apenas ficam mais longas. Veremos algumas nos exercícios. *)
+
+Example fold_aexp_ex2 :
+  fold_constants_aexp <{ X - ((0 * 6) + Y) }> = <{ X - (0 + Y) }>.
+Proof. reflexivity. Qed.
+
+(* Não apenas podemos elevar fold_constants_aexp para expressões booleanas (bexp, nos 
+casos BEq, BNeq e BLe); também podemos procurar expressões booleanas constantes e 
+avaliá-las diretamente no lugar. *)
+
+Fixpoint fold_constants_bexp (b : bexp) : bexp :=
+  match b with
+  | <{true}> => <{true}>
+  | <{false}> => <{false}>
+  | <{ a1 = a2 }> =>
+      match (fold_constants_aexp a1,
+             fold_constants_aexp a2) with
+      | (ANum n1, ANum n2) =>
+          if n1 =? n2 then <{true}> else <{false}>
+      | (a1', a2') =>
+          <{ a1' = a2' }>
+      end
+  | <{ a1 <> a2 }> =>
+      match (fold_constants_aexp a1,
+             fold_constants_aexp a2) with
+      | (ANum n1, ANum n2) =>
+          if negb (n1 =? n2) then <{true}> else <{false}>
+      | (a1', a2') =>
+          <{ a1' <> a2' }>
+      end
+  | <{ a1 <= a2 }> =>
+      match (fold_constants_aexp a1,
+             fold_constants_aexp a2) with
+      | (ANum n1, ANum n2) =>
+          if n1 <=? n2 then <{true}> else <{false}>
+      | (a1', a2') =>
+          <{ a1' <= a2' }>
+      end
+  | <{ a1 > a2 }> =>
+      match (fold_constants_aexp a1,
+             fold_constants_aexp a2) with
+      | (ANum n1, ANum n2) =>
+          if n1 <=? n2 then <{false}> else <{true}>
+      | (a1', a2') =>
+          <{ a1' > a2' }>
+      end
+  | <{ ~ b1 }> =>
+      match (fold_constants_bexp b1) with
+      | <{true}> => <{false}>
+      | <{false}> => <{true}>
+      | b1' => <{ ~ b1' }>
+      end
+  | <{ b1 && b2 }> =>
+      match (fold_constants_bexp b1,
+             fold_constants_bexp b2) with
+      | (<{true}>, <{true}>) => <{true}>
+      | (<{true}>, <{false}>) => <{false}>
+      | (<{false}>, <{true}>) => <{false}>
+      | (<{false}>, <{false}>) => <{false}>
+      | (b1', b2') => <{ b1' && b2' }>
+      end
+  end.
+
+Example fold_bexp_ex1 :
+  fold_constants_bexp <{ true && ~(false && true) }>
+  = <{ true }>.
+Proof. reflexivity. Qed.
+
+Example fold_bexp_ex2 :
+  fold_constants_bexp <{ (X = Y) && (0 = (2 - (1 + 1))) }>
+  = <{ (X = Y) && true }>.
+Proof. reflexivity. Qed.
+
+(* Para dobrar constantes (fold constants) em um comando, nós simplesmente aplicamos 
+as funções de dobramento apropriadas em todas as expressões embutidas nele. *)
+
+Fixpoint fold_constants_com (c : com) : com :=
+  match c with
+  | <{ skip }> =>
+      <{ skip }>
+  | <{ x := a }> =>
+      <{ x := (fold_constants_aexp a) }>
+  | <{ c1 ; c2 }> =>
+      <{ fold_constants_com c1 ; fold_constants_com c2 }>
+  | <{ if b then c1 else c2 end }> =>
+      match fold_constants_bexp b with
+      | <{true}> => fold_constants_com c1
+      | <{false}> => fold_constants_com c2
+      | b' => <{ if b' then fold_constants_com c1
+                       else fold_constants_com c2 end}>
+      end
+  | <{ while b do c1 end }> =>
+      match fold_constants_bexp b with
+      | <{true}> => <{ while true do skip end }>
+      | <{false}> => <{ skip }>
+      | b' => <{ while b' do (fold_constants_com c1) end }>
+      end
+  end.
+
+Example fold_com_ex1 :
+  fold_constants_com
+    (* Programa original: *)
+    <{ X := 4 + 5;
+       Y := X - 3;
+       if (X - Y) = (2 + 4) then skip
+       else Y := 0 end;
+       if 0 <= (4 - (2 + 1)) then Y := 0
+       else skip end;
+       while Y = 0 do
+         X := X + 1
+       end }>
+  = (* Após constant folding: *)
+    <{ X := 9;
+       Y := X - 3;
+       if (X - Y) = 6 then skip
+       else Y := 0 end;
+       Y := 0;
+       while Y = 0 do
+         X := X + 1
+       end }>.
+Proof. reflexivity. Qed.
+
+(*** Correção (Soundness) do Constant Folding ***)
+
+(* Agora precisamos mostrar que o que fizemos está correto.
+
+Aqui está a prova para expressões aritméticas: *)
+
+Theorem fold_constants_aexp_sound :
+  atrans_sound fold_constants_aexp.
+Proof.
+  unfold atrans_sound. intros a. unfold aequiv. intros st.
+  induction a; simpl;
+    (* ANum e AId seguem imediatamente *)
+    try reflexivity;
+    (* APlus, AMinus e AMult seguem da IH
+       e da observação de que
+              aeval st (<{ a1 + a2 }>)
+            = ANum ((aeval st a1) + (aeval st a2))
+            = aeval st (ANum ((aeval st a1) + (aeval st a2)))
+       (e de forma semelhante para AMinus/subtração e AMult/multiplicação) *)
+    try (destruct (fold_constants_aexp a1);
+         destruct (fold_constants_aexp a2);
+         rewrite IHa1; rewrite IHa2; reflexivity). Qed.
+
+(* Exercício *)
+(* Aqui está uma prova informal do caso BEq do argumento de correção (soundness) para 
+o constant folding de expressões booleanas. Leia-a com atenção e compare-a com a 
+prova formal que vem a seguir. Em seguida, preencha o caso BLe da prova formal (sem 
+olhar para o caso BEq, se possível).
+
+Teorema: A função de constant folding para booleanos, fold_constants_bexp, é correta 
+(sound).
+
+Prova: Devemos mostrar que b é equivalente a fold_constants_bexp b, para todas as 
+expressões booleanas b. Procedemos por indução sobre b. Mostramos apenas o caso em 
+que b tem a forma a1 = a2.
+
+Nesse caso, devemos mostrar
+
+      beval st <{ a1 = a2 }>
+    = beval st (fold_constants_bexp <{ a1 = a2 }>).
+
+Há dois casos a considerar:
+
+  - Primeiro, suponha que fold_constants_aexp a1 = ANum n1 e fold_constants_aexp a2 = 
+    ANum n2 para algum n1 e n2.
+
+    Nesse caso, temos
+
+              fold_constants_bexp <{ a1 = a2 }>
+            = if n1 =? n2 then <{true}> else <{false}>
+
+    e
+
+               beval st <{a1 = a2}>
+             = (aeval st a1) =? (aeval st a2).
+
+    Pela correção do constant folding para expressões aritméticas (Lema 
+    fold_constants_aexp_sound), sabemos que
+
+                aeval st a1
+              = aeval st (fold_constants_aexp a1)
+              = aeval st (ANum n1)
+              = n1
+    e
+
+
+                aeval st a2
+              = aeval st (fold_constants_aexp a2)
+              = aeval st (ANum n2)
+              = n2,
+
+    então
+
+
+                beval st <{a1 = a2}>
+              = (aeval a1) =? (aeval a2)
+              = n1 =? n2.
+
+    Além disso, é fácil ver (considerando os casos n1 = n2 e n1 ≠ n2 separadamente) que
+
+
+               beval st (if n1 =? n2 then <{true}> else <{false}>)
+            = if n1 =? n2 then beval st <{true}> else beval st <{false}>
+            = if n1 =? n2 then true else false
+            = n1 =? n2.
+
+    Portanto,
+
+                beval st (<{ a1 = a2 }>)
+              = n1 =? n2
+              = beval st (if n1 =? n2 then <{true}> else <{false}>),
+
+    como queríamos demonstrar.
+
+    - Caso contrário, um dentre fold_constants_aexp a1 e fold_constants_aexp a2 não é 
+      uma constante. Nesse caso, devemos mostrar
+
+
+                beval st <{a1 = a2}>
+              = beval st (<{ (fold_constants_aexp a1) =
+                             (fold_constants_aexp a2) }>),
+
+    o que, pela definição de beval, é o mesmo que mostrar
+
+
+                (aeval st a1) =? (aeval st a2)
+              = (aeval st (fold_constants_aexp a1)) =?
+                        (aeval st (fold_constants_aexp a2)).
+
+    Mas a correção do constant folding para expressões aritméticas 
+    (fold_constants_aexp_sound) nos dá
+
+                aeval st a1 = aeval st (fold_constants_aexp a1)
+                aeval st a2 = aeval st (fold_constants_aexp a2),
+
+    completando o caso. ☐ *)
+
+Theorem fold_constants_bexp_sound:
+  btrans_sound fold_constants_bexp.
+Proof.
+  unfold btrans_sound. intros b. unfold bequiv. intros st.
+  induction b;
+    (* true e false são imediatos *)
+    try reflexivity.
+- (* BEq *)
+    simpl.
+    remember (fold_constants_aexp a1) as a1' eqn:Heqa1'.
+    remember (fold_constants_aexp a2) as a2' eqn:Heqa2'.
+    replace (aeval st a1) with (aeval st a1') by
+       (subst a1'; rewrite <- fold_constants_aexp_sound; reflexivity).
+    replace (aeval st a2) with (aeval st a2') by
+       (subst a2'; rewrite <- fold_constants_aexp_sound; reflexivity).
+    destruct a1'; destruct a2'; try reflexivity.
+    (* O único caso interessante é quando tanto a1 quanto a2
+       viram constantes após dobrar *)
+      simpl. destruct (n =? n0); reflexivity.
+- (* BNeq *)
+    simpl.
+    remember (fold_constants_aexp a1) as a1' eqn:Heqa1'.
+    remember (fold_constants_aexp a2) as a2' eqn:Heqa2'.
+    replace (aeval st a1) with (aeval st a1') by
+       (subst a1'; rewrite <- fold_constants_aexp_sound; reflexivity).
+    replace (aeval st a2) with (aeval st a2') by
+       (subst a2'; rewrite <- fold_constants_aexp_sound; reflexivity).
+    destruct a1'; destruct a2'; try reflexivity.
+    (* O único caso interessante é quando tanto a1 quanto a2
+       viram constantes após dobrar *)
+      simpl. destruct (n =? n0); reflexivity.
+- (* BLe *)
+    simpl.
+    remember (fold_constants_aexp a1) as a1' eqn:Heqa1'.
+    remember (fold_constants_aexp a2) as a2' eqn:Heqa2'.
+    replace (aeval st a1) with (aeval st a1') by
+       (subst a1'; rewrite <- fold_constants_aexp_sound; reflexivity).
+    replace (aeval st a2) with (aeval st a2') by
+       (subst a2'; rewrite <- fold_constants_aexp_sound; reflexivity).
+    destruct a1'; destruct a2'; try reflexivity.
+      simpl. destruct (n <=? n0); reflexivity.
+- (* BGt *)
+    simpl.
+    remember (fold_constants_aexp a1) as a1' eqn:Heqa1'.
+    remember (fold_constants_aexp a2) as a2' eqn:Heqa2'.
+    replace (aeval st a1) with (aeval st a1') by
+       (subst a1'; rewrite <- fold_constants_aexp_sound; reflexivity).
+    replace (aeval st a2) with (aeval st a2') by
+       (subst a2'; rewrite <- fold_constants_aexp_sound; reflexivity).
+    destruct a1'; destruct a2'; try reflexivity.
+      simpl. destruct (n <=? n0); reflexivity.
+- (* BNot *)
+    simpl. remember (fold_constants_bexp b) as b' eqn:Heqb'.
+    rewrite IHb.
+    destruct b'; reflexivity.
+- (* BAnd *)
+    simpl.
+    remember (fold_constants_bexp b1) as b1' eqn:Heqb1'.
+    remember (fold_constants_bexp b2) as b2' eqn:Heqb2'.
+    rewrite IHb1. rewrite IHb2.
+    destruct b1'; destruct b2'; reflexivity.
+Qed.
+
+(* Exercício *)
+(* Complete o caso do while da seguinte prova. *)
+
+Theorem fold_constants_com_sound :
+  ctrans_sound fold_constants_com.
+Proof.
+  unfold ctrans_sound. intros c.
+  induction c; simpl.
+- (* skip *) apply refl_cequiv.
+- (* := *) apply CAsgn_congruence.
+              apply fold_constants_aexp_sound.
+- (* ; *) apply CSeq_congruence; assumption.
+- (* if *)
+    assert (bequiv b (fold_constants_bexp b)). {
+      apply fold_constants_bexp_sound. }
+    destruct (fold_constants_bexp b) eqn:Heqb;
+      try (apply CIf_congruence; assumption).
+      (* (Se a otimização não eliminar o if, então o
+          resultado é fácil de provar a partir da IH [Hipótese de Indução] e de
+          fold_constants_bexp_sound.) *)
+    + (* b sempre verdadeiro *)
+      apply trans_cequiv with c1; try assumption.
+      apply if_true; assumption.
+    + (* b sempre falso *)
+      apply trans_cequiv with c2; try assumption.
+      apply if_false; assumption.
+- (* while *)
+    assert (bequiv b (fold_constants_bexp b)). {
+      apply fold_constants_bexp_sound. }
+    destruct (fold_constants_bexp b) eqn:Heqb;
+      try (apply CWhile_congruence; assumption).
+    + apply while_true; assumption.
+    + apply while_false; assumption.
+Qed.
+
+(*** Corretude da Eliminação de (0 + n), Revisitada ***)
+
+(* Exercício *)
+(* Lembre-se da definição de optimize_0plus do capítulo Imp de Logical Foundations: 
+
+    Fixpoint optimize_0plus (a:aexp) : aexp :=
+      match a with
+      | ANum n ⇒
+          ANum n
+      | <{ 0 + a2 }> ⇒
+          optimize_0plus a2
+      | <{ a1 + a2 }> ⇒
+          <{ (optimize_0plus a1) + (optimize_0plus a2) }>
+      | <{ a1 - a2 }> ⇒
+          <{ (optimize_0plus a1) - (optimize_0plus a2) }>
+      | <{ a1 × a2 }> ⇒
+          <{ (optimize_0plus a1) × (optimize_0plus a2) }>
+      end.
+    
+Note que essa função é definida sobre a versão antiga de aexps, sem estados.
+
+Escreva uma nova versão dessa função que trate variáveis (deixando-as inalteradas), além 
+de versões análogas para bexps e comandos: 
+
+     optimize_0plus_aexp
+     optimize_0plus_bexp
+     optimize_0plus_com *)
+
+Fixpoint optimize_0plus_aexp (a : aexp) : aexp :=
+  match a with 
+  | ANum n =>
+      ANum n
+  | AId s =>
+      AId s
+  | <{ 0 + a2 }> =>
+      optimize_0plus_aexp a2
+  | <{ a1 + a2 }> =>
+      <{ (optimize_0plus_aexp a1) + (optimize_0plus_aexp a2) }>
+  | <{ a1 - a2 }> =>
+      <{ (optimize_0plus_aexp a1) - (optimize_0plus_aexp a2) }>
+  | <{ a1 * a2 }> =>
+      <{ (optimize_0plus_aexp a1) * (optimize_0plus_aexp a2) }>
+  end.
+
+Fixpoint optimize_0plus_bexp (b : bexp) : bexp :=
+  match b with
+  | BTrue =>
+      BTrue
+  | BFalse =>
+      BFalse
+  | BEq a1 a2 =>
+      BEq (optimize_0plus_aexp a1) (optimize_0plus_aexp a2)
+  | BNeq a1 a2 =>
+      BNeq (optimize_0plus_aexp a1) (optimize_0plus_aexp a2)
+  | BLe a1 a2 =>
+      BLe (optimize_0plus_aexp a1) (optimize_0plus_aexp a2)
+  | BGt a1 a2 =>
+      BGt (optimize_0plus_aexp a1) (optimize_0plus_aexp a2)
+  | BNot b1 =>
+     BNot (optimize_0plus_bexp b1)
+  | BAnd b1 b2 =>
+     BAnd (optimize_0plus_bexp b1) (optimize_0plus_bexp b2)
+  end.
+    
+Fixpoint optimize_0plus_com (c : com) : com :=
+  match c with 
+  | CSkip =>
+      CSkip
+  | CAsgn s a =>
+      CAsgn s (optimize_0plus_aexp a)
+  | CSeq c1 c2 =>
+      CSeq (optimize_0plus_com c1) (optimize_0plus_com c2)
+  | CIf b c1 c2 =>
+      CIf (optimize_0plus_bexp b) (optimize_0plus_com c1) (optimize_0plus_com c2)
+  | CWhile b c =>
+      CWhile (optimize_0plus_bexp b) (optimize_0plus_com c)
+  end.
+
+Example test_optimize_0plus:
+    optimize_0plus_com
+       <{ while X <> 0 do X := 0 + X - 1 end }>
+  = <{ while X <> 0 do X := X - 1 end }>.
+Proof.
+  reflexivity.
+Qed.
+
+(* Prove que essas três funções são corretas, assim como fizemos para fold_constants_×. 
+Certifique-se de usar os lemas de congruência na prova de optimize_0plus_com — caso 
+contrário, ela ficará longa! *)
+
+Theorem optimize_0plus_aexp_sound:
+  atrans_sound optimize_0plus_aexp.
+Proof.
+  unfold atrans_sound. intros a. unfold aequiv. intros st.
+  induction a; simpl;
+    try reflexivity;
+    try (rewrite IHa1; rewrite IHa2; reflexivity).
+    (* APlus *)
+    destruct a1; try (rewrite IHa1; rewrite IHa2; reflexivity);
+       (* a1 = ANum n *)
+    destruct n; simpl; rewrite IHa2; reflexivity.    
+Qed.
+
+Theorem optimize_0plus_bexp_sound :
+  btrans_sound optimize_0plus_bexp.
+Proof.
+  unfold btrans_sound. intros b. unfold bequiv. intros st.
+  induction b; simpl;
+  try reflexivity; (* resolve BTrue e BFalse *)
+  try (rewrite <- (optimize_0plus_aexp_sound a1 st);
+    rewrite <- (optimize_0plus_aexp_sound a2 st);
+    reflexivity).
+  try (rewrite IHb; reflexivity). (* Resolve BNot *)
+  (* Reslove BAnd *)
+  rewrite IHb1, IHb2; reflexivity.
+Qed.
+
+Theorem optimize_0plus_com_sound :
+  ctrans_sound optimize_0plus_com.
+Proof.
+  unfold ctrans_sound. intros c. induction c; simpl.
+  - (* Skip *) apply refl_cequiv.
+  - (* := *) apply CAsgn_congruence.
+              apply optimize_0plus_aexp_sound.
+  - (* ; *) apply CSeq_congruence; assumption.
+  - (* if *)
+    apply CIf_congruence; try assumption.
+    apply optimize_0plus_bexp_sound.
+- (* while *)
+    apply CWhile_congruence; try assumption.
+    apply optimize_0plus_bexp_sound.
+Qed.
+
+(* Por fim, vamos definir um otimizador composto sobre comandos que primeiro dobra 
+constantes (usando fold_constants_com) e depois elimina termos 0 + n (usando 
+optimize_0plus_com). *)
+
+Definition optimizer (c : com) := optimize_0plus_com (fold_constants_com c).
+
+(* Prove que esse otimizador é correto *)
+
+Theorem optimizer_sound :
+  ctrans_sound optimizer.
+Proof.
+  unfold optimizer, ctrans_sound. 
+  intros c. 
+  apply trans_cequiv with (fold_constants_com c).
+  - apply fold_constants_com_sound.
+  - apply optimize_0plus_com_sound.
+Qed.
+    
+(******************************* Provando Desequivalência ***************************)
+
+(* A seguir, vamos analisar alguns programas que não são equivalentes.
+
+Suponha que c1 seja um comando da forma
+
+  X := a1; Y := a2
+
+e c2 seja o comando
+
+  X := a1; Y := a2'
+
+onde a2' é formado substituindo a1 em todas as ocorrências de X em a2.
+
+Por exemplo, c1 e c2 poderiam ser:
+
+  c1  =  (X := 42 + 53;
+          Y := Y + X)
+
+  c2  =  (X := 42 + 53;
+          Y := Y + (42 + 53))
+
+Claramente, esses c1 e c2 em particular são equivalentes. Isso vale em geral?
+
+Veremos em um instante que não, mas vale a pena parar agora e ver se você consegue 
+encontrar um contraexemplo por conta própria.
+
+Mais formalmente, aqui está a função que substitui uma expressão aritmética u em cada 
+ocorrência de uma dada variável x em outra expressão a: *)
+
+Fixpoint subst_aexp (x : string) (u : aexp) (a : aexp) : aexp :=
+  match a with
+  | ANum n =>
+      ANum n
+  | AId x' =>
+      if String.eqb x x' then u else AId x'
+  | <{ a1 + a2 }> =>
+      <{ (subst_aexp x u a1) + (subst_aexp x u a2) }>
+  | <{ a1 - a2 }> =>
+      <{ (subst_aexp x u a1) - (subst_aexp x u a2) }>
+  | <{ a1 * a2 }> =>
+      <{ (subst_aexp x u a1) * (subst_aexp x u a2) }>
+  end.
+
+Example subst_aexp_ex :
+  subst_aexp X <{42 + 53}> <{Y + X}>
+  = <{ Y + (42 + 53)}>.
+Proof. simpl. reflexivity. Qed.
+
+(* E aqui está a propriedade que nos interessa, que afirma que os comandos c1 e c2, 
+conforme descrito acima, são sempre equivalentes. *)
+
+Definition subst_equiv_property : Prop := forall x1 x2 a1 a2,
+  cequiv <{ x1 := a1; x2 := a2 }>
+         <{ x1 := a1; x2 := subst_aexp x1 a1 a2 }>.
+
+(* Infelizmente, a propriedade nem sempre se mantém válida.
+
+Aqui está um contraexemplo:
+
+  X := X + 1; Y := X
+
+Se realizarmos a substituição, obtemos
+
+  X := X + 1; Y := X + 1
+
+o que claramente não é equivalente. *)
+
+Theorem subst_inequiv :
+  ~ subst_equiv_property.
+Proof.
+  unfold subst_equiv_property.
+  intros Contra.
+  (* Aqui está o contraexemplo: assumir que subst_equiv_property
+     é válida nos permite provar que esses dois programas são
+     equivalentes... *)
+  remember <{ X := X + 1;
+              Y := X }>
+      as c1.
+  remember <{ X := X + 1;
+              Y := X + 1 }>
+      as c2.
+  assert (cequiv c1 c2) by (subst; apply Contra).
+  clear Contra.
+  (* ... nos permite mostrar que o comando c2 pode terminar
+     em dois estados finais diferentes:
+        st1 = (Y !-> 1 ; X !-> 1)
+        st2 = (Y !-> 2 ; X !-> 1). *)
+  remember (Y !-> 1 ; X !-> 1) as st1.
+  remember (Y !-> 2 ; X !-> 1) as st2.
+  assert (H1 : empty_st =[ c1 ]=> st1);
+  assert (H2 : empty_st =[ c2 ]=> st2);
+  try (subst;
+       apply E_Seq with (st' := (X !-> 1));
+       apply E_Asgn; reflexivity).
+  clear Heqc1 Heqc2.
+  apply H in H1.
+  clear H.
+  (* Por fim, usamos o fato de que a avaliação é determinística
+     para obter uma contradição. *)
+  assert (Hcontra : st1 = st2)
+    by (apply (ceval_deterministic c2 empty_st); assumption).
+  clear H1 H2.
+  assert (Hcontra' : st1 Y = st2 Y)
+    by (rewrite Hcontra; reflexivity).
+  subst. discriminate. Qed.
+
+(* Exercício *)
+(* A equivalência que tínhamos em mente acima não era um completo absurdo — 
+na verdade, estava quase certa. Para torná-la correta, só precisamos excluir o caso 
+em que a variável X ocorre no lado direito da primeira instrução de atribuição. *)
+
+Inductive var_not_used_in_aexp (x : string) : aexp -> Prop :=
+  | VNUNum : forall n, var_not_used_in_aexp x (ANum n)
+  | VNUId : forall y, x <> y -> var_not_used_in_aexp x (AId y)
+  | VNUPlus : forall a1 a2,
+      var_not_used_in_aexp x a1 ->
+      var_not_used_in_aexp x a2 ->
+      var_not_used_in_aexp x (<{ a1 + a2 }>)
+  | VNUMinus : forall a1 a2,
+      var_not_used_in_aexp x a1 ->
+      var_not_used_in_aexp x a2 ->
+      var_not_used_in_aexp x (<{ a1 - a2 }>)
+  | VNUMult : forall a1 a2,
+      var_not_used_in_aexp x a1 ->
+      var_not_used_in_aexp x a2 ->
+      var_not_used_in_aexp x (<{ a1 * a2 }>).
+      
+Lemma aeval_weakening : forall x st a ni,
+  var_not_used_in_aexp x a ->
+  aeval (x !-> ni ; st) a = aeval st a.
+Proof.
+  intros x st a ni H.
+   induction H as 
+   [n | y | a1 a2 Ha1 IHa1 Ha2 IHa2 |
+    a1 a2 Ha1 IHa1 Ha2 IHa2 |
+    a1 a2 Ha1 IHa1 Ha2 IHa2]; simpl;
+   (* Casos Plus, Minus e Mult *)
+    try (rewrite IHa1, 
+    IHa2; reflexivity).
+  - (* VNUNum *) 
+    reflexivity.
+  - (* VNUId *)
+    unfold t_update. 
+    rewrite <- String.eqb_neq in H. 
+    rewrite H. reflexivity.
+Qed.
+
+(* Usando var_not_used_in_aexp, formalize e prove uma versão correta de 
+subst_equiv_property. *)
+
+Definition subst_equiv_property' : Prop := forall x1 x2 a1 a2,
+  var_not_used_in_aexp x1 a1 -> cequiv <{ x1 := a1; x2 := a2 }>
+         <{ x1 := a1; x2 := subst_aexp x1 a1 a2 }>.
+
+Theorem subst_equiv_correct:
+   subst_equiv_property'.
+Proof.
+  unfold subst_equiv_property', cequiv.
+  intros x1 x2 a1 a2 H st st'.
+  assert (Hsubst : aeval (x1 !-> aeval st a1; st) (subst_aexp x1 a1 a2) =
+                   aeval (x1 !-> aeval st a1; st) a2).
+  { induction a2; simpl;
+    try (rewrite IHa2_1, IHa2_2; reflexivity).
+    - (* ANum *) reflexivity.
+    - (* AId *)
+      destruct (x1 =? x)%string eqn:E.
+      + apply String.eqb_eq in E; subst.
+        rewrite aeval_weakening; auto.
+        unfold t_update. rewrite String.eqb_refl. reflexivity.
+      + simpl. unfold t_update. rewrite E. reflexivity. }
+  split; intros Heval;
+  inversion Heval; subst;
+  inversion H2; subst;
+  inversion H5; subst;
+  apply E_Seq with (x1 !-> aeval st a1; st).
+  - (* -> : avalia x1 := a1 até o estado intermediário *)
+    apply E_Asgn. reflexivity.
+  - (* -> : avalia x2 := subst_aexp x1 a1 a2 usando a equivalência aritmética *)
+    apply E_Asgn. rewrite Hsubst. reflexivity.
+  - (* <- : avalia x1 := a1 até o estado intermediário *)
+    apply E_Asgn. reflexivity.
+  - (* <- : avalia x2 := a2 usando a equivalência aritmética invertida *)
+    apply E_Asgn. rewrite <- Hsubst. reflexivity.
+Qed.
