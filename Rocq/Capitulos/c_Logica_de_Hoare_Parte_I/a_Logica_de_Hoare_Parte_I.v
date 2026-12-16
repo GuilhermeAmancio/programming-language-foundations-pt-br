@@ -295,3 +295,78 @@ Por exemplo,
       {{X = m + 1}} é válida para qualquer escolha de m. Note que m nas duas 
       asserções é uma referência à variável m do Rocq, que está ligada fora da 
       tripla de Hoare. *)
+
+(* Exercício *)
+(* Parafraseie o texto a seguir em português. *)
+
+(*    1) {{True}} c {{X = 5}}
+          Se c terminar, a partir de qualquer estado inicial, o estado final 
+          tem X = 5.
+
+      2) ∀ m, {{X = m}} c {{X = m + 5)}}
+         Para todo m, se c termina a partir de um estado em que X = m, o estado
+         final tem X = m + 5. Ou seja, c soma 5 a X.
+
+      3) {{X ≤ Y}} c {{Y ≤ X}}
+         Se c termina a partir de um estado em que X ≤ Y, o estado final tem 
+         Y ≤ X.
+
+      4) {{True}} c {{False}}
+         c não termina a partir de nenhum estado inicial (diverge sempre), pois 
+         nenhum estado final satisfaz False.
+
+      5) ∀ m, {{X = m}} c {{Y = real_fact m}}
+         Para todo m, se c termina a partir de um estado em que X = m, o estado 
+         final tem Y igual ao fatorial de m. Ou seja, c calcula em Y o fatorial 
+         de X.
+
+      6) ∀ m, {{X = m}} c {{(Z × Z) ≤ m ∧ ¬ (((S Z) × (S Z)) ≤ m)}}
+         Para todo m, se c termina a partir de um estado em que X = m, o estado
+         final tem Z × Z ≤ m, mas (Z + 1) × (Z + 1) > m. Ou seja, Z é a raiz 
+         quadrada inteira (arredondada para baixo) de m. *)
+
+(* Exercício *)
+(* Quais das seguintes triplas de Hoare são válidas — ou seja, a relação afirmada 
+   entre P, c e Q é verdadeira?
+
+    1) {{True}} X := 5 {{X = 5}}
+        Resposta: Válida. Independentemente do estado inicial (True), após atribuir 5 a X, 
+        a pós-condição X = 5 é satisfeita.
+
+    2) {{X = 2}} X := X + 1 {{X = 3}}
+        Resposta: Válida. Partindo de um estado em que X = 2, ao incrementar X em 1, o 
+        estado final satisfaz X = 3.
+
+    3) {{True}} X := 5; Y := 0 {{X = 5}}
+        Resposta: Válida. Após atribuir 5 a X e 0 a Y, o valor de X permanece 5, 
+        satisfazendo X = 5.
+
+    4) {{X = 2 ∧ X = 3}} X := 5 {{X = 0}}
+        Resposta: Válida. A pré-condição X = 2 ∧ X = 3 é impossível de ser satisfeita 
+        em qualquer estado; logo, a implicação é verdadeira por vacuidade.
+
+    5) {{True}} skip {{False}}
+        Resposta: Inválida. Partindo de qualquer estado (True), o comando skip termina 
+        sem alterar o estado, nunca podendo alcançar um estado que satisfaça False.
+
+    6) {{False}} skip {{True}}
+        Resposta: Válida. Como nenhum estado inicial satisfaz False, a tripla é verdadeira 
+        por vacuidade.
+
+    7) {{True}} while true do skip end {{False}}
+        Resposta: Válida. O laço while true do skip end nunca termina. Como a correção 
+        parcial exige a pós-condição apenas em caso de término, a tripla é válida por 
+        vacuidade.
+
+    8) {{X = 0}}
+         while X = 0 do X := X + 1 end
+      {{X = 1}}
+        Resposta: Válida. Com X = 0 inicialmente, o laço executa uma única vez, 
+        atualizando X para 1 e encerrando em seguida, satisfazendo X = 1.
+
+    9) {{X = 1}}
+         while X ≠ 0 do X := X + 1 end
+      {{X = 100}}
+        Resposta: Válida. Iniciando com X = 1 e incrementando X a cada iteração, a 
+        condição X ≠ 0 permanece sempre verdadeira (nos naturais/inteiros) e o laço 
+        nunca termina, tornando a tripla válida na correção parcial. *)
