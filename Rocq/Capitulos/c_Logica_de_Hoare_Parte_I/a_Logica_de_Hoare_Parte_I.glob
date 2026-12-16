@@ -1,0 +1,336 @@
+DIGEST b828febc3b4b05f633ba85478487398b
+Fa_Logica_de_Hoare_Parte_I
+R107:110 PLF.Maps <> <> lib
+R140:143 Stdlib.Bool.Bool <> <> lib
+R173:177 Stdlib.Arith.Arith <> <> lib
+R207:211 Stdlib.Arith.EqNat <> <> lib
+R241:248 Stdlib.Arith.PeanoNat <> <> lib
+R258:260 Stdlib.Arith.PeanoNat Nat <> mod
+R290:292 Stdlib.micromega.Lia <> <> lib
+R319:321 PLF.Imp <> <> lib
+def 4292:4300 <> Assertion
+R4310:4313 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4305:4309 PLF.Imp <> state def
+mod 4642:4653 <> ExAssertions
+def 4667:4676 ExAssertions assertion1
+R4680:4688 a_Logica_de_Hoare_Parte_I <> Assertion def
+binder 4697:4698 <> st:1
+R4707:4710 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R4703:4704 a_Logica_de_Hoare_Parte_I <> st:1 var
+R4706:4706 PLF.Imp <> X def
+R4711:4712 a_Logica_de_Hoare_Parte_I <> st:1 var
+R4714:4714 PLF.Imp <> Y def
+def 4728:4737 ExAssertions assertion2
+R4741:4749 a_Logica_de_Hoare_Parte_I <> Assertion def
+binder 4760:4761 <> st:2
+R4774:4777 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R4770:4772 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4766:4767 a_Logica_de_Hoare_Parte_I <> st:2 var
+R4769:4769 PLF.Imp <> X def
+R4782:4785 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R4778:4779 a_Logica_de_Hoare_Parte_I <> st:2 var
+R4781:4781 PLF.Imp <> X def
+R4786:4787 a_Logica_de_Hoare_Parte_I <> st:2 var
+R4789:4789 PLF.Imp <> Y def
+def 4803:4812 ExAssertions assertion3
+R4816:4824 a_Logica_de_Hoare_Parte_I <> Assertion def
+binder 4835:4836 <> st:3
+R4860:4875 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4852:4855 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R4845:4847 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R4841:4842 a_Logica_de_Hoare_Parte_I <> st:3 var
+R4844:4844 PLF.Imp <> Z def
+R4848:4849 a_Logica_de_Hoare_Parte_I <> st:3 var
+R4851:4851 PLF.Imp <> Z def
+R4856:4857 a_Logica_de_Hoare_Parte_I <> st:3 var
+R4859:4859 PLF.Imp <> X def
+R4876:4878 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R4912:4912 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R4879:4879 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R4903:4907 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R4880:4880 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R4889:4893 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R4902:4902 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R4881:4881 Corelib.Init.Datatypes <> S constr
+R4884:4885 a_Logica_de_Hoare_Parte_I <> st:3 var
+R4887:4887 PLF.Imp <> Z def
+R4894:4894 Corelib.Init.Datatypes <> S constr
+R4897:4898 a_Logica_de_Hoare_Parte_I <> st:3 var
+R4900:4900 PLF.Imp <> Z def
+R4908:4909 a_Logica_de_Hoare_Parte_I <> st:3 var
+R4911:4911 PLF.Imp <> X def
+def 4926:4935 ExAssertions assertion4
+R4939:4947 a_Logica_de_Hoare_Parte_I <> Assertion def
+binder 4958:4959 <> st:4
+R4968:4970 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4964:4965 a_Logica_de_Hoare_Parte_I <> st:4 var
+R4967:4967 PLF.Imp <> Z def
+R4971:4973 Stdlib.Arith.PeanoNat Nat max def
+R4976:4977 a_Logica_de_Hoare_Parte_I <> st:4 var
+R4979:4979 PLF.Imp <> X def
+R4983:4984 a_Logica_de_Hoare_Parte_I <> st:4 var
+R4986:4986 PLF.Imp <> Y def
+R5425:5436 a_Logica_de_Hoare_Parte_I ExAssertions <> mod
+def 8217:8220 <> Aexp
+R8237:8240 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8232:8236 PLF.Imp <> state def
+R8241:8243 Corelib.Init.Datatypes <> nat ind
+def 8258:8271 <> assert_of_Prop
+binder 8274:8274 <> P:5
+R8286:8294 a_Logica_de_Hoare_Parte_I <> Assertion def
+R8308:8308 a_Logica_de_Hoare_Parte_I <> P:5 var
+def 8322:8332 <> Aexp_of_nat
+R8339:8341 Corelib.Init.Datatypes <> nat ind
+binder 8335:8335 <> n:6
+R8346:8349 a_Logica_de_Hoare_Parte_I <> Aexp def
+R8363:8363 a_Logica_de_Hoare_Parte_I <> n:6 var
+def 8377:8388 <> Aexp_of_aexp
+R8395:8398 PLF.Imp <> aexp ind
+binder 8391:8391 <> a:7
+R8403:8406 a_Logica_de_Hoare_Parte_I <> Aexp def
+binder 8415:8416 <> st:8
+R8421:8425 PLF.Imp <> aeval def
+R8427:8428 a_Logica_de_Hoare_Parte_I <> st:8 var
+R8430:8430 a_Logica_de_Hoare_Parte_I <> a:7 var
+R8434:8482 a_Logica_de_Hoare_Parte_I <> assert_of_Prop def
+R8485:8519 a_Logica_de_Hoare_Parte_I <> Aexp_of_nat def
+R8522:8558 a_Logica_de_Hoare_Parte_I <> Aexp_of_aexp def
+R8572:8585 a_Logica_de_Hoare_Parte_I <> assert_of_Prop def
+R8600:8610 a_Logica_de_Hoare_Parte_I <> Aexp_of_nat def
+R8625:8636 a_Logica_de_Hoare_Parte_I <> Aexp_of_aexp def
+binder 8858:8859 <> st:9
+R8875:8878 a_Logica_de_Hoare_Parte_I <> Aexp def
+R8881:8882 a_Logica_de_Hoare_Parte_I <> st:9 var
+R8893:8896 a_Logica_de_Hoare_Parte_I <> Aexp def
+R8899:8900 a_Logica_de_Hoare_Parte_I <> st:9 var
+not 8837:8837 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x
+binder 9106:9107 <> st:10
+R9128:9131 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9115:9123 a_Logica_de_Hoare_Parte_I <> Assertion def
+R9126:9127 a_Logica_de_Hoare_Parte_I <> st:10 var
+R9135:9143 a_Logica_de_Hoare_Parte_I <> Assertion def
+R9146:9147 a_Logica_de_Hoare_Parte_I <> st:10 var
+not 9089:9089 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'->'_x
+binder 9246:9247 <> st:11
+R9268:9272 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R9255:9263 a_Logica_de_Hoare_Parte_I <> Assertion def
+R9266:9267 a_Logica_de_Hoare_Parte_I <> st:11 var
+R9276:9284 a_Logica_de_Hoare_Parte_I <> Assertion def
+R9287:9288 a_Logica_de_Hoare_Parte_I <> st:11 var
+not 9228:9228 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'<->'_x
+binder 9366:9367 <> st:12
+R9388:9391 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R9375:9383 a_Logica_de_Hoare_Parte_I <> Assertion def
+R9386:9387 a_Logica_de_Hoare_Parte_I <> st:12 var
+R9395:9403 a_Logica_de_Hoare_Parte_I <> Assertion def
+R9406:9407 a_Logica_de_Hoare_Parte_I <> st:12 var
+not 9349:9349 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'\/'_x
+binder 9505:9506 <> st:13
+R9527:9530 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9514:9522 a_Logica_de_Hoare_Parte_I <> Assertion def
+R9525:9526 a_Logica_de_Hoare_Parte_I <> st:13 var
+R9534:9542 a_Logica_de_Hoare_Parte_I <> Assertion def
+R9545:9546 a_Logica_de_Hoare_Parte_I <> st:13 var
+not 9488:9488 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'/\'_x
+binder 9641:9642 <> st:14
+R9647:9649 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R9666:9666 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R9653:9661 a_Logica_de_Hoare_Parte_I <> Assertion def
+R9664:9665 a_Logica_de_Hoare_Parte_I <> st:14 var
+not 9627:9627 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'~'_x
+binder 9763:9764 <> st:15
+R9780:9782 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9772:9775 a_Logica_de_Hoare_Parte_I <> Aexp def
+R9778:9779 a_Logica_de_Hoare_Parte_I <> st:15 var
+R9786:9789 a_Logica_de_Hoare_Parte_I <> Aexp def
+R9792:9793 a_Logica_de_Hoare_Parte_I <> st:15 var
+not 9747:9747 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'='_x
+binder 9870:9871 <> st:16
+R9887:9890 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R9879:9882 a_Logica_de_Hoare_Parte_I <> Aexp def
+R9885:9886 a_Logica_de_Hoare_Parte_I <> st:16 var
+R9894:9897 a_Logica_de_Hoare_Parte_I <> Aexp def
+R9900:9901 a_Logica_de_Hoare_Parte_I <> st:16 var
+not 9853:9853 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'<>'_x
+binder 9978:9979 <> st:17
+R9995:9998 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R9987:9990 a_Logica_de_Hoare_Parte_I <> Aexp def
+R9993:9994 a_Logica_de_Hoare_Parte_I <> st:17 var
+R10002:10005 a_Logica_de_Hoare_Parte_I <> Aexp def
+R10008:10009 a_Logica_de_Hoare_Parte_I <> st:17 var
+not 9961:9961 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'<='_x
+binder 10085:10086 <> st:18
+R10102:10104 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R10094:10097 a_Logica_de_Hoare_Parte_I <> Aexp def
+R10100:10101 a_Logica_de_Hoare_Parte_I <> st:18 var
+R10108:10111 a_Logica_de_Hoare_Parte_I <> Aexp def
+R10114:10115 a_Logica_de_Hoare_Parte_I <> st:18 var
+not 10069:10069 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'<'_x
+binder 10192:10193 <> st:19
+R10209:10212 Corelib.Init.Peano <> ::nat_scope:x_'>='_x not
+R10201:10204 a_Logica_de_Hoare_Parte_I <> Aexp def
+R10207:10208 a_Logica_de_Hoare_Parte_I <> st:19 var
+R10216:10219 a_Logica_de_Hoare_Parte_I <> Aexp def
+R10222:10223 a_Logica_de_Hoare_Parte_I <> st:19 var
+not 10175:10175 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'>='_x
+binder 10299:10300 <> st:20
+R10316:10318 Corelib.Init.Peano <> ::nat_scope:x_'>'_x not
+R10308:10311 a_Logica_de_Hoare_Parte_I <> Aexp def
+R10314:10315 a_Logica_de_Hoare_Parte_I <> st:20 var
+R10322:10325 a_Logica_de_Hoare_Parte_I <> Aexp def
+R10328:10329 a_Logica_de_Hoare_Parte_I <> st:20 var
+not 10283:10283 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'>'_x
+R10401:10404 Corelib.Init.Logic <> True ind
+not 10389:10389 <> :::'True'
+binder 10433:10434 <> st:21
+R10439:10442 a_Logica_de_Hoare_Parte_I <> :::'True' not
+not 10416:10416 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'True'
+R10514:10518 Corelib.Init.Logic <> False ind
+not 10501:10501 <> :::'False'
+binder 10548:10549 <> st:22
+R10554:10558 a_Logica_de_Hoare_Parte_I <> :::'False' not
+not 10530:10530 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'False'
+binder 10634:10635 <> st:23
+R10651:10653 Corelib.Init.Nat <> ::nat_scope:x_'+'_x not
+R10643:10646 a_Logica_de_Hoare_Parte_I <> Aexp def
+R10649:10650 a_Logica_de_Hoare_Parte_I <> st:23 var
+R10657:10660 a_Logica_de_Hoare_Parte_I <> Aexp def
+R10663:10664 a_Logica_de_Hoare_Parte_I <> st:23 var
+not 10618:10618 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'+'_x
+binder 10760:10761 <> st:24
+R10777:10779 Corelib.Init.Nat <> ::nat_scope:x_'-'_x not
+R10769:10772 a_Logica_de_Hoare_Parte_I <> Aexp def
+R10775:10776 a_Logica_de_Hoare_Parte_I <> st:24 var
+R10783:10786 a_Logica_de_Hoare_Parte_I <> Aexp def
+R10789:10790 a_Logica_de_Hoare_Parte_I <> st:24 var
+not 10744:10744 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'-'_x
+binder 10886:10887 <> st:25
+R10903:10905 Corelib.Init.Nat <> ::nat_scope:x_'*'_x not
+R10895:10898 a_Logica_de_Hoare_Parte_I <> Aexp def
+R10901:10902 a_Logica_de_Hoare_Parte_I <> st:25 var
+R10909:10912 a_Logica_de_Hoare_Parte_I <> Aexp def
+R10915:10916 a_Logica_de_Hoare_Parte_I <> st:25 var
+not 10870:10870 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'*'_x
+not 10997:10997 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'('_x_')'
+not 11082:11082 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'$'_x
+not 11170:11170 <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x
+not 11319:11319 <> ::assertion_scope:'{{'_x_'}}'
+mod 11550:11572 <> ExamplePrettyAssertions
+def 11586:11595 ExamplePrettyAssertions assertion1
+R11599:11607 a_Logica_de_Hoare_Parte_I <> Assertion def
+R11612:11614 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11620:11622 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11616:11618 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'='_x not
+R11615:11615 PLF.Imp <> X def
+def 11636:11645 ExamplePrettyAssertions assertion2
+R11649:11657 a_Logica_de_Hoare_Parte_I <> Assertion def
+R11662:11664 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11669:11671 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11665:11668 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'True' not
+def 11685:11694 ExamplePrettyAssertions assertion3
+R11698:11706 a_Logica_de_Hoare_Parte_I <> Assertion def
+R11711:11713 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11719:11721 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11714:11718 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'False' not
+def 11735:11744 ExamplePrettyAssertions assertion4
+R11748:11756 a_Logica_de_Hoare_Parte_I <> Assertion def
+R11761:11763 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11777:11779 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11768:11771 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'\/'_x not
+R11764:11767 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'True' not
+R11772:11776 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'False' not
+def 11793:11802 ExamplePrettyAssertions assertion5
+R11806:11814 a_Logica_de_Hoare_Parte_I <> Assertion def
+R11819:11821 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11828:11830 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11823:11826 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'<='_x not
+R11822:11822 PLF.Imp <> X def
+R11827:11827 PLF.Imp <> Y def
+def 11844:11853 ExamplePrettyAssertions assertion6
+R11857:11865 a_Logica_de_Hoare_Parte_I <> Assertion def
+R11870:11872 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11888:11890 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11878:11881 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'\/'_x not
+R11874:11876 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'='_x not
+R11873:11873 PLF.Imp <> X def
+R11883:11886 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'<='_x not
+R11882:11882 PLF.Imp <> X def
+R11887:11887 PLF.Imp <> Y def
+def 11904:11913 ExamplePrettyAssertions assertion7
+R11917:11925 a_Logica_de_Hoare_Parte_I <> Assertion def
+R11930:11932 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11947:11949 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R11934:11936 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'='_x not
+R11933:11933 PLF.Imp <> Z def
+R11937:11937 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'('_x_')' not
+R11946:11946 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'('_x_')' not
+R11938:11938 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x not
+R11942:11942 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x not
+R11944:11944 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x not
+R11945:11945 PLF.Imp <> Y def
+R11943:11943 PLF.Imp <> X def
+R11939:11941 Stdlib.Arith.PeanoNat Nat max def
+def 11963:11972 ExamplePrettyAssertions assertion8
+R11976:11984 a_Logica_de_Hoare_Parte_I <> Assertion def
+R11989:11991 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R12072:12074 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R12002:12045 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'/\'_x not
+R11997:12000 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'<='_x not
+R11993:11995 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'*'_x not
+R11992:11992 PLF.Imp <> Z def
+R11996:11996 PLF.Imp <> Z def
+R12001:12001 PLF.Imp <> X def
+R12046:12047 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'~'_x not
+R12048:12048 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'('_x_')' not
+R12071:12071 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'('_x_')' not
+R12066:12069 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'<='_x not
+R12049:12049 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'('_x_')' not
+R12065:12065 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'('_x_')' not
+R12056:12058 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'*'_x not
+R12050:12050 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'('_x_')' not
+R12055:12055 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'('_x_')' not
+R12051:12051 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x not
+R12053:12053 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x not
+R12054:12054 PLF.Imp <> Z def
+R12052:12052 Corelib.Init.Datatypes <> S constr
+R12059:12059 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'('_x_')' not
+R12064:12064 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'('_x_')' not
+R12060:12060 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x not
+R12062:12062 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x not
+R12063:12063 PLF.Imp <> Z def
+R12061:12061 Corelib.Init.Datatypes <> S constr
+R12070:12070 PLF.Imp <> X def
+def 12088:12097 ExamplePrettyAssertions assertion9
+R12101:12109 a_Logica_de_Hoare_Parte_I <> Assertion def
+R12114:12116 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R12136:12138 a_Logica_de_Hoare_Parte_I <> ::assertion_scope:'{{'_x_'}}' not
+R12125:12127 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:x_'>'_x not
+R12117:12117 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x not
+R12121:12121 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x not
+R12123:12123 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x not
+R12124:12124 PLF.Imp <> Y def
+R12122:12122 PLF.Imp <> X def
+R12118:12120 Stdlib.Arith.PeanoNat Nat add def
+R12128:12128 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x not
+R12132:12132 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x not
+R12134:12134 a_Logica_de_Hoare_Parte_I <> :a_Logica_de_Hoare_Parte_I.assn:assertion_scope:'#'_x_x_'..'_x not
+R12135:12135 PLF.Imp <> X def
+R12133:12133 PLF.Imp <> Y def
+R12129:12131 Stdlib.Arith.PeanoNat Nat max def
+R12145:12167 a_Logica_de_Hoare_Parte_I ExamplePrettyAssertions <> mod
+def 12359:12372 <> assert_implies
+R12381:12389 a_Logica_de_Hoare_Parte_I <> Assertion def
+binder 12375:12375 <> P:26
+binder 12377:12377 <> Q:27
+binder 12411:12412 <> st:28
+R12419:12422 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R12415:12415 a_Logica_de_Hoare_Parte_I <> P:26 var
+R12417:12418 a_Logica_de_Hoare_Parte_I <> st:28 var
+R12423:12423 a_Logica_de_Hoare_Parte_I <> Q:27 var
+R12425:12426 a_Logica_de_Hoare_Parte_I <> st:28 var
+R12566:12579 a_Logica_de_Hoare_Parte_I <> assert_implies def
+not 12552:12552 <> ::hoare_spec_scope:x_'->>'_x
+R12779:12782 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R12773:12777 a_Logica_de_Hoare_Parte_I <> ::hoare_spec_scope:x_'->>'_x not
+R12784:12788 a_Logica_de_Hoare_Parte_I <> ::hoare_spec_scope:x_'->>'_x not
+not 12756:12756 <> ::hoare_spec_scope:x_'<<->>'_x

@@ -18,7 +18,7 @@ Tradução não oficial para o português brasileiro do livro **Programming Lang
 ## Progresso da Tradução
 
 - [x] **Preface** — Prefácio
-- [ ] **Equiv** — Equivalência de Programas
+- [x] **Equiv** — Equivalência de Programas
 - [ ] **Hoare** — Lógica de Hoare (Parte 1)
 - [ ] **Hoare2** — Lógica de Hoare (Parte 2)
 - [ ] **HoareAsLogic** — Lógica de Hoare como uma Lógica
