@@ -3,6 +3,7 @@
 (* EQUIVALÊNCIA DE PROGRAMAS *)
 
 Set Warnings "-notation-overridden".
+
 From PLF Require Import Maps.
 From Stdlib Require Import Bool.
 From Stdlib Require Import Arith.
@@ -1698,7 +1699,7 @@ Proof.
       + apply String.eqb_eq in E; subst.
         rewrite aeval_weakening; auto.
         unfold t_update. rewrite String.eqb_refl. reflexivity.
-      + simpl. unfold t_update. rewrite E. reflexivity. }
+      + simpl. reflexivity. }
   split; intros Heval;
   inversion Heval; subst;
   inversion H2; subst;
@@ -1707,9 +1708,845 @@ Proof.
   - (* -> : avalia x1 := a1 até o estado intermediário *)
     apply E_Asgn. reflexivity.
   - (* -> : avalia x2 := subst_aexp x1 a1 a2 usando a equivalência aritmética *)
-    apply E_Asgn. rewrite Hsubst. reflexivity.
+    apply E_Asgn. apply Hsubst.
   - (* <- : avalia x1 := a1 até o estado intermediário *)
     apply E_Asgn. reflexivity.
   - (* <- : avalia x2 := a2 usando a equivalência aritmética invertida *)
-    apply E_Asgn. rewrite <- Hsubst. reflexivity.
+    apply E_Asgn. symmetry. apply Hsubst.
+Qed.
+
+(* Exercício *)
+(* Prove que um loop infinito não é equivalente a skip. *)
+
+Theorem inequiv_exercise:
+  ~ cequiv <{ while true do skip end }> <{ skip }>.
+Proof.
+  intros Hcequiv.
+  unfold cequiv in Hcequiv.
+  specialize (Hcequiv empty_st empty_st).
+  destruct Hcequiv as [_ skip_to_loop].
+  apply (while_true_nonterm <{true}> <{skip}> empty_st empty_st).
+  - apply refl_bequiv.
+  - apply skip_to_loop.
+    apply E_Skip.
+Qed.
+
+(******************* Exercício Estendido: Imp Não Determinístico ********************)
+
+(* Como vimos (no teorema ceval_deterministic do capítulo Imp), a relação de avaliação 
+de Imp é determinística. No entanto, o não determinismo é uma parte importante da 
+definição de muitas linguagens de programação reais. Por exemplo, em muitas linguagens 
+imperativas (como C e suas variantes), a ordem em que os argumentos de uma função são 
+avaliados não é especificada: o trecho de programa 
+
+      x = 0;
+      f(++x, x)
+
+pode chamar f com os argumentos (1, 0) ou (1, 1), dependendo de como o compilador 
+escolher ordenar as coisas. Isso pode ser um pouco confuso para os programadores, mas 
+dá aos desenvolvedores de compiladores uma liberdade útil.
+
+Neste exercício, vamos estender Imp com um comando não determinístico simples e 
+estudar como essa mudança afeta a equivalência de programas. O novo comando tem a 
+sintaxe HAVOC X, onde X é um identificador. O efeito de executar HAVOC X é atribuir 
+um número arbitrário à variável X, de forma não determinística. Por exemplo, após 
+executar o programa:
+
+      HAVOC Y;
+      Z := Y × 2
+
+o valor de Y pode ser qualquer número, enquanto o valor de Z é o dobro do valor de Y 
+(portanto, Z é sempre par). Observe que não estamos dizendo nada sobre as 
+probabilidades dos resultados — apenas que existem (infinitamente) muitos resultados 
+diferentes que podem possivelmente acontecer após a execução desse código não 
+determinístico.
+
+De certo modo, uma variável na qual executamos HAVOC corresponde aproximadamente a uma 
+variável não inicializada em uma linguagem de baixo nível como C. Após o HAVOC, a 
+variável armazena um número fixo, porém arbitrário. A maioria das fontes de não 
+determinismo nas definições de linguagens existe justamente porque os programadores 
+não se importam com qual escolha é feita (e, portanto, é bom deixar em aberto para 
+que o compilador escolha a que for executar mais rápido).
+
+Chamamos essa nova linguagem de Himp (''Imp estendida com HAVOC''). *)
+
+Module Himp.
+
+(* Para formalizar Himp, primeiro adicionamos uma cláusula à definição de comandos. *)
+
+Inductive com : Type :=
+  | CSkip : com
+  | CAsgn : string -> aexp -> com
+  | CSeq : com -> com -> com
+  | CIf : bexp -> com -> com -> com
+  | CWhile : bexp -> com -> com
+  | CHavoc : string -> com. (* <--- NOVO *)
+
+Notation "'havoc' l" := (CHavoc l)
+                          (in custom com at level 60, l constr at level 0).
+Notation "'skip'" := CSkip
+  (in custom com at level 0) : com_scope.
+Notation "x := y" := (CAsgn x y)
+  (in custom com at level 0, x constr at level 0, y at level 85, no associativity,
+    format "x := y") : com_scope.
+Notation "x ; y" := (CSeq x y)
+  (in custom com at level 90,
+    right associativity,
+    format "'[v' x ; '/' y ']'") : com_scope.
+Notation "'if' x 'then' y 'else' z 'end'" := (CIf x y z)
+  (in custom com at level 89, x at level 99, y at level 99, z at level 99,
+    format "'[v' 'if' x 'then' '/ ' y '/' 'else' '/ ' z '/' 'end' ']'") : com_scope.
+Notation "'while' x 'do' y 'end'" := (CWhile x y)
+  (in custom com at level 89, x at level 99, y at level 99,
+    format "'[v' 'while' x 'do' '/ ' y '/' 'end' ']'") : com_scope.
+
+(* Exercício *)
+(* Agora, precisamos estender a semântica operacional. Fornecemos abaixo um modelo 
+para a relação ceval, especificando a semântica de passo grande (big-step semantics). 
+Qual(is) regra(s) deve(m) ser adicionada(s) à definição de ceval para formalizar o 
+comportamento do comando HAVOC? *)
+
+Reserved Notation "st '=[' c ']=>' st'"
+  (at level 40, c custom com at level 99, st constr, st' constr).
+
+Inductive ceval : com -> state -> state -> Prop :=
+  | E_Skip : forall st,
+      st =[ skip ]=> st
+  | E_Asgn : forall st a n x,
+      aeval st a = n ->
+      st =[ x := a ]=> (x !-> n ; st)
+  | E_Seq : forall c1 c2 st st' st'',
+      st =[ c1 ]=> st' ->
+      st' =[ c2 ]=> st'' ->
+      st =[ c1 ; c2 ]=> st''
+  | E_IfTrue : forall st st' b c1 c2,
+      beval st b = true ->
+      st =[ c1 ]=> st' ->
+      st =[ if b then c1 else c2 end ]=> st'
+  | E_IfFalse : forall st st' b c1 c2,
+      beval st b = false ->
+      st =[ c2 ]=> st' ->
+      st =[ if b then c1 else c2 end ]=> st'
+  | E_WhileFalse : forall b st c,
+      beval st b = false ->
+      st =[ while b do c end ]=> st
+  | E_WhileTrue : forall st st' st'' b c,
+      beval st b = true ->
+      st =[ c ]=> st' ->
+      st' =[ while b do c end ]=> st'' ->
+      st =[ while b do c end ]=> st''
+  | E_Havoc : forall st x n,
+      st =[ havoc x ]=> (x !-> n; st)
+
+  where "st '=[' c ']=>' st'" := (ceval c st st').
+
+(* Como verificação de sanidade (sanity check), as seguintes afirmações devem ser 
+demonstráveis para a sua definição: *)
+
+Example havoc_example1 : empty_st =[ havoc X ]=> (X !-> 0).
+Proof.
+  apply E_Havoc.
+Qed.
+
+Example havoc_example2 :
+  empty_st =[ skip; havoc Z ]=> (Z !-> 42).
+Proof.
+ apply E_Seq with empty_st;
+ constructor.
+Qed.
+
+(* Por fim, repetimos a definição de equivalência de comandos vista anteriormente: *)
+
+Definition cequiv (c1 c2 : com) : Prop := forall st st' : state,
+  st =[ c1 ]=> st' <-> st =[ c2 ]=> st'.
+
+(* Vamos aplicar essa definição para provar que alguns programas não determinísticos 
+são equivalentes / não equivalentes. *)
+
+(* Exercício *)
+(* Os dois programas a seguir são equivalentes? *)
+
+Definition pXY :=
+  <{ havoc X ; havoc Y }>.
+
+Definition pYX :=
+  <{ havoc Y; havoc X }>.
+
+(* Se você acha que eles são equivalentes, prove isso. Se você acha que não são, prove 
+isso [também]. *)
+
+Theorem pXY_cequiv_pYX :
+  cequiv pXY pYX \/ ~ cequiv pXY pYX.
+Proof.
+  (* Dica: Você pode querer usar t_update_permute em algum momento,
+     caso em que provavelmente restará X ≠ Y como hipótese.
+     Você pode usar discriminate para descartar isso. *)
+  left.
+  unfold cequiv.
+  unfold pXY, pYX.
+  intros st st'.
+  split.
+  - (* -> *)
+    intros Hxy.
+    inversion Hxy; subst.
+    inversion H1; subst.
+    inversion H4; subst.
+    rewrite t_update_permute.
+    + apply E_Seq with (Y !-> n0; st); 
+      apply E_Havoc.
+    + intros Heq.
+      discriminate Heq.
+  - (* <- *)
+    intros Hyx.
+    inversion Hyx; subst.
+    inversion H1; subst.
+    inversion H4; subst.
+    rewrite t_update_permute.
+    + apply E_Seq with (X !-> n0; st);
+      apply E_Havoc.
+    + intros Heq. 
+      discriminate Heq.
+Qed.
+
+(* Exercício *)
+(* Os dois programas a seguir são equivalentes? *)
+
+Definition ptwice :=
+  <{ havoc X; havoc Y }>.
+
+Definition pcopy :=
+  <{ havoc X; Y := X }>.
+
+(* Se você acha que eles são equivalentes, então prove isso. Se você acha que não são, 
+então prove isso [também]. (Dica: Você pode achar a tática assert útil.) *)
+
+Theorem ptwice_cequiv_pcopy :
+  cequiv ptwice pcopy \/ ~ cequiv ptwice pcopy.
+Proof.
+  right.
+  unfold cequiv, ptwice, pcopy.
+  intros Hcequiv.
+  destruct (Hcequiv empty_st (Y !-> 1; X !-> 0; empty_st)) as [H1 _].
+  assert (Hp : empty_st =[ havoc X; havoc Y ]=>
+                 (Y !-> 1; X !-> 0; empty_st)).
+  { apply E_Seq with (X !-> 0; empty_st); apply E_Havoc. }
+  apply H1 in Hp.
+  inversion Hp; subst.
+  inversion H2; subst.
+  inversion H5; subst.
+   assert (HY : (Y !-> aeval (X !-> n) X; X !-> n) Y = (Y !-> 1; X !-> 0) Y)
+    by (rewrite H6; reflexivity).
+  assert (HX : (Y !-> aeval (X !-> n) X; X !-> n) X = (Y !-> 1; X !-> 0) X)
+    by (rewrite H6; reflexivity).
+  unfold t_update in HY. simpl in HY.
+  unfold t_update in HX. simpl in HX.
+  rewrite HY in HX. discriminate HX.
+Qed.
+
+(* A definição de equivalência de programas que estamos usando aqui tem algumas 
+consequências sutis para programas que podem entrar em loop infinito. O que o cequiv 
+diz é que o conjunto de possíveis resultados terminantes de dois programas equivalentes 
+é o mesmo. No entanto, em uma linguagem com não determinismo, como o Himp, alguns 
+programas sempre terminam, alguns sempre divergem e outros podem terminar de forma não 
+determinística em algumas execuções e divergir em outras. A parte final do exercício 
+a seguir ilustra esse fenômeno. *)
+
+(* Exercício *)
+(* Considere os comandos a seguir: *)
+
+Definition p1 : com :=
+  <{ while ~ (X = 0) do
+       havoc Y;
+       X := X + 1
+     end }>.
+
+Definition p2 : com :=
+  <{ while ~ (X = 0) do
+       skip
+     end }>.
+
+(* Intuitivamente, p1 e p2 têm o mesmo comportamento de terminação: ou entram em loop 
+infinito, ou terminam no mesmo estado em que começaram. Podemos capturar o 
+comportamento de terminação de p1 e p2 individualmente com estes lemas: *)
+
+Lemma p1_may_diverge : forall st st', st X <> 0 ->
+  ~ st =[ p1 ]=> st'.
+Proof.
+  intros st st' Hneq Hst.
+  unfold p1 in Hst.
+  remember <{ while ~ X = 0 do havoc Y; X := X + 1 end }> 
+  as c eqn:Hc. 
+  induction Hst; try discriminate Hc. (* Descarta os outros construtores *)
+  - (* E_WhileFalse *)
+    inversion Hc; subst.
+    simpl in H.
+    apply negb_false_iff in H.
+    apply eqb_eq in H.
+    rewrite H in Hneq.
+    apply Hneq; reflexivity.
+  - (* E_WhileTrue *)
+    apply IHHst2.
+    inversion Hc; subst.
+    inversion Hst1; subst.
+    inversion H5; subst.
+    + intros Contra.
+      simpl in Contra.
+      rewrite t_update_eq in Contra.
+      lia.
+    + assumption.
+Qed.
+
+Lemma p2_may_diverge : forall st st', st X <> 0 ->
+  ~ st =[ p2 ]=> st'.
+Proof.
+  intros st st' Hneq Hst.
+  unfold p2 in Hst.
+   remember <{ while ~ X = 0 do skip end }> as c eqn:Hc.
+   induction Hst; try discriminate Hc.
+   - (* E_WhileFalse *) 
+      inversion Hc; subst.
+      simpl in H. apply negb_false_iff in H.
+      apply eqb_eq in H. 
+      rewrite H in Hneq. apply Hneq;
+      reflexivity.
+  - (* E_WhileTrue *)
+    apply IHHst2.
+    + inversion Hc; subst.
+      inversion Hst1; subst.
+      assumption.
+    + assumption.
+Qed.
+
+(* Use esses dois lemas para provar que p1 e p2 são, na verdade, equivalentes. *)
+
+Theorem p1_p2_equiv : cequiv p1 p2.
+Proof.
+  unfold cequiv.
+  intros st st'.
+  destruct (st X =? 0) eqn:Heq.
+  - (* (st X =? 0) = true *)
+    split.
+    + (* -> *)
+      intros Hp1.
+      unfold p1, p2 in *.
+      apply eqb_eq in Heq.
+      inversion Hp1; subst.
+      * (* E_WhileFalse *)
+        apply E_WhileFalse.
+        assumption.
+      * (* E_WhileTrue *)
+        simpl in H1.
+        rewrite Heq in H1.
+        discriminate H1.
+    + (* <- *)
+      intros Hp2.
+      unfold p1, p2 in *.
+      apply eqb_eq in Heq.
+      inversion Hp2; subst.
+      * (* E_WhileFalse *)
+        apply E_WhileFalse.
+        assumption.
+      * (* E_WhileTrue *)
+        simpl in H1.
+        rewrite Heq in H1.
+        discriminate H1.
+  - (* (st X =? 0) = false *)
+    split.
+    + (* -> *)
+      intros Hp1.
+      apply eqb_neq in Heq.
+      exfalso.
+      apply (p1_may_diverge st st' Heq).
+      assumption.
+    + (* <- *)
+      intros Hp2.
+      apply eqb_neq in Heq.
+      exfalso.
+      apply (p2_may_diverge st st' Heq).
+      assumption.
+Qed.
+
+(* Prove que os programas a seguir não são equivalentes. (Dica: Qual deve ser o valor 
+de Z quando p3 termina? E quanto a p4?) *)
+
+Definition p3 : com :=
+  <{ Z := 1;
+     while X <> 0 do
+       havoc X;
+       havoc Z
+     end }>.
+
+Definition p4 : com :=
+  <{ X := 0;
+     Z := 1 }>.
+
+Theorem p3_p4_inequiv : ~ cequiv p3 p4.
+Proof.
+  intros Hcequiv.
+  unfold cequiv, p3, p4 in Hcequiv.
+  destruct (Hcequiv (X !-> 1) (Z !-> 2; X !-> 0; Z !-> 1; X !-> 1)) as [H1 _].
+  assert (Hp3 : (X !-> 1) =[
+    Z := 1;
+    while X <> 0 do havoc X; havoc Z end
+  ]=> (Z !-> 2; X !-> 0; Z !-> 1; X !-> 1)).
+  {
+    apply E_Seq with (Z !-> 1; X !-> 1).
+    - apply E_Asgn. reflexivity.
+    - apply E_WhileTrue with (Z !-> 2; X !-> 0; Z !-> 1; X !-> 1).
+      + reflexivity.
+      + apply E_Seq with (X !-> 0; Z !-> 1; X !-> 1).
+        * apply E_Havoc.
+        * apply E_Havoc.
+      + apply E_WhileFalse. reflexivity.
+  }
+  apply H1 in Hp3.
+  inversion Hp3; subst.
+  inversion H5; subst.
+  inversion H6; subst.
+  assert (Hz1 : (Z !-> 1; st') Z = 1).
+  { rewrite t_update_eq. reflexivity. }
+  assert (Hz2 : (Z !-> 2; X !-> 0; Z !-> 1; X !-> 1) Z = 2).
+  { rewrite t_update_eq. reflexivity. }
+  assert (Hcontra : 1 = 2).
+  {
+    rewrite <- H0 in Hz2.
+    rewrite Hz1 in Hz2.
+    discriminate Hz2.
+  }
+  discriminate Hcontra.
+Qed.          
+
+(* Prove que os seguintes comandos são equivalentes. (Dica: como mencionado acima, 
+nossa definição de cequiv para Himp leva em conta apenas os conjuntos de possíveis 
+configurações terminais: dois programas são equivalentes se, e somente se, o conjunto 
+de possíveis estados terminais for o mesmo para ambos os programas quando dado um 
+mesmo estado inicial st. Se p5 terminar, qual deve ser o estado final? Por outro lado, 
+é sempre possível fazer p5 terminar?) *)
+
+Definition p5 : com :=
+  <{ while X <> 1 do
+       havoc X
+     end }>.
+
+Definition p6 : com :=
+  <{ X := 1 }>.
+
+(* Lema auxiliar *)
+Lemma update_same_val : forall (st : state) x v,
+  st x = v -> (x !-> v; st) = st.
+Proof.
+  intros st x v H. subst. apply t_update_same.
+Qed.
+
+Theorem p5_p6_equiv : cequiv p5 p6.
+Proof.
+  unfold cequiv, p5, p6.
+  intros st st'.
+  split.
+  - (* -> *)
+    intros Hp5.
+    remember <{ while X <> 1 do havoc X end }> as c eqn:Hc.
+    induction Hp5 as
+      [ st                                         (* E_Skip *)
+      | st a n x Ha                                (* E_Asgn *)
+      | c1 c2 st st1 st2 H1 IH1 H2 IH2             (* E_Seq *)
+      | st st1 b c1 c2 Hb H1 IH1                   (* E_IfTrue *)
+      | st st1 b c1 c2 Hb H1 IH1                   (* E_IfFalse *)
+      | b st c Hb                                  (* E_WhileFalse *)
+      | st st1 st2 b c Hb H1 IH1 H2 IH2            (* E_WhileTrue *)
+      | st x n                                     (* E_Havoc *)
+      ]; try discriminate.
+    + (* E_WhileFalse: o loop não entrou, st X = 1 *)
+      inversion Hc; subst.
+      simpl in Hb.
+      apply negb_false_iff in Hb.
+      apply eqb_eq in Hb.
+      assert (Hasgn : st =[ X := 1 ]=> (X !-> 1; st))
+        by (apply E_Asgn; reflexivity).
+      rewrite (update_same_val st X 1 Hb) in Hasgn.
+      exact Hasgn.
+    + (* E_WhileTrue: uma volta (havoc X) e o resto do loop *)
+      specialize (IH2 Hc).
+      inversion Hc; subst.
+      inversion H1; subst.
+      inversion IH2; subst.
+      rewrite t_update_shadow.
+      apply E_Asgn.
+      reflexivity.
+  - (* <- *)
+    intros Hp6.
+    inversion Hp6; subst.
+    simpl.
+    destruct (st X =? 1) eqn:E.
+    + (* X já vale 1: o loop não entra *)
+      assert (Hx : st X = 1) by (apply eqb_eq; exact E).
+      rewrite (update_same_val st X 1 Hx).
+      apply E_WhileFalse.
+      simpl. rewrite E. reflexivity.
+    + (* X <> 1: entra no loop, o havoc escolhe 1, e o loop sai *)
+      apply E_WhileTrue with (X !-> 1; st).
+      * simpl. rewrite E. reflexivity.
+      * apply E_Havoc.
+      * apply E_WhileFalse. reflexivity.
+Qed.
+
+End Himp.
+
+(******************************** Exercícios Adicionais ****************************)
+
+(* Exercício *)
+(* (Dica: você pode ou não — dependendo de como abordar o problema — precisar usar 
+functional_extensionality explicitamente neste exercício.) *)
+
+Theorem swap_noninterfering_assignments: forall l1 l2 a1 a2,
+  l1 <> l2 ->
+  var_not_used_in_aexp l1 a2 ->
+  var_not_used_in_aexp l2 a1 ->
+  cequiv
+    <{ l1 := a1; l2 := a2 }>
+    <{ l2 := a2; l1 := a1 }>.
+Proof.
+  intros l1 l2 a1 a2 Hneq Hvnul1a2 Hvnul2a1.
+  unfold cequiv. intros st st'. split.
+- (* -> *)
+    intros H12.
+    inversion H12; subst. inversion H4; subst. inversion H1; subst.
+    apply E_Seq with (st' := (l2 !-> aeval st a2; st)).
+    + apply E_Asgn. reflexivity. (* l2 := a2 *)
+    + rewrite t_update_permute.
+      * rewrite (aeval_weakening l1 _ a2 _ Hvnul1a2). (* a2 livre de l1 *)
+        apply (E_Asgn _ _ (aeval st a1)).
+        rewrite (aeval_weakening l2 _ a1 _ Hvnul2a1). reflexivity. (* a1 livre de l2 *)
+      * intro Heq. apply Hneq. exact Heq.
+- (* <- *)
+    intros H21.
+    inversion H21; subst. inversion H4; subst. inversion H1; subst.
+    apply E_Seq with (st' := (l1 !-> aeval st a1; st)).
+    + apply E_Asgn. reflexivity. (* l1 := a1 *)
+    + rewrite t_update_permute.
+      * rewrite (aeval_weakening l2 _ a1 _ Hvnul2a1). (* a1 livre de l2 *)
+        apply (E_Asgn _ _ (aeval st a2)).
+        rewrite (aeval_weakening l1 _ a2 _ Hvnul1a2). reflexivity. (* a2 livre de l1 *)
+      * intro Heq. apply Hneq. symmetry. exact Heq.
+Qed.
+
+(* Este exercício estende o exercício opcional add_for_loop do capítulo Imp, no qual 
+você foi solicitado a estender a linguagem de comandos com laços for no estilo da 
+linguagem C. Prove que o comando: 
+
+      for (c1; b; c2) {
+          c3
+      }
+
+é equivalente a:
+
+       c1;
+       while b do
+         c3;
+         c2
+       end *)
+
+Module For.
+
+Inductive com : Type :=
+  | CSkip : com
+  | CAsgn : string -> aexp -> com
+  | CSeq : com -> com -> com
+  | CIf : bexp -> com -> com -> com
+  | CWhile : bexp -> com -> com
+  | CHavoc : string -> com
+  | CFor : com -> bexp -> com -> com -> com.   (* init, test, update, body *)
+
+Notation "'havoc' l" := (CHavoc l)
+                          (in custom com at level 60, l constr at level 0).
+Notation "'skip'" := CSkip
+  (in custom com at level 0) : com_scope.
+Notation "x := y" := (CAsgn x y)
+  (in custom com at level 0, x constr at level 0, y at level 85, no associativity,
+    format "x := y") : com_scope.
+Notation "x ; y" := (CSeq x y)
+  (in custom com at level 90,
+    right associativity,
+    format "'[v' x ; '/' y ']'") : com_scope.
+Notation "'if' x 'then' y 'else' z 'end'" := (CIf x y z)
+  (in custom com at level 89, x at level 99, y at level 99, z at level 99,
+    format "'[v' 'if' x 'then' '/ ' y '/' 'else' '/ ' z '/' 'end' ']'") : com_scope.
+Notation "'while' x 'do' y 'end'" := (CWhile x y)
+  (in custom com at level 89, x at level 99, y at level 99,
+    format "'[v' 'while' x 'do' '/ ' y '/' 'end' ']'") : com_scope.
+
+Reserved Notation "st '=[' c ']=>' st'"
+  (at level 40, c custom com at level 99, st constr, st' constr).
+Notation "'for' '(' i ',' t ',' u ')' 'do' b 'end'" := (CFor i t u b)
+  (in custom com at level 89,
+   i at level 99, t at level 99, u at level 99, b at level 99) : com_scope.
+
+Inductive ceval : com -> state -> state -> Prop :=
+  | E_Skip : forall st,
+      st =[ skip ]=> st
+  | E_Asgn : forall st a n x,
+      aeval st a = n ->
+      st =[ x := a ]=> (x !-> n ; st)
+  | E_Seq : forall c1 c2 st st' st'',
+      st =[ c1 ]=> st' ->
+      st' =[ c2 ]=> st'' ->
+      st =[ c1 ; c2 ]=> st''
+  | E_IfTrue : forall st st' b c1 c2,
+      beval st b = true ->
+      st =[ c1 ]=> st' ->
+      st =[ if b then c1 else c2 end ]=> st'
+  | E_IfFalse : forall st st' b c1 c2,
+      beval st b = false ->
+      st =[ c2 ]=> st' ->
+      st =[ if b then c1 else c2 end ]=> st'
+  | E_WhileFalse : forall b st c,
+      beval st b = false ->
+      st =[ while b do c end ]=> st
+  | E_WhileTrue : forall st st' st'' b c,
+      beval st b = true ->
+      st =[ c ]=> st' ->
+      st' =[ while b do c end ]=> st'' ->
+      st =[ while b do c end ]=> st''
+  | E_Havoc : forall st x n,
+      st =[ havoc x ]=> (x !-> n; st)
+  | E_ForFalse : forall init test update body st st1,
+      st =[ init ]=> st1 ->
+      beval st1 test = false ->
+      st =[ for (init, test, update) do body end ]=> st1
+  | E_ForTrue : forall init test update body st st1 st2 st3 st4,
+      st =[ init ]=> st1 ->
+      beval st1 test = true ->
+      st1 =[ body ]=> st2 ->
+      st2 =[ update ]=> st3 ->
+      st3 =[ for (skip, test, update) do body end ]=> st4 ->
+      st =[ for (init, test, update) do body end ]=> st4
+  
+where "st '=[' c ']=>' st'" := (ceval c st st').
+
+Definition cequiv (c1 c2 : com) : Prop :=
+  forall st st' : state,
+    (st =[ c1 ]=> st') <-> (st =[ c2 ]=> st').
+
+(* Lema auxiliar: sem inicialização (init = skip), o for equivale ao while 
+   correspondente. *)
+Lemma for_skip_while : forall test update body st st',
+  st =[ for (skip, test, update) do body end ]=> st' <->
+  st =[ while test do body ; update end ]=> st'.
+Proof.
+  intros t u b st st'.
+  split.
+  - (* -> *)
+    intros Hfor.
+    remember <{ for (skip, t, u) do b end }> as c eqn:Hc.
+    induction Hfor; try discriminate.
+    + inversion Hc; subst.
+      inversion Hfor; subst.
+      apply (E_WhileFalse _ _ _ H).
+    + inversion Hc; subst.
+      inversion Hfor1; subst.
+      apply E_WhileTrue with st3.
+      * assumption.
+      * apply E_Seq with st2; assumption.
+      * apply IHHfor4. assumption.
+  - (* <- *)  
+    intros Hwhile.
+    remember  <{while t do b; u end }> as c0 eqn: Heqc.
+    induction Hwhile; try discriminate.
+    + apply E_ForFalse.
+      * apply E_Skip.
+      * inversion Heqc; subst. assumption.
+    + inversion Hwhile1; subst; try discriminate.
+      apply E_ForTrue with st st'0 st'.
+        * apply E_Skip.
+        * inversion Heqc; subst. assumption.
+        * inversion Heqc; subst. assumption.
+        * inversion Heqc; subst. assumption.
+        * apply IHHwhile2. assumption.
+Qed.
+
+Theorem for_while_equiv : forall init test update body,
+  cequiv
+    <{ for (init, test, update) do body end }>
+    <{ init ; while test do body ; update end }>.
+Proof.
+  intros i t u b.
+  unfold cequiv.
+  intros st st'.
+  split.
+  - (* -> *)
+    intros Hfor.
+    inversion Hfor; subst.
+    + apply E_Seq with st'.
+      -- assumption.
+      -- apply E_WhileFalse. assumption.
+    + apply E_Seq with st1.
+      -- assumption.
+      -- apply for_skip_while.
+         apply E_ForTrue with st1 st2 st3.
+         --- apply E_Skip.
+         --- assumption.
+         --- assumption.
+         --- assumption.
+         --- assumption.
+  - (* <- *)
+    intros Hseq.
+    inversion Hseq; subst.
+    apply for_skip_while in H4.
+    inversion H4; subst.
+    + apply E_ForFalse.
+      -- inversion H7; subst.
+         assumption.
+      -- assumption.
+    + inversion H5; subst.
+      apply E_ForTrue with st1 st2 st3.
+      -- assumption.
+      -- assumption.
+      -- assumption.
+      -- assumption.
+      -- assumption.
+Qed.
+
+End For.
+
+(* Exercício *)
+(* Neste exercício, definimos uma variante assimétrica da equivalência de programas 
+que chamamos de aproximação de programas (program approximation). Dizemos que um 
+programa c1 aproxima um programa c2 quando, para cada um dos estados iniciais para os 
+quais c1 termina, c2 também termina e produz o mesmo estado final. Formalmente, a 
+aproximação de programas é definida da seguinte maneira: *)
+
+Definition capprox (c1 c2 : com) : Prop := forall (st st' : state),
+  st =[ c1 ]=> st' -> st =[ c2 ]=> st'.
+
+(* Por exemplo, o programa
+
+  c1 = while X ≠ 1 do
+         X := X - 1
+       end
+
+aproxima c2 = X := 1, mas c2 não aproxima c1, já que c1 não termina quando X = 0, ao 
+passo que c2 termina. Se dois programas aproximam um ao outro em ambas as direções,
+então eles são equivalentes.
+
+Encontre dois programas c3 e c4 tais que nenhum dos dois aproxime o outro. *)
+
+Definition c3 : com :=
+  <{while X <> 1 do
+    X := X - 1
+    end}>.
+
+Definition c4 : com :=
+  <{while X <> 0 do
+    X := X + 1
+    end}>.
+
+Lemma c3_may_diverge : forall st st', st X = 0 ->
+  ~ st =[ c3 ]=> st'.
+Proof.
+  intros st st' Hx0 Hst.
+  unfold c3 in Hst.
+  remember <{ while X <> 1 do X := X - 1 end  }> 
+  as c eqn:Hc. 
+  induction Hst; try discriminate Hc. (* Descarta os outros construtores *)
+  - (* E_WhileFalse *)
+    inversion Hc; subst.
+    simpl in H.
+    apply negb_false_iff in H.
+    apply eqb_eq in H.
+    rewrite H in Hx0.
+    discriminate Hx0.
+  - (* E_WhileTrue *)
+    apply IHHst2.
+    + inversion Hc; subst.
+       inversion Hst1; subst.
+       simpl.
+       rewrite t_update_eq.
+       rewrite Hx0.
+       reflexivity.
+    + assumption.
+Qed.
+
+Lemma c4_may_diverge : forall st st', st X <> 0 ->
+  ~ st =[ c4 ]=> st'.
+Proof.
+  intros st st' Hneq Hst.
+  unfold c4 in Hst.
+  remember <{ while X <> 0 do X := X + 1 end }> 
+  as c eqn:Hc. 
+  induction Hst; try discriminate Hc. (* Descarta os outros construtores *)
+  - (* E_WhileFalse *)
+    inversion Hc; subst.
+    simpl in H.
+    apply negb_false_iff in H.
+    apply eqb_eq in H.
+    rewrite H in Hneq.
+    apply Hneq. reflexivity.
+  - (* E_WhileTrue *)
+    apply IHHst2.
+    + inversion Hc; subst.
+       inversion Hst1; subst.
+       rewrite t_update_eq.
+       simpl.
+       lia.
+    + assumption.
+Qed.
+
+Theorem c3_c4_different : ~ capprox c3 c4 /\ ~ capprox c4 c3.
+Proof.
+  split.
+  - (* -> *)
+  intros Hc3c4.
+  assert (Hc3 : (X !-> 1) =[ c3 ]=> (X !-> 1)). {
+    unfold c3.
+    apply E_WhileFalse.
+    reflexivity.
+  }
+  apply Hc3c4 in Hc3.
+  apply (c4_may_diverge (X !-> 1) (X !-> 1)).
+    + intros contra.
+      discriminate contra.
+    + assumption.
+  - (* <- *)
+    intros Hc4c3.
+    assert (Hc4 : (X !-> 0) =[ c4 ]=> (X !-> 0)). {
+      unfold c4.
+      apply E_WhileFalse.
+      reflexivity.
+      }
+    apply Hc4c3 in Hc4.
+    apply (c3_may_diverge (X !-> 0) (X !-> 0)).
+    + reflexivity.
+    + assumption.
+Qed.
+
+(* Encontre um programa cmin que aproxime todos os outros programas. *)
+
+Definition cmin : com :=
+  <{ while true do skip end }>.
+
+Theorem cmin_minimal : forall c, capprox cmin c.
+Proof.
+  intros c.
+  unfold capprox, cmin.
+  intros st st' Hw.
+  exfalso.
+  apply (while_true_nonterm <{ true }> <{ skip }> st st').
+  - apply refl_bequiv.
+  - exact Hw.
+Qed.
+
+(* Por fim, encontre uma propriedade não trivial que seja preservada pela aproximação 
+de programas (ao ir da esquerda para a direita). *)
+
+Definition zprop (c : com) : Prop :=
+  exists st st', st =[ c ]=> st'.
+
+Theorem zprop_preserving : forall c c',
+  zprop c -> capprox c c' -> zprop c'.
+Proof.
+  unfold zprop, capprox.
+  intros c c' [st [st' Hc]] Happrox.
+  exists st, st'.
+  apply Happrox.
+  exact Hc.
 Qed.
