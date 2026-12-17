@@ -370,3 +370,427 @@ Por exemplo,
         Resposta: Válida. Iniciando com X = 1 e incrementando X a cada iteração, a 
         condição X ≠ 0 permanece sempre verdadeira (nos naturais/inteiros) e o laço 
         nunca termina, tornando a tripla válida na correção parcial. *)
+
+(*************************** Triplas de Hoare, Formalmente ***************************)
+
+(* Formalizamos triplas de Hoare válidas no Rocq da seguinte forma: *)
+
+Definition valid_hoare_triple
+           (P : Assertion) (c : com) (Q : Assertion) : Prop :=
+  forall st st',
+     st =[ c ]=> st' ->
+     P st ->
+     Q st'.
+    
+(* Notação para triplas de Hoare *)
+
+Notation "{{ P }} c {{ Q }}" :=
+  (valid_hoare_triple P c Q)
+    (at level 2, P custom assn at level 99, c custom com at level 99,
+     Q custom assn at level 99)
+    : hoare_spec_scope.
+
+(* Exercício *)
+(* Prove que, se Q vale em todo estado, então qualquer tripla que tenha Q como 
+pós-condição é válida. *)
+
+Theorem hoare_post_true : forall (P Q : Assertion) c,
+  (forall st, Q st) ->
+  {{P}} c {{Q}}.
+Proof.
+  intros P Q c HQ.
+  unfold valid_hoare_triple.
+  intros st st'.
+  intros Hc HP.
+  apply HQ.
+Qed.
+
+(* Prove que, se P não vale em nenhum estado, então qualquer tripla que tenha P como 
+pré-condição é válida. *)
+
+Theorem hoare_pre_false : forall (P Q : Assertion) c,
+  (forall st, ~ (P st)) ->
+  {{P}} c {{Q}}.
+Proof.
+  intros P Q c HnP.
+  unfold valid_hoare_triple.
+  intros st st' Hc HP.
+  apply HnP in HP.
+  inversion HP.
+Qed. 
+
+(********************************** Regras de Prova *********************************)
+
+(* O objetivo da lógica de Hoare é fornecer um método composicional para provar a 
+validade de triplas de Hoare específicas. Isto é, queremos que a estrutura da prova de 
+correção de um programa espelhe a estrutura do próprio programa. Para esse fim, nas 
+seções abaixo, apresentaremos uma regra para raciocinar sobre cada uma das diferentes 
+formas sintáticas de comandos em Imp — uma para atribuição, uma para sequenciamento, 
+uma para condicionais, etc. — além de algumas regras ''estruturais'' para conectar as
+partes. Seremos então capazes de provar que programas estão corretos usando essas 
+regras de prova, sem nunca precisar desdobrar (unfold) a definição de 
+valid_hoare_triple. *)
+
+(*** Skip ***)
+
+(* Como skip não altera o estado, ele preserva qualquer asserção P: 
+
+  	              --------------------- (hoare_skip)  
+                  {{ P }} skip {{ P }}	
+,*)
+
+Theorem hoare_skip : forall P,
+     {{P}} skip {{P}}.
+Proof.
+  intros P st st' H HP. inversion H; subst. assumption.
+Qed.
+
+(*** Sequenciamento ***)
+
+(* Se o comando c1 leva qualquer estado em que P vale a um estado em que Q vale, e se 
+c2 leva qualquer estado em que Q vale a um estado em que R vale, então executar c1 
+seguido de c2 levará qualquer estado em que P vale a um estado em que R vale: 
+
+                    {{ P }} c1 {{ Q }}	
+                    {{ Q }} c2 {{ R }}	
+                  ---------------------- (hoare_seq)  
+                  {{ P }} c1;c2 {{ R }}	 *)
+
+Theorem hoare_seq : forall P Q R c1 c2,
+     {{Q}} c2 {{R}} ->
+     {{P}} c1 {{Q}} ->
+     {{P}} c1; c2 {{R}}.
+Proof.
+  intros P Q R c1 c2 H1 H2 st st' H12 Pre.
+  inversion H12; subst.
+  eauto. 
+Qed.
+
+(* Observe que, na regra formal hoare_seq, as premissas são dadas em ordem inversa 
+(c2 antes de c1). Isso corresponde ao fluxo natural de informação em muitas das 
+situações em que usaremos a regra, já que a maneira natural de construir uma prova em 
+lógica de Hoare é começar pelo final do programa (com a pós-condição final) e empurrar 
+as pós-condições para trás através dos comandos até chegarmos ao início. *)
+
+(*** Atribuição ***)
+
+(* A regra de atribuição é a mais fundamental das regras de prova da lógica de Hoare. 
+Veja como ela funciona.
+
+Considere esta tripla de Hoare incompleta: 
+
+       {{ ??? }}  X := Y  {{ X = 1 }}
+
+Queremos atribuir Y a X e terminar em um estado em que X seja 1. Qual poderia ser a 
+pré-condição?
+
+Uma possibilidade é Y = 1, porque, se Y já é 1, atribuí-lo a X faz com que X seja 1. 
+Isso leva a uma tripla de Hoare válida:
+
+       {{ Y = 1 }}  X := Y  {{ X = 1 }}
+
+Pode parecer que descobrir essa pré-condição exigiu alguma reflexão esperta. Mas há 
+uma maneira mecânica de fazer isso: se pegarmos a pós-condição X = 1 e nela 
+substituirmos X por Y — isto é, substituirmos o lado esquerdo do comando de atribuição 
+pelo lado direito —, obtemos a pré-condição Y = 1.
+
+Essa mesma ideia funciona em casos mais complicados. Por exemplo:
+
+       {{ ??? }}  X := X + Y  {{ X = 1 }}
+
+Se substituirmos o X em X = 1 por X + Y, obtemos X + Y = 1. Isso novamente leva a uma 
+tripla de Hoare válida:
+
+       {{ X + Y = 1 }}  X := X + Y  {{ X = 1 }}
+
+Por que essa técnica funciona? A pós-condição identifica alguma propriedade P que 
+queremos que valha para a variável X que está sendo atribuída. Nesse caso, P é ''é 
+igual a 1''. Para completar a tripla e torná-la válida, precisamos identificar uma 
+pré-condição que garanta que essa propriedade valerá para X. Tal pré-condição deve 
+assegurar que a mesma propriedade valha para aquilo que está sendo atribuído a X. 
+Assim, no exemplo, precisamos que ''é igual a 1'' valha para X + Y. É exatamente isso 
+que a técnica garante.
+
+Em geral, a pós-condição pode ser alguma asserção arbitrária Q, e o lado direito da 
+atribuição pode ser alguma expressão aritmética arbitrária a: 
+
+       {{ ??? }}  X := a  {{ Q }}
+       
+A pré-condição seria então Q, mas com quaisquer ocorrências de X nela substituídas por 
+a. Vamos introduzir uma notação para essa ideia de substituir ocorrências: definimos 
+Q [X ⊢> a] como significando ''Q com a substituído no lugar de X''.
+
+Isso produz a regra da lógica de Hoare para atribuição:
+
+      {{ Q [X ⊢> a] }}  X := a  {{ Q }}
+
+Uma forma de ler essa regra é: se você quer que o comando X := a termine em um estado 
+que satisfaz a asserção Q, então basta começar em um estado que também satisfaz Q, 
+exceto onde a é substituído por cada ocorrência de X.
+
+Para muitas pessoas, essa regra parece ''de trás para frente'' no início, porque 
+avança da pós-condição para a pré-condição. Na verdade, faz bastante sentido ir nessa 
+direção: a pós-condição costuma ser o que é mais importante, porque ela caracteriza o 
+que será verdade após executar o código.
+
+Ainda assim, também é possível formular uma regra de atribuição ''para frente''. 
+Faremos isso mais tarde em alguns exercícios.
+
+Aqui estão algumas instâncias válidas da regra de atribuição:      
+    
+      {{ (X ≤ 5) [X ⊢> X + 1] }}         (isto é, X + 1 ≤ 5)
+        X := X + 1
+      {{ X ≤ 5 }}
+
+      {{ (X = 3) [X ⊢> 3] }}              (isto é, 3 = 3)
+        X := 3
+      {{ X = 3 }}
+
+      {{ (0 ≤ X ∧ X ≤ 5) [X ⊢> 3] }}  (isto é, 0 ≤ 3 ∧ 3 ≤ 5)
+        X := 3
+      {{ 0 ≤ X ∧ X ≤ 5 }}  
+      
+Para formalizar a regra, devemos primeiro formalizar a ideia de ''substituir uma 
+expressão por uma variável de Imp em uma asserção'', a que chamamos de substituição de 
+asserção, ou assertion_sub.
+
+Intuitivamente, dada uma proposição P, uma variável X e uma expressão aritmética a, 
+queremos derivar outra proposição P' que seja exatamente igual a P, exceto que P' deve 
+mencionar a onde quer que P mencione X.
+
+Essa operação está relacionada à ideia de substituir expressões de Imp por variáveis 
+de Imp que vimos em Equiv (subst_aexp e afins). A diferença é que, aqui, P é uma 
+asserção arbitrária do Rocq, então não podemos ''editar'' diretamente o seu texto.
+
+No entanto, podemos alcançar o mesmo efeito avaliando P em um estado atualizado, 
+definido da seguinte forma: *)
+
+Definition assertion_sub X (a:aexp) (P:Assertion) : Assertion :=
+  fun (st : state) => P (X !-> (aeval st a); st).
+
+Notation "P [ X ⊢> a ]" := (assertion_sub X a P)
+                              (in custom assn at level 10, left associativity,
+                               P custom assn, X global, a custom com)
+                          : assertion_scope.
+
+(* Essa notação nos permite escrever essa operação como: 
+
+        P[ X ⊢> a ]
+        
+Isto é, P [X ⊢> a] representa uma asserção — vamos chamá-la de P' — que se comporta 
+exatamente como P, exceto que, onde quer que P consulte a variável X no estado atual, 
+P' usa, em vez disso, o valor da expressão a.
+
+Para ver como isso funciona em mais detalhes, vamos calcular o que acontece com alguns 
+exemplos. Primeiro, suponha que P' seja (X ≤ 5) [X ⊢> 3] — isto é, mais formalmente, 
+P' é a expressão Rocq
+
+    fun st ⇒
+      (fun st' ⇒ st' X ≤ 5)
+      (X !-> aeval st 3 ; st),
+      
+que simplifica para
+
+    fun st ⇒
+      (fun st' ⇒ st' X ≤ 5)
+      (X !-> 3 ; st)
+      
+e simplifica ainda mais para
+
+    fun st ⇒
+      ((X !-> 3 ; st) X) ≤ 5
+      
+e, finalmente, para 
+
+    fun st ⇒
+      3 ≤ 5.
+      
+Isto é, P' é a asserção de que 3 é menor ou igual a 5 (como esperado). 
+
+Para um exemplo mais interessante, suponha que P' seja (X ≤ 5) [X ⊢> X + 1]. 
+Formalmente, P' é a expressão Rocq:
+
+    fun st ⇒
+      (fun st' ⇒ st' X ≤ 5)
+      (X !-> aeval st (X + 1); st),
+
+que simplifica para      
+      
+    fun st ⇒
+      (X !-> aeval st (X + 1) ; st) X ≤ 5
+
+e simplifica ainda mais para
+
+    fun st ⇒
+      (aeval st (X + 1)) ≤ 5.
+
+Isto é, P' é a asserção de que X + 1 é no máximo 5.
+
+Podemos demonstrar formalmente que capturamos o significado intuitivo de substituição 
+de asserção'' provando algumas equivalências lógicas de exemplo: *)
+
+Example equivalent_assertion1 :
+  {{ (X <= 5) [X ⊢> 3] }} <<->> {{ 3 <= 5 }}.
+Proof.
+  split; unfold assert_implies, assertion_sub; intros st H;
+  simpl in *; apply H.
+Qed.
+
+Example equivalent_assertion2 :
+  {{ (X <= 5) [X ⊢> X + 1] }} <<->> {{ (X + 1) <= 5 }}.
+Proof.
+  split; unfold assert_implies, assertion_sub; intros st H;
+  simpl in *; apply H.
+Qed.
+
+(* Agora, usando a operação de substituição que acabamos de definir, podemos 
+apresentar a regra de prova precisa para a atribuição:
+
+      	   --------------------------- (hoare_asgn)  
+           {{Q [X ⊢> a]}} X := a {{Q}}	
+ 
+Podemos provar formalmente que essa regra é de fato válida. *)
+
+Theorem hoare_asgn : forall Q X (a:aexp),
+  {{Q [X ⊢> a]}} X := a {{Q}}.
+Proof.
+  intros Q X a st st' HE HQ.
+  inversion HE. subst.
+  unfold assertion_sub in HQ. simpl in HQ. assumption. Qed.
+
+(* Aqui está uma primeira prova formal de uma tripla de Hoare usando esta regra. *)
+
+Example assertion_sub_example :
+  {{(X < 5) [X ⊢> X + 1]}}
+    X := X + 1
+  {{X < 5}}.
+Proof.
+  apply hoare_asgn. Qed.
+
+(* É claro que provavelmente preferiríamos trabalhar com esta tripla mais simples: 
+
+      {{X < 4}} X := X + 1 {{X < 5}}
+      
+Veremos como fazer isso na próxima seção.
+
+Complete estas triplas de Hoare fornecendo uma pré-condição apropriada usando ∃ e, em 
+seguida, prove-as com apply hoare_asgn. Se você perceber que essa tática não é 
+suficiente, verifique novamente se você completou a tripla corretamente. *)
+
+(* Exemplo *)
+
+Example hoare_asgn_examples1 :
+  exists P,
+    {{ P }}
+      X := 2 * X
+    {{ X <= 10 }}.
+Proof.
+  exists {{(X <= 10) [X ⊢> 2 * X]}}.
+  apply hoare_asgn.
+Qed.
+
+Example hoare_asgn_examples2 :
+  exists P,
+    {{ P }}
+      X := 3
+    {{ 0 <= X /\ X <= 5 }}.
+Proof.
+  exists {{(0 <= X /\ X <= 5) [X ⊢> 3]}}.
+  apply hoare_asgn.
+Qed.
+
+(* A regra de atribuição parece ''de trás para frente'' para quase todo mundo na 
+primeira vez que a vê. Se ela ainda parecer confusa para você, pode ajudar pensar um 
+pouco sobre regras alternativas ''para frente''. Aqui está uma que parece natural:
+
+              	------------------------ (hoare_asgn_wrong)  
+               {{ True }} X := a {{ X = a }} 
+               
+Dê um contraexemplo mostrando que essa regra está incorreta e use-o para completar a 
+prova abaixo, mostrando que ele é realmente um contraexemplo. (Dica: a regra 
+quantifica universalmente sobre a expressão aritmética a, então o seu contraexemplo 
+precisa exibir um a para o qual a regra não funciona.) *)
+
+Theorem hoare_asgn_wrong : exists a:aexp,
+  ~ {{ True }} X := a {{ X = a }}.
+Proof.
+exists <{ X + 1 }>.
+  intros Hc.
+  unfold valid_hoare_triple in Hc.
+  specialize (Hc empty_st (X !-> 1)).
+  discriminate Hc.
+  - apply E_Asgn. reflexivity.
+  - apply I.
+Qed.
+
+(* Usando um parâmetro m (um número do Rocq) para lembrar o valor original de X, 
+podemos definir uma regra de Hoare para atribuição que, intuitivamente, ''funciona 
+para a frente'' em vez de para trás.
+
+        ------------------------------------------------------------ (hoare_asgn_fwd)  
+                      {{fun st => P st /\ st X = m}}	
+                               X := a	
+        {{fun st => P (X !-> m ; st) /\ st X = aeval (X !-> m ; st) a }}	
+          
+Observe que precisamos escrever a pós-condição na forma ''sem açúcar sintático'' 
+(desugared), porque ela precisa falar sobre dois estados diferentes: usamos o valor 
+original de X para reconstruir o estado st' antes de a atribuição acontecer. (Observe 
+também que essa regra é mais complicada do que hoare_asgn!)
+
+Prove que essa regra está correta. *)
+
+Theorem hoare_asgn_fwd :
+  forall (m:nat) (a:aexp) (P : Assertion),
+  {{P /\ X = m}}
+    X := a
+  {{ $(fun st => (P (X !-> m ; st)
+             /\ st X = aeval (X !-> m ; st) a)) }}.
+Proof.
+  intros m a P.
+  unfold valid_hoare_triple.
+  intros st st' H [HP Heq].
+  inversion H; subst.
+  simpl in Heq.
+  split.
+  - rewrite <- Heq.
+    rewrite t_update_shadow.
+    rewrite t_update_same.
+    assumption.
+  - rewrite <- Heq.
+    rewrite t_update_shadow.
+    rewrite t_update_same.
+    apply t_update_eq.
+Qed.
+
+(* Outra forma de definir uma regra de atribuição para a frente é quantificar 
+existencialmente sobre o valor anterior da variável atribuída. Prove que ela está 
+correta. 
+
+           ------------------------------------- (hoare_asgn_fwd_exists)  
+                      {{fun st => P st}}	
+                          X := a	
+           {{fun st => exists m, P (X !-> m ; st) /\	
+            st X = aeval (X !-> m ; st) a }} *)
+
+Theorem hoare_asgn_fwd_exists :
+  forall a (P : Assertion),
+  {{ P }}
+    X := a
+  {{ $(fun st => exists m, P (X !-> m ; st) /\
+                st X = aeval (X !-> m ; st) a) }}.
+Proof.
+  intros a P.
+  unfold valid_hoare_triple.
+  intros st st' H HP.
+  inversion H; subst.
+  exists (st X).
+  split.
+  - rewrite t_update_shadow.
+    rewrite t_update_same.
+    assumption.
+  - rewrite t_update_shadow.
+    rewrite t_update_same.
+    apply t_update_eq.
+Qed.
+
+(*** Consequência ***)
